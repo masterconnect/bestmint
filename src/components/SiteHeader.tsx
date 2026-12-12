@@ -2,14 +2,17 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Search } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
 import { useState } from 'react';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Marketplace' },
+  { href: '/cameras', label: 'Cameras' },
+  { href: '/lenses', label: 'Lenses' },
+  { href: '/deals', label: 'Deals' },
   { href: '/index', label: 'MintPulse Index', badge: 'Live' },
-  { href: '/guides/condition-crosswalk', label: 'Condition Crosswalk' },
-  { href: '/methodology', label: 'Methodology' },
+  { href: '/compare', label: 'Compare' },
+  { href: '/guides', label: 'Guides' },
 ];
 
 export function SiteHeader() {
@@ -65,8 +68,15 @@ export function SiteHeader() {
             <span>US · USD</span>
           </Link>
           <Link
-            href="/cameras/sony-a7-iv"
-            className="px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-[var(--bm-navy)] hover:bg-[var(--bm-navy-hover)] transition-colors"
+            href="/watchlist"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[var(--bm-border)] text-xs font-semibold text-[var(--bm-navy)] hover:bg-[var(--bm-surface)] transition-colors"
+          >
+            <Bell className="w-3.5 h-3.5" />
+            <span>Watchlist</span>
+          </Link>
+          <Link
+            href="/deals"
+            className="hidden sm:inline-flex px-3.5 py-2 rounded-md text-xs font-semibold text-white bg-[var(--bm-navy)] hover:bg-[var(--bm-navy-hover)] transition-colors"
           >
             Compare Deals
           </Link>
@@ -81,7 +91,7 @@ export function SiteHeader() {
               const active =
                 item.href === '/'
                   ? pathname === '/'
-                  : pathname.startsWith(item.href);
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}

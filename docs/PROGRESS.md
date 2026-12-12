@@ -7,32 +7,43 @@
 
 ---
 
-## Milestone 1 — Production Skeleton & Affiliate-Approval MVP (Completed)
+## Milestone 1 — Full Chrono24-Style Marketplace & Affiliate-Approval MVP (Completed)
 
-### Completed Architecture & Files
-- **Framework:** Next.js 16 (App Router, TypeScript, Tailwind CSS) initialized in `bestmint-web`.
-- **PostgreSQL Schema (`src/db/schema.ts`, `drizzle.config.ts`):**
-  - `skus`, `retailers`, `grade_mappings`, `listings`, `price_history_daily`, `price_alerts`, `outbound_clicks`.
-- **Seed Data & Utilities:**
-  - `src/db/seed-data.ts` & `src/db/seed.ts`: 15 populated mirrorless camera bodies & lenses (the 5 flagship pilot SKUs + 10 core Sony/Fujifilm/Canon/Nikon/Leica bodies & lenses) across 6 authorized US dealers.
-  - `src/lib/grades.ts`: `BestMint Grade` normalization (`MINT_PLUS` | `MINT` | `NEAR_MINT`), optics-first defect rejection filter (`fungus`, `haze`, `for parts`, `cracked`, `sensor scratch`), and landed US tax calculator (`+8.25%`).
-  - `src/lib/jsonld.ts`: JSON-LD structured data generators (`Product` + `AggregateOffer` + `FAQPage`, `CollectionPage`, `WebApplication`).
-- **Studio Assets (`public/images/`):**
-  - Cohesive studio photography on `#ECECE8` warm matte light-gray cyclorama for hero banner + 5 flagship SKUs.
-
-### Completed Routes
+### Completed Pages & Routes
 - `/` — Chrono24-style Marketplace Home (Luxury Hero Banner, MintPulse 90d ticker, Popular Brands strip, filterable Studio Cards, 4-step Buyer Confidence section)
-- `/cameras/[slug]` — 10 statically generated mirrorless camera body dossiers (including Fair Market Price Gauge, multi-dealer comparison with sold-out fallback, 90-day SVG chart, 5-point inspection checklist, and FAQs)
-- `/lenses/[slug]` — 5 statically generated mirrorless lens dossiers
+- `/cameras` — Dedicated Mirrorless Camera Bodies Directory with left-sidebar filters (Brand, Mount, Condition Tier, Max Price, Sort, Tax toggle)
+- `/lenses` — Dedicated Mirrorless Lenses Directory with left-sidebar filters
+- `/brands/[brand]` — 5 static SEO Brand Hub pages (`/brands/sony`, `/brands/fujifilm`, `/brands/canon`, `/brands/nikon`, `/brands/leica`) with brand MintPulse index bars
+- `/cameras/[slug]` (10 bodies) & `/lenses/[slug]` (5 lenses) — Complete SKU dossiers with Chrono24 Fair Market Price Gauge, multi-dealer comparison (with Mint+ / Mint headline prioritization & sold-out fallback), 90-day SVG price chart, 5-point inspection checklist, FAQs, and `Product` + `AggregateOffer` + `FAQPage` JSON-LD
+- `/deals` — Daily Mint Deals & Above-MSRP Scarcity Watch radar
+- `/compare` — Side-by-side 3-model valuation, retention, and Trade-In Floor comparison tool
 - `/index` — MintPulse Market Index (ChronoPulse-style brand index chart + Retention & Buyback Spread table)
-- `/guides/condition-crosswalk` — Full 6-dealer condition equivalence matrix + warranty/return comparison
-- `/methodology` — Optics-first filtering, 90d FMV, and Trade-In Floor documentation
-- `/disclosure` — FTC Affiliate Disclosure & Privacy Policy (Impact, AvantLink, eBay EPN ready)
-- `/sitemap.xml` — Dynamic XML sitemap covering all static and SKU routes
+- `/guides` & `/guides/condition-crosswalk` — Photography Buyer's Guides Hub + 6-dealer Condition Crosswalk matrix
+- `/watchlist` — Saved Watchlist & Price Drop Alerts manager backed by `/api/alerts`
+- `/methodology`, `/disclosure`, `/sitemap.xml` — Valuation methodology, FTC Affiliate Disclosure, and dynamic XML sitemap
 
 ---
 
-## Next Up — Milestone 2 (Data Ingestion & Normalization Pipeline)
-1. Provision PostgreSQL (`DATABASE_URL`) and run `npm run db:push && npm run db:seed`.
-2. Build partner feed connectors (Impact API/CSV for MPB/B&H/Adorama, Best Buy Open-Box API, AvantLink KEH feed, eBay Browse API).
-3. Implement scheduled 15–60m sync job + 00:00 UTC daily `price_history_daily` snapshot & `sold_out` detector.
+## Milestone 2 — Data Ingestion, Normalization & API Pipeline (Completed)
+
+### Completed Ingestion Engine (`src/lib/ingestion/`)
+- `types.ts` — Canonical `RawPartnerListing`, `NormalizedListing`, `ConnectorResult`, `SyncSummary` types
+- `matcher.ts` — Canonical SKU matcher (MPN/refCode + brand/model token scoring), optics-first defect filter (`fungus`, `haze`, `for parts`, `cracked`, `sensor scratch`), and `BestMint Grade` normalizer
+- `connectors/bestbuy.ts` — Official Best Buy Open-Box API connector (`BESTBUY_API_KEY`)
+- `connectors/ebay.ts` — Official eBay Browse API OAuth connector (`EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`)
+- `connectors/impact-feed.ts` — Impact CSV/JSON feed parser for MPB, B&H Used, and Adorama Used (`IMPACT_*_FEED_URL`)
+- `connectors/avantlink-keh.ts` — AvantLink KEH feed connector (`AVANTLINK_KEH_FEED_URL`)
+- `pipeline.ts` — `runIngestionSync()` orchestrator with sold-out state detection, PostgreSQL `listings` & `price_history_daily` upserts, and `price_alerts` threshold evaluation (with optional Resend email)
+
+### Completed Production API Routes & Cron
+- `GET/POST /api/cron/sync` — Scheduled ingestion endpoint (`vercel.json` cron every 30 minutes, optional `CRON_SECRET` auth)
+- `GET /api/listings` — Query normalized listings by `sku`, `brand`, `category`, `grade`
+- `GET/POST/DELETE /api/alerts` — Price drop alerts CRUD (PostgreSQL + in-memory fallback)
+- `GET /go/[code]` — Outbound affiliate attribution click logger (`outbound_clicks`) + 302 dealer redirect
+
+---
+
+## Next Up — Production Credentials & Scale (Milestone 3)
+1. Provision PostgreSQL (`DATABASE_URL`) in Vercel/Neon/Supabase and run `npm run db:push && npm run db:seed`.
+2. Add approved affiliate feed/API keys (`BESTBUY_API_KEY`, `EBAY_CLIENT_ID`/`SECRET`, `IMPACT_*_FEED_URL`, `AVANTLINK_KEH_FEED_URL`, `CRON_SECRET`, `RESEND_API_KEY`) in Vercel Environment Variables.
+3. Expand canonical SKU dictionary from 15 to 300–500 mirrorless bodies & lenses.

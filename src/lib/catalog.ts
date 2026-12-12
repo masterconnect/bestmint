@@ -23,7 +23,12 @@ function enrichSku(sku: SeedSku): CatalogSku {
 
   const activeOffers = enrichedListings
     .filter((l) => !l.soldOut)
-    .sort((a, b) => a.priceCents - b.priceCents);
+    .sort((a, b) => {
+      const aIsMint = a.bestmintGrade === 'NEAR_MINT' ? 1 : 0;
+      const bIsMint = b.bestmintGrade === 'NEAR_MINT' ? 1 : 0;
+      if (aIsMint !== bIsMint) return aIsMint - bIsMint;
+      return a.priceCents - b.priceCents;
+    });
 
   const bestOffer = activeOffers[0] ?? enrichedListings[0];
   const routePath =

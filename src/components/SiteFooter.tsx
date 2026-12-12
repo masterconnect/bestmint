@@ -3,8 +3,8 @@ import Link from 'next/link';
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-[#243044] bg-[var(--bm-navy)] text-[#CBD5E1] text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div className="space-y-2.5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div className="space-y-2.5 sm:col-span-2 lg:col-span-1">
           <div className="text-base font-bold text-white tracking-tight">
             Best<span className="text-[var(--bm-gold)]">Mint</span>
           </div>
@@ -14,31 +14,62 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <div className="font-semibold text-white mb-2.5">Featured Dossiers</div>
+          <div className="font-semibold text-white mb-2.5">Marketplace &amp; Tools</div>
           <ul className="space-y-1.5 text-[#94A3B8]">
             <li>
-              <Link href="/cameras/sony-a7-iv" className="hover:text-white transition-colors">
-                Sony Alpha a7 IV Mint Price
+              <Link href="/cameras" className="hover:text-white transition-colors">
+                Mirrorless Cameras
               </Link>
             </li>
             <li>
-              <Link href="/cameras/fujifilm-x100vi" className="hover:text-white transition-colors">
-                Fujifilm X100VI Open-Box Price
+              <Link href="/lenses" className="hover:text-white transition-colors">
+                Mirrorless Lenses
               </Link>
             </li>
             <li>
-              <Link href="/lenses/sony-fe-24-70mm-f2-8-gm-ii" className="hover:text-white transition-colors">
-                Sony FE 24-70mm f/2.8 GM II
+              <Link href="/deals" className="hover:text-white transition-colors">
+                Verified Mint Deals
               </Link>
             </li>
             <li>
-              <Link href="/cameras/canon-eos-r5" className="hover:text-white transition-colors">
-                Canon EOS R5 Mint Price
+              <Link href="/compare" className="hover:text-white transition-colors">
+                Side-by-Side Compare
               </Link>
             </li>
             <li>
-              <Link href="/cameras/leica-q3" className="hover:text-white transition-colors">
-                Leica Q3 Mint Price
+              <Link href="/watchlist" className="hover:text-white transition-colors">
+                Price Drop Watchlist
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div className="font-semibold text-white mb-2.5">Brand Hubs</div>
+          <ul className="space-y-1.5 text-[#94A3B8]">
+            <li>
+              <Link href="/brands/sony" className="hover:text-white transition-colors">
+                Sony Alpha &amp; GM
+              </Link>
+            </li>
+            <li>
+              <Link href="/brands/fujifilm" className="hover:text-white transition-colors">
+                Fujifilm X &amp; GFX
+              </Link>
+            </li>
+            <li>
+              <Link href="/brands/canon" className="hover:text-white transition-colors">
+                Canon EOS R &amp; RF
+              </Link>
+            </li>
+            <li>
+              <Link href="/brands/nikon" className="hover:text-white transition-colors">
+                Nikon Z System
+              </Link>
+            </li>
+            <li>
+              <Link href="/brands/leica" className="hover:text-white transition-colors">
+                Leica Q &amp; M
               </Link>
             </li>
           </ul>
@@ -50,6 +81,11 @@ export function SiteFooter() {
             <li>
               <Link href="/index" className="hover:text-white transition-colors">
                 MintPulse Camera Index
+              </Link>
+            </li>
+            <li>
+              <Link href="/guides" className="hover:text-white transition-colors">
+                Buying &amp; Grading Guides
               </Link>
             </li>
             <li>

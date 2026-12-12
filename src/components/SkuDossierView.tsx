@@ -23,6 +23,8 @@ export function SkuDossierView({ sku }: SkuDossierViewProps) {
   const [activeTab, setActiveTab] = useState<'specs' | 'checklist' | 'crosswalk' | 'faqs'>('specs');
   const [alertEmail, setAlertEmail] = useState('');
   const [alertSubmitted, setAlertSubmitted] = useState(false);
+  const [alertSubmitting, setAlertSubmitting] = useState(false);
+  const [alertError, setAlertError] = useState<string | null>(null);
 
   const filteredListings =
     gradeFilter === 'ALL'
@@ -39,11 +41,39 @@ export function SkuDossierView({ sku }: SkuDossierViewProps) {
   const savingsCents = sku.msrpCents - sku.bestOffer.priceCents;
   const targetDropCents = Math.max(10000, sku.bestOffer.priceCents - 5000);
 
-  function handleAlertSubmit(e: React.FormEvent) {
+  async function handleAlertSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!alertEmail.trim()) return;
-    setAlertSubmitted(true);
-    setAlertEmail('');
+    const trimmedEmail = alertEmail.trim();
+    if (!trimmedEmail || alertSubmitting) return;
+
+    setAlertSubmitting(true);
+    setAlertError(null);
+
+    try {
+      const response = await fetch('/api/alerts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          skuSlug: sku.slug,
+          minGrade: 'MINT',
+          targetPriceCents: targetDropCents,
+          email: trimmedEmail,
+        }),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as { error?: string } | null;
+        setAlertError(data?.error ?? 'Could not save price drop alert. Please try again.');
+        return;
+      }
+
+      setAlertSubmitted(true);
+      setAlertEmail('');
+    } catch {
+      setAlertError('Network error while saving price drop alert. Please try again.');
+    } finally {
+      setAlertSubmitting(false);
+    }
   }
 
   return (
@@ -55,7 +85,7 @@ export function SkuDossierView({ sku }: SkuDossierViewProps) {
             Home
           </Link>
           <span>/</span>
-          <Link href="/index" className="hover:underline">
+          <Link href={sku.category === 'BODY' ? '/cameras' : '/lenses'} className="hover:underline">
             {sku.category === 'BODY' ? 'Mirrorless Cameras' : 'Mirrorless Lenses'}
           </Link>
           <span>/</span>
@@ -201,7 +231,7 @@ export function SkuDossierView({ sku }: SkuDossierViewProps) {
             {/* Primary CTA */}
             <div className="space-y-3">
               <a
-                href={sku.bestOffer.affiliateUrl}
+                href={`/go/${encodeURIComponent(sku.bestOffer.externalSkuCode)}?src=${encodeURIComponent(sku.routePath)}`}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="w-full py-3 px-4 rounded-md text-xs font-semibold text-white bg-[var(--bm-navy)] hover:bg-[var(--bm-navy-hover)] transition-colors flex items-center justify-center gap-2"
@@ -218,28 +248,40 @@ export function SkuDossierView({ sku }: SkuDossierViewProps) {
                 <div className="rounded-md border border-[var(--bm-green)] bg-[var(--bm-green-bg)] p-3 text-xs text-[var(--bm-green)] flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>
-                    Alert registered for {sku.name} Mint+ ≤ {formatUsdFromCents(targetDropCents)}.
+                    Alert registered for {sku.name} Mint ≤ {formatUsdFromCents(targetDropCents)}.
                   </span>
                 </div>
               ) : (
-                <form onSubmit={handleAlertSubmit} className="flex gap-2">
-                  <input
-                    type="email"
-                    required
-                    value={alertEmail}
-                    onChange={(e) => setAlertEmail(e.target.value)}
-                    placeholder={`Email for drop ≤ ${formatUsdFromCents(targetDropCents)}`}
-                    aria-label="Email address for price drop alert"
-                    className="flex-1 px-3 py-2 rounded-md border border-[var(--bm-border)] text-xs outline-none focus:border-[var(--bm-navy)]"
-                  />
-                  <button
-                    type="submit"
-                    className="px-3.5 py-2 rounded-md border border-[var(--bm-navy)] text-xs font-semibold text-[var(--bm-navy)] hover:bg-[var(--bm-surface)] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
-                  >
-                    <Bell className="w-3.5 h-3.5" />
-                    <span>Track</span>
-                  </button>
-                </form>
+                <div className="space-y-1.5">
+                  <form onSubmit={handleAlertSubmit} className="flex gap-2">
+                    <input
+                      type="email"
+                      required
+                      disabled={alertSubmitting}
+                      value={alertEmail}
+                      onChange={(e) => {
+                        setAlertEmail(e.target.value);
+                        if (alertError) setAlertError(null);
+                      }}
+                      placeholder={`Email for drop ≤ ${formatUsdFromCents(targetDropCents)}`}
+                      aria-label="Email address for price drop alert"
+                      className="flex-1 px-3 py-2 rounded-md border border-[var(--bm-border)] text-xs outline-none focus:border-[var(--bm-navy)] disabled:opacity-60"
+                    />
+                    <button
+                      type="submit"
+                      disabled={alertSubmitting}
+                      className="px-3.5 py-2 rounded-md border border-[var(--bm-navy)] text-xs font-semibold text-[var(--bm-navy)] hover:bg-[var(--bm-surface)] inline-flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      <Bell className="w-3.5 h-3.5" />
+                      <span>{alertSubmitting ? 'Saving...' : 'Track'}</span>
+                    </button>
+                  </form>
+                  {alertError && (
+                    <p role="alert" className="text-xs text-red-600">
+                      {alertError}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
 
@@ -383,7 +425,7 @@ export function SkuDossierView({ sku }: SkuDossierViewProps) {
                     </span>
                   ) : (
                     <a
-                      href={l.affiliateUrl}
+                      href={`/go/${encodeURIComponent(l.externalSkuCode)}?src=${encodeURIComponent(sku.routePath)}`}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       className="px-4 py-2 rounded text-xs font-semibold text-white bg-[var(--bm-navy)] hover:bg-[var(--bm-navy-hover)] transition-colors inline-flex items-center gap-1.5"
