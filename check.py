@@ -1,29 +1,75 @@
-import re,json,urllib.parse as url
+"""Run after build.py. Export SEO.csv as a reviewable index of the public pages."""
+import csv,json,re,urllib.parse as url
+from html import unescape
 from pathlib import Path
-import xml.etree.ElementTree as et
+from xml.etree import ElementTree
+from collections import Counter
+base='https://www.bestmint.com'
 d=Path('dist')
-docs={('/'+str(p.relative_to(d))).removesuffix('index.html'):p.read_text() for p in d.rglob('*.html')}
-assert len(docs)==len(et.parse(d/'sitemap.xml').getroot())
-n=0
+docs={('/'+str(p.relative_to(d))).removesuffix('index.html'):p.read_text() for p in sorted(d.rglob('*.html'))}
+def one(regex,s):
+ hits=re.findall(regex,s,re.S)
+ assert len(hits)==1 and hits[0].strip(),(regex,len(hits))
+ return unescape(hits[0])
+sitemap=[n.text for n in ElementTree.parse(d/'sitemap.xml').findall('./{*}url/{*}loc')]
+assert sorted(sitemap)==sorted(base+k for k in docs)
+assert 'Sitemap: '+base+'/sitemap.xml' in (d/'robots.txt').read_text()
+titles,descs,heads=set(),set(),set()
+rows=[]
 models=set()
+inbound=Counter()
+all_links={}
 for path,s in docs.items():
+ main=one('<main>(.*?)</main>',s)
+ assert 'chatgpt.site' not in s and 'noindex' not in s.lower()
+ assert one('<link rel="canonical" href="(.*?)"',s)==base+path==one('property="og:url" content="(.*?)"',s)
+ assert (d/one('property="og:image" content="(.*?)"',s).removeprefix(base+'/')).is_file()
+ title=one('<title>(.*?)</title>',s)
+ description=one('name="description" content="(.*?)"',s)
+ h1=' '.join(re.sub('<[^>]+>',' ',one('<h1>(.*?)</h1>',s)).split())
+ for val,seen in [(title,titles),(description,descs),(h1,heads)]:
+  assert val not in seen,(path,val)
+  seen.add(val)
+ levels=list(map(int,re.findall('<h([1-6])(?: |>)',main)))
+ assert levels[0]==1 and 2 in levels and all(b<=a+1 for a,b in zip(levels,levels[1:])),path
+ ids=re.findall(' id="([^"]+)"',s)
+ assert len(ids)==len(set(ids)),path
+ imgs=re.findall('<img [^>]*>',s)
+ assert all('alt="' in img for img in imgs)
+ graph=json.loads(one('<script type="application/ld\\+json">(.*?)</script>',s))['@graph']
+ schema={g['@type']:g for g in graph}
+ assert any(g.get('url')==base+path and g.get('name')==title for g in graph)
+ if path!='/':
+  crumbs=schema['BreadcrumbList']['itemListElement']
+  assert crumbs[-1]['item']==base+path and all(c['item'] in sitemap for c in crumbs)
  for l in re.findall('(?:href|src)="([^"]+)"',s):
-  if l.startswith('https:'): continue
+  if l.startswith('https:'):continue
   a,_,b=l.partition('#')
   a=a or path
   if a.endswith('/'):
    assert a in docs,(path,a)
    if b:assert f'id="{b}"' in docs[a],(path,l)
-  else: assert (d/a[1:]).is_file(),(path,l)
+  else:assert (d/a[1:]).is_file(),(path,l)
+ links={l.split('#')[0] for l in re.findall('href="(/[^"]*)"',main)}-{path}
+ inbound.update(links)
+ all_links[path]=links
+ focus={'/':'product reviews and buying guides','/categories/':'product reviews by category','/how-we-review/':'how BestMint reviews products'}.get(path,h1.removeprefix('5 ').lower())
  if 'class="picks"' in s:
-  n+=1
-  schema=json.loads(s.split('application/ld+json">')[1].split('</script>')[0])
-  names=[x['name'] for x in schema['itemListElement']]
+  entries=schema['ItemList']['itemListElement']
+  names=[x['name'] for x in entries]
   models.update(names)
-  links=[url.parse_qs(url.urlparse(x).query)['k'][0] for x in re.findall('href="(https://www.amazon.com/[^"]+)"',s)]
-  assert len(set(names))==5 and links==names*2
-  assert s.count('class="test"')==5 and s.count('Check Current Price')==10
-  assert 'View on Amazon' not in s and 'Source ·' not in s
-  assert s.count('class="thumb"')==5
-assert len(re.findall('<img ',docs['/categories/'].split('<main>')[1].split('</main>')[0]))==28
-print(len(docs),n,len(models))
+  assert all(x['position']==j and x['url']==base+path+'#item'+str(j) for j,x in enumerate(entries,1))
+  offers=[url.parse_qs(url.urlparse(x).query)['k'][0] for x in re.findall('href="(https://www.amazon.com/[^"]+)"',s)]
+  assert len(set(names))==5 and offers==names*2 and s.count('rel="sponsored noopener"')==10
+  assert s.count('class="test"')==5 and s.count('Check Current Price')==10 and s.count('class="thumb"')==5
+  assert len(re.findall('data-url="[^"]+"',main))==3
+ rows.append([base+path,focus,title,description,h1,levels.count(2),levels.count(3),', '.join(sorted(links)),', '.join(schema)])
+assert set(inbound)==set(docs)
+reachable={'/'}
+for _ in range(2): reachable.update(set.union(*(all_links[p] for p in reachable)))
+assert reachable==set(docs)
+with open('SEO.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f)
+ w.writerow(['URL / canonical','Search intent','Title','Meta description','H1','H2 count','H3 count','Main content links','Schema types','Inbound pages (main content)'])
+ for r in rows:w.writerow(r+[inbound[r[0][len(base):]]])
+print('Verified',len(docs),'pages,',len(models),'models,',sum(inbound.values()),'distinct page-to-page links in main content.')
