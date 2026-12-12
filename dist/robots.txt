@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bestmint-reviews.bettergerbil128.chatgpt.site/sitemap.xml
