@@ -126,6 +126,27 @@ export const SEED_RETAILERS: SeedRetailer[] = [
   },
 ];
 
+export function buildDealerSearchUrl(
+  retailerSlug: SeedRetailer['slug'],
+  query: string
+): string {
+  const q = encodeURIComponent(query);
+  switch (retailerSlug) {
+    case 'mpb':
+      return `https://www.mpb.com/en-us/search?q=${q}`;
+    case 'keh':
+      return `https://www.keh.com/shop/search?q=${q}`;
+    case 'bh':
+      return `https://www.bhphotovideo.com/c/search?Ntt=${q}&filters=fct_a_filter_by%3A03_USED`;
+    case 'adorama':
+      return `https://www.adorama.com/l/Used/?searchinfo=${q}`;
+    case 'bestbuy':
+      return `https://www.bestbuy.com/site/searchpage.jsp?st=${q}&qp=condition_facet%3DCondition~Open-Box`;
+    case 'ebay':
+      return `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_ItemCondition=1500%7C2000%7C3000`;
+  }
+}
+
 function buildHistory(
   startMint: number,
   endMint: number,
@@ -219,7 +240,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 1,420 · Original Box + NP-FZ100 Battery',
         accessoriesNote: 'Body cap, strap, USB-C cable',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/sony-alpha-a7-iv',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Sony Alpha a7 IV'),
         soldOut: false,
       },
       {
@@ -233,7 +254,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Body Cap + Strap · Clean Sensor Verified',
         accessoriesNote: 'OEM battery + charger',
-        affiliateUrl: 'https://www.keh.com/shop/sony-alpha-a7-iv.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Sony Alpha a7 IV'),
         soldOut: false,
       },
       {
@@ -247,7 +268,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Minor baseplate micro-mark · Orig. Battery',
         accessoriesNote: 'OEM battery, body cap',
-        affiliateUrl: 'https://www.adorama.com/used-sony-a7-iv',
+        affiliateUrl: buildDealerSearchUrl('adorama', 'Sony Alpha a7 IV'),
         soldOut: false,
       },
       {
@@ -261,7 +282,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'B&H Dept. Inspected · Includes Charger',
         accessoriesNote: 'Box, strap, OEM battery',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1667800',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Sony Alpha a7 IV'),
         soldOut: false,
       },
       {
@@ -275,7 +296,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 15,
         unitNote: 'Full Sony USA 1-Year Manufacturer Warranty',
         accessoriesNote: 'Complete retail packaging',
-        affiliateUrl: 'https://www.bestbuy.com/site/sony-alpha-a7-iv',
+        affiliateUrl: buildDealerSearchUrl('bestbuy', 'Sony Alpha a7 IV'),
         soldOut: false,
       },
       {
@@ -289,7 +310,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 14,800 · Slight grip sheen · Optics 10/10',
         accessoriesNote: 'Body cap, OEM battery',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/sony-alpha-a7-iv',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Sony Alpha a7 IV'),
         soldOut: false,
       },
       {
@@ -303,7 +324,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Sold 3h ago · Boxed Mint+ unit',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.keh.com/shop/sony-alpha-a7-iv.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Sony Alpha a7 IV'),
         soldOut: true,
       },
     ],
@@ -368,7 +389,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 15,
         unitNote: 'Lowest above-MSRP spread (+$30) · Full Mfg Warranty',
         accessoriesNote: 'Complete box & NP-W126S battery',
-        affiliateUrl: 'https://www.bestbuy.com/site/fujifilm-x100vi',
+        affiliateUrl: buildDealerSearchUrl('bestbuy', 'Fujifilm X100VI'),
         soldOut: false,
       },
       {
@@ -382,7 +403,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Clean Hybrid OVF · Includes NP-W126S',
         accessoriesNote: 'Lens cap, strap, OEM battery',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1811352',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Fujifilm X100VI'),
         soldOut: false,
       },
       {
@@ -396,7 +417,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 400 · Boxed Silver Edition',
         accessoriesNote: 'Original box + metal lens cap',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/fujifilm-x100vi',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Fujifilm X100VI'),
         soldOut: false,
       },
       {
@@ -410,7 +431,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Faint strap-lug mark · Optics spotless',
         accessoriesNote: 'Cap + battery',
-        affiliateUrl: 'https://www.keh.com/shop/fujifilm-x100vi.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Fujifilm X100VI'),
         soldOut: false,
       },
       {
@@ -424,7 +445,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'US Authorized Dealer · Sealed Accessories',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.ebay.com/sch/i.html?_nkw=Fujifilm+X100VI',
+        affiliateUrl: buildDealerSearchUrl('ebay', 'Fujifilm X100VI'),
         soldOut: false,
       },
       {
@@ -438,7 +459,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Sold 42m ago at exact MSRP',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/fujifilm-x100vi',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Fujifilm X100VI'),
         soldOut: true,
       },
     ],
@@ -503,7 +524,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Hood + Caps + Case · Spotless glass',
         accessoriesNote: 'ALC-SH168 hood, soft case',
-        affiliateUrl: 'https://www.keh.com/shop/sony-fe-24-70mm-f-2-8-gm-ii.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Sony FE 24-70mm f/2.8 GM II'),
         soldOut: false,
       },
       {
@@ -517,7 +538,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Original Box + Soft Case · Zero barrel wear',
         accessoriesNote: 'Complete retail kit',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/sony-fe-24-70mm-f-2-8-gm-ii',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Sony FE 24-70mm f/2.8 GM II'),
         soldOut: false,
       },
       {
@@ -531,7 +552,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Indistinguishable from new · B&H Verified',
         accessoriesNote: 'Box, hood, case',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1702384',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Sony FE 24-70mm f/2.8 GM II'),
         soldOut: false,
       },
       {
@@ -545,7 +566,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Minor hood rub · 100% clean optics',
         accessoriesNote: 'Hood, front & rear caps',
-        affiliateUrl: 'https://www.adorama.com/used-sony-24-70-gm-ii',
+        affiliateUrl: buildDealerSearchUrl('adorama', 'Sony FE 24-70mm f/2.8 GM II'),
         soldOut: false,
       },
       {
@@ -559,7 +580,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Sold 5h ago · Clean optics',
         accessoriesNote: 'Hood + caps',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/sony-fe-24-70mm-f-2-8-gm-ii',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Sony FE 24-70mm f/2.8 GM II'),
         soldOut: true,
       },
     ],
@@ -620,7 +641,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 3,200 · Box + LP-E6NH Battery',
         accessoriesNote: 'Box, charger, strap',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/canon-eos-r5',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Canon EOS R5'),
         soldOut: false,
       },
       {
@@ -634,7 +655,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Clean body · OEM Charger + Strap',
         accessoriesNote: 'LP-E6NH + LC-E6',
-        affiliateUrl: 'https://www.keh.com/shop/canon-eos-r5.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Canon EOS R5'),
         soldOut: false,
       },
       {
@@ -648,7 +669,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'B&H Inspected · Low Actuations',
         accessoriesNote: 'Box, battery, charger',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1547009',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Canon EOS R5'),
         soldOut: false,
       },
       {
@@ -662,7 +683,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Light brassing near strap lug · Clean sensor',
         accessoriesNote: 'Battery + charger',
-        affiliateUrl: 'https://www.adorama.com/used-canon-eos-r5',
+        affiliateUrl: buildDealerSearchUrl('adorama', 'Canon EOS R5'),
         soldOut: false,
       },
       {
@@ -676,7 +697,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Sold 6h ago',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/canon-eos-r5',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Canon EOS R5'),
         soldOut: true,
       },
     ],
@@ -737,7 +758,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Complete Box · Orig. Metal Hood + BP-SCL6',
         accessoriesNote: 'Presentation box, pouches, hood',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1766530',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Leica Q3'),
         soldOut: false,
       },
       {
@@ -751,7 +772,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Includes Metal Hood + Cap + Charger',
         accessoriesNote: 'OEM BP-SCL6 + hood',
-        affiliateUrl: 'https://www.keh.com/shop/leica-q3.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Leica Q3'),
         soldOut: false,
       },
       {
@@ -765,7 +786,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Indistinguishable from new · Boxed',
         accessoriesNote: 'Complete presentation kit',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/leica-q3',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Leica Q3'),
         soldOut: false,
       },
       {
@@ -779,7 +800,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Minor hood edge wear · Optics 10/10',
         accessoriesNote: 'Hood + battery + charger',
-        affiliateUrl: 'https://www.adorama.com/used-leica-q3',
+        affiliateUrl: buildDealerSearchUrl('adorama', 'Leica Q3'),
         soldOut: false,
       },
       {
@@ -793,7 +814,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Sold 1d ago',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1766530',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Leica Q3'),
         soldOut: true,
       },
     ],
@@ -858,7 +879,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 2,150 · Box + Charger + Battery',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/sony-alpha-a7r-v',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Sony Alpha a7R V'),
         soldOut: false,
       },
       {
@@ -872,7 +893,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Spotless sensor · OEM battery',
         accessoriesNote: 'Body cap, strap',
-        affiliateUrl: 'https://www.keh.com/shop/sony-alpha-a7r-v.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Sony Alpha a7R V'),
         soldOut: false,
       },
     ],
@@ -933,7 +954,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Post-recall serial · Box + EN-EL15c',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/nikon-z8',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Nikon Z8'),
         soldOut: false,
       },
       {
@@ -947,7 +968,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'B&H Inspected · Clean sensor shield',
         accessoriesNote: 'Battery, charger, strap',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1765622',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Nikon Z8'),
         soldOut: false,
       },
     ],
@@ -1008,7 +1029,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 1,900 · Box + NP-W235',
         accessoriesNote: 'Box, strap, USB-C',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/fujifilm-x-t5',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Fujifilm X-T5'),
         soldOut: false,
       },
       {
@@ -1022,7 +1043,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Clean dials & EVF · OEM battery',
         accessoriesNote: 'Body cap, battery',
-        affiliateUrl: 'https://www.keh.com/shop/fujifilm-x-t5.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Fujifilm X-T5'),
         soldOut: false,
       },
     ],
@@ -1083,7 +1104,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Includes EW-88E Hood + Pouch · Clean glass',
         accessoriesNote: 'Hood, caps, pouch',
-        affiliateUrl: 'https://www.keh.com/shop/canon-rf-24-70mm-f-2-8l.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Canon RF 24-70mm f/2.8L IS USM'),
         soldOut: false,
       },
       {
@@ -1097,7 +1118,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Original Box + Hood · Zero barrel marks',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/canon-rf-24-70mm-f-2-8l-is-usm',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Canon RF 24-70mm f/2.8L IS USM'),
         soldOut: false,
       },
     ],
@@ -1158,7 +1179,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Complete Box + Tripod Foot + Soft Case',
         accessoriesNote: 'Full retail kit',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/sony-fe-70-200mm-f-2-8-gm-oss-ii',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Sony FE 70-200mm f/2.8 GM OSS II'),
         soldOut: false,
       },
       {
@@ -1172,7 +1193,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'B&H Verified · Clean white finish',
         accessoriesNote: 'Hood, tripod foot, case',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1666179',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Sony FE 70-200mm f/2.8 GM OSS II'),
         soldOut: false,
       },
     ],
@@ -1233,7 +1254,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'HB-87 Hood + Caps · Bright OLED panel',
         accessoriesNote: 'Hood + caps',
-        affiliateUrl: 'https://www.keh.com/shop/nikon-z-24-70mm-f-2-8-s.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'NIKKOR Z 24-70mm f/2.8 S'),
         soldOut: false,
       },
       {
@@ -1247,7 +1268,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Boxed · Indistinguishable from new',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/nikon-nikkor-z-24-70mm-f-2-8-s',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'NIKKOR Z 24-70mm f/2.8 S'),
         soldOut: false,
       },
     ],
@@ -1308,7 +1329,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 2,400 · Box + LP-E6NH',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/canon-eos-r6-mark-ii',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Canon EOS R6 Mark II'),
         soldOut: false,
       },
       {
@@ -1322,7 +1343,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'B&H Inspected · Clean LCD',
         accessoriesNote: 'Battery, charger, strap',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1733214',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Canon EOS R6 Mark II'),
         soldOut: false,
       },
     ],
@@ -1383,7 +1404,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'Complete Box · Rangefinder Calibrated',
         accessoriesNote: 'Presentation box, BP-SCL7',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1682328',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Leica M11'),
         soldOut: false,
       },
       {
@@ -1397,7 +1418,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Mint+ Black · Complete Presentation Kit',
         accessoriesNote: 'Complete kit',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/leica-m11',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Leica M11'),
         soldOut: false,
       },
     ],
@@ -1458,7 +1479,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 21,
         unitNote: 'Hood + Soft Case · Spotless glass',
         accessoriesNote: 'Hood, caps, case',
-        affiliateUrl: 'https://www.keh.com/shop/sony-fe-50mm-f-1-2-gm.html',
+        affiliateUrl: buildDealerSearchUrl('keh', 'Sony FE 50mm f/1.2 GM'),
         soldOut: false,
       },
       {
@@ -1472,7 +1493,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Original Box + Case · Zero wear',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/sony-fe-50mm-f-1-2-gm',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Sony FE 50mm f/1.2 GM'),
         soldOut: false,
       },
     ],
@@ -1533,7 +1554,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 14,
         unitNote: 'Shutter: 980 · Box + NP-W235',
         accessoriesNote: 'Complete box',
-        affiliateUrl: 'https://www.mpb.com/en-us/product/fujifilm-gfx100s-ii',
+        affiliateUrl: buildDealerSearchUrl('mpb', 'Fujifilm GFX100S II'),
         soldOut: false,
       },
       {
@@ -1547,7 +1568,7 @@ export const SEED_SKUS: SeedSku[] = [
         returnDays: 30,
         unitNote: 'B&H Inspected · Spotless 102MP sensor',
         accessoriesNote: 'Box, battery, strap',
-        affiliateUrl: 'https://www.bhphotovideo.com/c/used/1827651',
+        affiliateUrl: buildDealerSearchUrl('bh', 'Fujifilm GFX100S II'),
         soldOut: false,
       },
     ],
