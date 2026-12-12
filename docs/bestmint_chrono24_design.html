@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bestmint.com — Chrono24-Inspired Marketplace &amp; Price Index</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #FFFFFF; color: #141D2B; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+    .serif-brand { font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; }
+
+    /* Flavor 1: Chrono24 Classic Luxury (Deep Slate Navy + Champagne Gold + Trust Green) */
+    .flavor-classic {
+      --c-navy: #141D2B;
+      --c-navy-hover: #212E42;
+      --c-gold: #B68A45;
+      --c-gold-bg: #FBF6ED;
+      --c-green: #117A4B;
+      --c-green-bg: #ECF8F2;
+      --c-amber: #B45309;
+      --c-amber-bg: #FEF6E7;
+      --c-surface: #F5F6F8;
+      --c-border: #E3E6EC;
+      --c-muted: #5E6775;
+    }
+
+    /* Flavor 2: Chrono24 Refined Minimal (Charcoal Slate + Optical Emerald) */
+    .flavor-minimal {
+      --c-navy: #111827;
+      --c-navy-hover: #1F2937;
+      --c-gold: #0F766E;
+      --c-gold-bg: #F0FDFA;
+      --c-green: #0E7C53;
+      --c-green-bg: #ECFDF5;
+      --c-amber: #B45309;
+      --c-amber-bg: #FFFBEB;
+      --c-surface: #F7F7F6;
+      --c-border: #E5E7EB;
+      --c-muted: #64748B;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { height: 5px; width: 5px; }
+    .no-scrollbar::-webkit-scrollbar-thumb { background: rgba(20, 29, 43, 0.2); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div id="app-shell" class="flavor-classic min-h-screen flex flex-col">
+
+    <!-- TOP CHRONO24-STYLE HEADER -->
+    <header class="sticky top-0 z-40 bg-white border-b" style="border-color: var(--c-border);">
+      <!-- Primary Header Row -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 cursor-pointer text-left">
+          <div class="w-8 h-8 rounded flex items-center justify-center text-white font-bold text-sm" style="background: var(--c-navy);">
+            B
+          </div>
+          <div class="leading-tight">
+            <div class="text-lg font-bold tracking-[-0.03em]" style="color: var(--c-navy);">
+              Best<span style="color: var(--c-gold);">Mint</span>
+            </div>
+            <div class="text-xs leading-none hidden sm:block" style="color: var(--c-muted);">Camera Price Index</div>
+          </div>
+        </button>
+
+        <!-- Iconic Chrono24 Global Search Bar -->
+        <div class="flex-1 max-w-xl hidden md:block">
+          <div class="relative">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--c-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="global-search"
+              type="text"
+              oninput="onSearchInput(this.value)"
+              placeholder="Search 14,820 verified mint cameras, lenses, or ref. (e.g. a7 IV, X100VI, Q3)..."
+              class="w-full pl-10 pr-4 py-2 text-xs rounded-full border outline-none transition-colors"
+              style="background: var(--c-surface); border-color: var(--c-border); color: var(--c-navy);"
+            />
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Flavor Switcher -->
+          <div class="hidden sm:flex items-center rounded-full p-0.5 border text-xs" style="background: var(--c-surface); border-color: var(--c-border);">
+            <button onclick="setFlavor('classic')" id="btn-flavor-classic" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer">Navy &amp; Gold</button>
+            <button onclick="setFlavor('minimal')" id="btn-flavor-minimal" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer">Slate &amp; Mint</button>
+          </div>
+
+          <label class="flex items-center gap-1.5 text-xs cursor-pointer select-none px-2 py-1 rounded border" style="border-color: var(--c-border); color: var(--c-muted);">
+            <input type="checkbox" id="tax-toggle" onchange="toggleTax()" class="accent-[#141D2B]" />
+            <span class="hidden lg:inline">+8.25% Tax</span>
+            <span class="lg:hidden">Tax</span>
+          </label>
+
+          <button onclick="showToast('Saved Watchlist: ' + savedIds.size + ' camera(s) tracked for price drops')" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium cursor-pointer hover:bg-[#F5F6F8]" style="border-color: var(--c-border); color: var(--c-navy);">
+            <span>♡</span>
+            <span class="hidden sm:inline">Saved</span>
+            <span id="saved-count" class="mono text-xs font-semibold" style="color: var(--c-gold);">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Secondary Navigation Row (Chrono24 Menu Strip) -->
+      <div class="border-t" style="border-color: var(--c-border);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+          <nav class="flex items-center gap-6 text-xs font-medium whitespace-nowrap">
+            <button onclick="navigate('home')" id="nav-home" class="py-3 border-b-2 transition-colors cursor-pointer">Marketplace Home</button>
+            <button onclick="navigate('detail')" id="nav-detail" class="py-3 border-b-2 transition-colors cursor-pointer">Camera Detail &amp; Price Gauge</button>
+            <button onclick="navigate('index')" id="nav-index" class="py-3 border-b-2 transition-colors cursor-pointer flex items-center gap-1.5">
+              MintPulse Index
+              <span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background: var(--c-gold-bg); color: var(--c-gold);">Live</span>
+            </button>
+            <button onclick="navigate('crosswalk')" id="nav-crosswalk" class="py-3 border-b-2 transition-colors cursor-pointer">Condition Crosswalk</button>
+          </nav>
+          <div class="hidden lg:flex items-center gap-2 text-xs shrink-0" style="color: var(--c-muted);">
+            <span class="w-2 h-2 rounded-full inline-block" style="background: var(--c-green);"></span>
+            <span>Synced 4m ago · 6 Authorized US Dealers · USD</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT MOUNT -->
+    <main id="page-root" class="flex-1"></main>
+
+    <!-- CHRONO24-STYLE LUXURY FOOTER -->
+    <footer class="mt-16 border-t text-xs" style="background: var(--c-navy); color: #CBD5E1; border-color: #243044;">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="space-y-2.5">
+          <div class="text-base font-bold text-white tracking-tight">Best<span style="color: var(--c-gold);">Mint</span></div>
+          <p class="leading-relaxed text-[#94A3B8]">
+            The North America price index for verified Mint &amp; Open-Box mirrorless camera bodies and lenses. Standardized condition grading across MPB, KEH, B&amp;H, Adorama, Best Buy, and eBay Top Rated Plus.
+          </p>
+        </div>
+        <div>
+          <div class="font-semibold text-white mb-2.5">Buy with Confidence</div>
+          <ul class="space-y-1.5 text-[#94A3B8]">
+            <li>Optics-First Grade Crosswalk</li>
+            <li>Verified US Dealer Warranties</li>
+            <li>5-Point Delivery Inspection</li>
+            <li>Price Drop Email Alerts</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-white mb-2.5">Market Data</div>
+          <ul class="space-y-1.5 text-[#94A3B8]">
+            <li>MintPulse Camera Index</li>
+            <li>90-Day Fair Market Value (FMV)</li>
+            <li>Instant Trade-In Floor Spread</li>
+            <li>Above-MSRP Scarcity Monitor</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-white mb-2.5">Transparency</div>
+          <ul class="space-y-1.5 text-[#94A3B8]">
+            <li>Grading Methodology</li>
+            <li>FTC Affiliate Disclosure</li>
+            <li>US Market · English · USD</li>
+            <li>bestmint.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap justify-between gap-2 text-[#94A3B8]">
+          <span>© 2026 bestmint.com — Verified Mint Camera &amp; Lens Price Index</span>
+          <span>North America · USD</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-md text-xs font-medium text-white shadow-lg" style="background: #141D2B;"></div>
+
+  <script>
+    // =========================================================================
+    // DATA: 5 Pilot Flagship SKUs + ChronoPulse-style Brand Indexes
+    // =========================================================================
+    const SKUS = [
+      {
+        id: 'sony-a7-iv',
+        refCode: 'ILCE-7M4',
+        brand: 'Sony',
+        category: 'BODY',
+        mount: 'E-Mount Full-Frame',
+        name: 'Sony Alpha a7 IV',
+        subtitle: 'Body Only · 33MP BSI-CMOS · 4K60 10-bit',
+        image: 'sony_a7iv_studio_1797060032449.jpg',
+        msrp: 2498,
+        bestMint: 1849,
+        bestMintDealer: 'MPB',
+        bestMintRating: '4.9',
+        bestMintRaw: 'Like New',
+        bestMintTier: 'MINT_PLUS',
+        warranty: '180-Day Warranty',
+        returns: '14-Day Returns',
+        fmv90d: 1920,
+        tradeInFloor: 1480,
+        retentionPct: 76.9,
+        trend90d: -4.2,
+        scarcityWarning: false,
+        priceRating: 'Good Price',
+        gaugePos: 26, // 0-100 on Chrono24 Fair Market Price bar (lower = better deal)
+        verdict: 'Deeply liquid secondary market. Verified Mint+ bodies trade 26% below retail MSRP with full 180-day dealer warranties, making open-box/Mint the clear sweet spot.',
+        specs: [
+          ['Reference Code', 'ILCE-7M4'],
+          ['Sensor', '33.0MP Full-Frame Exmor R BSI'],
+          ['Lens Mount', 'Sony E-Mount'],
+          ['Shutter Rating', '200,000 Actuations'],
+          ['Card Slots', 'CFexpress Type A + Dual SD UHS-II'],
+          ['Instant Trade-In Floor', '$1,480 (MPB/KEH)']
+        ],
+        checklist: [
+          'Verify shutter actuation count via EXIF (target under 5,000 for Mint+).',
+          'Inspect articulating LCD hinge play and rear EVF diopter coating.',
+          'Check Sony NP-FZ100 battery health and original USB-C port door seal.',
+          'Confirm sensor clean of dust/oil spots at f/16 against uniform white.',
+          'Verify US model serial prefix (avoid gray-market non-US firmware locks).'
+        ],
+        history: [
+          { date: 'Sep 15', mint: 1965, nearMint: 1810 },
+          { date: 'Sep 29', mint: 1950, nearMint: 1795 },
+          { date: 'Oct 13', mint: 1938, nearMint: 1785 },
+          { date: 'Oct 27', mint: 1925, nearMint: 1770 },
+          { date: 'Nov 10', mint: 1895, nearMint: 1745 },
+          { date: 'Nov 24', mint: 1869, nearMint: 1720 },
+          { date: 'Dec 11', mint: 1849, nearMint: 1705 }
+        ],
+        listings: [
+          { id: 'l1', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Like New', tier: 'MINT_PLUS', price: 1849, warranty: '180d', returns: '14d', note: 'Shutter: 1,420 · Orig. Box + Battery', soldOut: false },
+          { id: 'l2', dealer: 'KEH', rating: '4.8', reviews: '12.1k', rawGrade: 'LN-', tier: 'MINT', price: 1889, warranty: '180d', returns: '21d', note: 'Body Cap + Strap · Clean Sensor', soldOut: false },
+          { id: 'l3', dealer: 'Adorama Used', rating: '4.7', reviews: '9.3k', rawGrade: 'E+', tier: 'MINT', price: 1899, warranty: '90d', returns: '30d', note: 'Minor baseplate mark · Orig. Battery', soldOut: false },
+          { id: 'l4', dealer: 'B&H Used', rating: '4.9', reviews: '24.6k', rawGrade: '9+', tier: 'MINT', price: 1919, warranty: '90d', returns: '30d', note: 'Dept. Inspected · Includes Charger', soldOut: false },
+          { id: 'l5', dealer: 'Best Buy Open-Box', rating: '4.8', reviews: '31.0k', rawGrade: 'Open-Box Excellent', tier: 'MINT_PLUS', price: 1989, warranty: '365d Mfg', returns: '15d', note: 'Full Sony USA Mfg Warranty', soldOut: false },
+          { id: 'l6', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Good', tier: 'NEAR_MINT', price: 1719, warranty: '180d', returns: '14d', note: 'Shutter: 14,800 · Slight grip sheen', soldOut: false },
+          { id: 'l7', dealer: 'KEH', rating: '4.8', reviews: '12.1k', rawGrade: 'LN', tier: 'MINT_PLUS', price: 1819, warranty: '180d', returns: '21d', note: 'Sold 3h ago · Boxed Mint+ unit', soldOut: true }
+        ]
+      },
+      {
+        id: 'fuji-x100vi',
+        refCode: 'X100VI-SLV',
+        brand: 'Fujifilm',
+        category: 'BODY',
+        mount: 'Fixed 23mm f/2 II',
+        name: 'Fujifilm X100VI (Silver)',
+        subtitle: '40.2MP X-Trans 5 HR · 6-Stop IBIS · Hybrid OVF',
+        image: 'fuji_x100vi_studio_1797060040390.jpg',
+        msrp: 1599,
+        bestMint: 1629,
+        bestMintDealer: 'Best Buy Open-Box',
+        bestMintRating: '4.8',
+        bestMintRaw: 'Open-Box Excellent',
+        bestMintTier: 'MINT_PLUS',
+        warranty: '365-Day Mfg Warranty',
+        returns: '15-Day Returns',
+        fmv90d: 1710,
+        tradeInFloor: 1340,
+        retentionPct: 106.9,
+        trend90d: +6.8,
+        scarcityWarning: true,
+        priceRating: 'Above MSRP',
+        gaugePos: 82,
+        verdict: 'Scarcity Advisory: Due to sustained retail backorders, Mint+ units still trade $30–$120 above $1,599 MSRP. Best Buy Open-Box Excellent restocks offer the narrowest spread with full 1-year Fujifilm USA coverage.',
+        specs: [
+          ['Reference Code', 'X100VI-SLV'],
+          ['Sensor', '40.2MP APS-C X-Trans 5 HR'],
+          ['Fixed Lens', 'Fujinon 23mm f/2 (35mm eq.)'],
+          ['Stabilization', '5-Axis IBIS (6.0 stops)'],
+          ['Internal Filter', 'Built-in 4-Stop ND Filter'],
+          ['Instant Trade-In Floor', '$1,340 (MPB/KEH)']
+        ],
+        checklist: [
+          'Check shutter count in Menu > User Setting (verify under 1,500 for Mint+).',
+          'Inspect silver anodized top plate corners and strap lug eyelets for rub.',
+          'Cycle OVF/EVF front lever to verify crisp optical curtain actuation.',
+          'Verify built-in 4-stop ND filter engages cleanly without vignette.',
+          'Confirm original LH-X100 ring or weather-sealing adapter status.'
+        ],
+        history: [
+          { date: 'Sep 15', mint: 1790, nearMint: 1660 },
+          { date: 'Sep 29', mint: 1765, nearMint: 1640 },
+          { date: 'Oct 13', mint: 1740, nearMint: 1620 },
+          { date: 'Oct 27', mint: 1720, nearMint: 1605 },
+          { date: 'Nov 10', mint: 1685, nearMint: 1580 },
+          { date: 'Nov 24', mint: 1655, nearMint: 1565 },
+          { date: 'Dec 11', mint: 1629, nearMint: 1549 }
+        ],
+        listings: [
+          { id: 'f1', dealer: 'Best Buy Open-Box', rating: '4.8', reviews: '31.0k', rawGrade: 'Open-Box Excellent', tier: 'MINT_PLUS', price: 1629, warranty: '365d Mfg', returns: '15d', note: 'Lowest above-MSRP spread (+$30)', soldOut: false },
+          { id: 'f2', dealer: 'B&H Used', rating: '4.9', reviews: '24.6k', rawGrade: '9+', tier: 'MINT', price: 1679, warranty: '90d', returns: '30d', note: 'Clean OVF · Includes NP-W126S', soldOut: false },
+          { id: 'f3', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Like New', tier: 'MINT_PLUS', price: 1689, warranty: '180d', returns: '14d', note: 'Shutter: 400 · Boxed Silver', soldOut: false },
+          { id: 'f4', dealer: 'KEH', rating: '4.8', reviews: '12.1k', rawGrade: 'EX+', tier: 'NEAR_MINT', price: 1559, warranty: '180d', returns: '21d', note: 'Faint lug mark · Optics spotless', soldOut: false },
+          { id: 'f5', dealer: 'eBay Top Rated Plus', rating: '4.9', reviews: '4.2k', rawGrade: 'Open Box', tier: 'MINT_PLUS', price: 1715, warranty: '30d MBG', returns: '30d', note: 'US Authorized Dealer · Sealed Acc.', soldOut: false },
+          { id: 'f6', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Like New', tier: 'MINT_PLUS', price: 1599, warranty: '180d', returns: '14d', note: 'Sold 42m ago at MSRP', soldOut: true }
+        ]
+      },
+      {
+        id: 'sony-2470-gm2',
+        refCode: 'SEL2470GM2',
+        brand: 'Sony',
+        category: 'LENS',
+        mount: 'E-Mount Full-Frame',
+        name: 'Sony FE 24-70mm f/2.8 GM II',
+        subtitle: 'G Master II · 4x XD Linear Motors · 695g',
+        image: 'sony_2470gm2_studio_1797060033950.jpg',
+        msrp: 2298,
+        bestMint: 1789,
+        bestMintDealer: 'KEH',
+        bestMintRating: '4.8',
+        bestMintRaw: 'LN-',
+        bestMintTier: 'MINT',
+        warranty: '180-Day Warranty',
+        returns: '21-Day Returns',
+        fmv90d: 1865,
+        tradeInFloor: 1410,
+        retentionPct: 81.2,
+        trend90d: -3.1,
+        scarcityWarning: false,
+        priceRating: 'Good Price',
+        gaugePos: 24,
+        verdict: 'Flagship glass holds 81% of retail value, yet KEH LN- and MPB Like New units save $450–$510 with identical optical sharpness and 180-day coverage.',
+        specs: [
+          ['Reference Code', 'SEL2470GM2'],
+          ['Focal Range', '24–70mm f/2.8 Constant'],
+          ['Filter Thread', '82mm Front Element'],
+          ['Weight', '695g (24.5 oz)'],
+          ['Aperture Control', 'De-clickable Ring + Iris Lock'],
+          ['Instant Trade-In Floor', '$1,410 (MPB/KEH)']
+        ],
+        checklist: [
+          'Inspect front/rear elements under LED for micro-coating marks or dust.',
+          'Test Smooth / Tight zoom torque switch at 24mm, 50mm, and 70mm.',
+          'Verify aperture ring de-click switch and iris lock engage cleanly.',
+          'Check ALC-SH168 petal hood locking button and filter window slider.',
+          'Confirm E-mount brass flange shows zero impact dings or loose screws.'
+        ],
+        history: [
+          { date: 'Sep 15', mint: 1910, nearMint: 1775 },
+          { date: 'Sep 29', mint: 1895, nearMint: 1760 },
+          { date: 'Oct 13', mint: 1880, nearMint: 1745 },
+          { date: 'Oct 27', mint: 1865, nearMint: 1730 },
+          { date: 'Nov 10', mint: 1840, nearMint: 1715 },
+          { date: 'Nov 24', mint: 1815, nearMint: 1695 },
+          { date: 'Dec 11', mint: 1789, nearMint: 1680 }
+        ],
+        listings: [
+          { id: 'g1', dealer: 'KEH', rating: '4.8', reviews: '12.1k', rawGrade: 'LN-', tier: 'MINT', price: 1789, warranty: '180d', returns: '21d', note: 'Hood + Caps + Case · Spotless glass', soldOut: false },
+          { id: 'g2', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Like New', tier: 'MINT_PLUS', price: 1839, warranty: '180d', returns: '14d', note: 'Original Box + Soft Case', soldOut: false },
+          { id: 'g3', dealer: 'B&H Used', rating: '4.9', reviews: '24.6k', rawGrade: '10', tier: 'MINT_PLUS', price: 1879, warranty: '90d', returns: '30d', note: 'Indistinguishable from new', soldOut: false },
+          { id: 'g4', dealer: 'Adorama Used', rating: '4.7', reviews: '9.3k', rawGrade: 'E', tier: 'NEAR_MINT', price: 1699, warranty: '90d', returns: '30d', note: 'Minor hood rub · 100% clean optics', soldOut: false },
+          { id: 'g5', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Excellent', tier: 'MINT', price: 1749, warranty: '180d', returns: '14d', note: 'Sold 5h ago', soldOut: true }
+        ]
+      },
+      {
+        id: 'canon-eos-r5',
+        refCode: 'EOS-R5-BODY',
+        brand: 'Canon',
+        category: 'BODY',
+        mount: 'RF-Mount Full-Frame',
+        name: 'Canon EOS R5',
+        subtitle: 'Body Only · 45MP CMOS · 8K RAW · 8-Stop IBIS',
+        image: 'canon_r5_studio_1797060033400.jpg',
+        msrp: 3399,
+        bestMint: 2149,
+        bestMintDealer: 'MPB',
+        bestMintRating: '4.9',
+        bestMintRaw: 'Like New',
+        bestMintTier: 'MINT_PLUS',
+        warranty: '180-Day Warranty',
+        returns: '14-Day Returns',
+        fmv90d: 2280,
+        tradeInFloor: 1720,
+        retentionPct: 67.1,
+        trend90d: -7.1,
+        scarcityWarning: false,
+        priceRating: 'Great Deal',
+        gaugePos: 16,
+        verdict: 'Following the R5 Mark II launch, original EOS R5 Mint+ bodies offer the steepest verified discount in the index (-36.8% vs MSRP) with abundant low-shutter inventory.',
+        specs: [
+          ['Reference Code', 'EOS-R5-BODY'],
+          ['Sensor', '45.0MP Full-Frame CMOS'],
+          ['Lens Mount', 'Canon RF'],
+          ['Shutter Rating', '500,000 Actuations'],
+          ['Video', '8K30 RAW / 4K120 10-bit'],
+          ['Instant Trade-In Floor', '$1,720 (MPB/KEH)']
+        ],
+        checklist: [
+          'Check shutter count via Canon utility (under 10,000 ideal for Mint+).',
+          'Inspect top OLED status display for scratches or dim segments.',
+          'Confirm LP-E6NH battery included (required for max burst rate).',
+          'Verify CFexpress Type B & SD UHS-II card door latch closes flush.',
+          'Check IBIS sensor lock and hot shoe contacts for oxidation.'
+        ],
+        history: [
+          { date: 'Sep 15', mint: 2390, nearMint: 2140 },
+          { date: 'Sep 29', mint: 2350, nearMint: 2105 },
+          { date: 'Oct 13', mint: 2310, nearMint: 2070 },
+          { date: 'Oct 27', mint: 2265, nearMint: 2025 },
+          { date: 'Nov 10', mint: 2220, nearMint: 1990 },
+          { date: 'Nov 24', mint: 2180, nearMint: 1960 },
+          { date: 'Dec 11', mint: 2149, nearMint: 1935 }
+        ],
+        listings: [
+          { id: 'c1', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Like New', tier: 'MINT_PLUS', price: 2149, warranty: '180d', returns: '14d', note: 'Shutter: 3,200 · Box + LP-E6NH', soldOut: false },
+          { id: 'c2', dealer: 'KEH', rating: '4.8', reviews: '12.1k', rawGrade: 'LN-', tier: 'MINT', price: 2195, warranty: '180d', returns: '21d', note: 'Clean body · Charger + Strap', soldOut: false },
+          { id: 'c3', dealer: 'B&H Used', rating: '4.9', reviews: '24.6k', rawGrade: '9+', tier: 'MINT', price: 2249, warranty: '90d', returns: '30d', note: 'B&H Inspected · Low Actuations', soldOut: false },
+          { id: 'c4', dealer: 'Adorama Used', rating: '4.7', reviews: '9.3k', rawGrade: 'E', tier: 'NEAR_MINT', price: 1949, warranty: '90d', returns: '30d', note: 'Light brassing near strap lug', soldOut: false },
+          { id: 'c5', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Like New', tier: 'MINT_PLUS', price: 2099, warranty: '180d', returns: '14d', note: 'Sold 6h ago', soldOut: true }
+        ]
+      },
+      {
+        id: 'leica-q3',
+        refCode: 'LEICA-19080',
+        brand: 'Leica',
+        category: 'BODY',
+        mount: 'Fixed 28mm Summilux',
+        name: 'Leica Q3',
+        subtitle: '60MP Triple-Res · Summilux 28mm f/1.7 ASPH',
+        image: 'leica_q3_studio_1797060033662.jpg',
+        msrp: 6295,
+        bestMint: 5390,
+        bestMintDealer: 'B&H Used',
+        bestMintRating: '4.9',
+        bestMintRaw: '9+',
+        bestMintTier: 'MINT',
+        warranty: '90-Day Warranty',
+        returns: '30-Day Returns',
+        fmv90d: 5580,
+        tradeInFloor: 4450,
+        retentionPct: 88.6,
+        trend90d: +2.1,
+        scarcityWarning: false,
+        priceRating: 'Fair Price',
+        gaugePos: 34,
+        verdict: 'Strongest value retention (88.6%) among full-frame bodies. Verified B&H 9+ and MPB Like New units save ~$905 off retail—prioritize complete presentation box and metal hood.',
+        specs: [
+          ['Reference Code', 'LEICA-19080'],
+          ['Sensor', '60MP Full-Frame BSI (60/36/18)'],
+          ['Lens', 'Summilux 28mm f/1.7 ASPH'],
+          ['Viewfinder', '5.76M-Dot OLED EVF'],
+          ['Weather Sealing', 'IP52 Dust & Spray Resistant'],
+          ['Instant Trade-In Floor', '$4,450 (MPB/KEH)']
+        ],
+        checklist: [
+          'Verify complete Leica presentation box, grey pouches, and test certificate.',
+          'Inspect rectangular metal lens hood corners and thread ring for paint wear.',
+          'Check macro ring switch transition and manual focus tab detent.',
+          'Confirm BP-SCL6 battery and original Leica charging accessories included.',
+          'Test tilting LCD ribbon and rear leatherette adhesion around thumb rest.'
+        ],
+        history: [
+          { date: 'Sep 15', mint: 5690, nearMint: 5320 },
+          { date: 'Sep 29', mint: 5650, nearMint: 5290 },
+          { date: 'Oct 13', mint: 5610, nearMint: 5250 },
+          { date: 'Oct 27', mint: 5560, nearMint: 5210 },
+          { date: 'Nov 10', mint: 5495, nearMint: 5175 },
+          { date: 'Nov 24', mint: 5440, nearMint: 5130 },
+          { date: 'Dec 11', mint: 5390, nearMint: 5090 }
+        ],
+        listings: [
+          { id: 'q1', dealer: 'B&H Used', rating: '4.9', reviews: '24.6k', rawGrade: '9+', tier: 'MINT', price: 5390, warranty: '90d', returns: '30d', note: 'Complete Box · Orig. Hood + BP-SCL6', soldOut: false },
+          { id: 'q2', dealer: 'KEH', rating: '4.8', reviews: '12.1k', rawGrade: 'LN-', tier: 'MINT', price: 5469, warranty: '180d', returns: '21d', note: 'Includes Hood + Cap + Charger', soldOut: false },
+          { id: 'q3', dealer: 'MPB', rating: '4.9', reviews: '18.4k', rawGrade: 'Like New', tier: 'MINT_PLUS', price: 5499, warranty: '180d', returns: '14d', note: 'Indistinguishable from new · Boxed', soldOut: false },
+          { id: 'q4', dealer: 'Adorama Used', rating: '4.7', reviews: '9.3k', rawGrade: 'E', tier: 'NEAR_MINT', price: 5095, warranty: '90d', returns: '30d', note: 'Minor hood edge wear · Optics 10/10', soldOut: false },
+          { id: 'q5', dealer: 'B&H Used', rating: '4.9', reviews: '24.6k', rawGrade: '10', tier: 'MINT_PLUS', price: 5349, warranty: '90d', returns: '30d', note: 'Sold 1d ago', soldOut: true }
+        ]
+      }
+    ];
+
+    const BRAND_INDEXES = [
+      { id: 'ALL', name: 'Market Overview', delta: '-1.8%', positive: false, pts: 982, series: [1000, 996, 991, 989, 986, 984, 982] },
+      { id: 'Sony', name: 'Sony Alpha', delta: '-4.2%', positive: false, pts: 958, series: [1000, 992, 984, 976, 970, 963, 958] },
+      { id: 'Fujifilm', name: 'Fujifilm X', delta: '+6.8%', positive: true, pts: 1068, series: [1000, 1018, 1034, 1052, 1060, 1064, 1068] },
+      { id: 'Canon', name: 'Canon RF', delta: '-7.1%', positive: false, pts: 929, series: [1000, 985, 972, 960, 948, 937, 929] },
+      { id: 'Leica', name: 'Leica Q / M', delta: '+2.1%', positive: true, pts: 1021, series: [1000, 1004, 1008, 1012, 1016, 1019, 1021] }
+    ];
+
+    const CROSSWALK = [
+      { tier: 'MINT_PLUS', label: 'Mint+', desc: 'Indistinguishable from new; factory box & accessories usually intact', mpb: 'Like New', keh: 'LN', bh: '10', adorama: 'D', bestbuy: 'Open-Box Excellent', ebay: 'Open Box' },
+      { tier: 'MINT', label: 'Mint', desc: 'Spotless glass & sensor; negligible micro-wear under close inspection', mpb: 'Excellent', keh: 'LN-', bh: '9+', adorama: 'E+', bestbuy: 'Open-Box Good', ebay: 'Certified Refurbished' },
+      { tier: 'NEAR_MINT', label: 'Near Mint', desc: 'Minor grip or hood rub; 100% clean optics & electronics', mpb: 'Good', keh: 'EX+', bh: '9', adorama: 'E', bestbuy: 'Open-Box Fair', ebay: 'Used - Near Mint' }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let currentView = 'home'; // 'home' | 'detail' | 'index' | 'crosswalk'
+    let currentFlavor = 'classic'; // 'classic' | 'minimal'
+    let currentSkuId = 'sony-a7-iv';
+    let selectedBrand = 'ALL';
+    let searchQuery = '';
+    let gradeFilter = 'ALL';
+    let detailTab = 'specs'; // 'specs' | 'checklist' | 'crosswalk'
+    let activeIndexBrand = 'ALL';
+    let includeTax = false;
+    let hoveredChartIdx = null;
+    const savedIds = new Set(['sony-a7-iv']);
+
+    const TAX_RATE = 0.0825;
+
+    function fmt(n) {
+      const v = includeTax ? Math.round(n * (1 + TAX_RATE)) : n;
+      return '$' + v.toLocaleString('en-US');
+    }
+
+    function fmtRaw(n) {
+      return '$' + n.toLocaleString('en-US');
+    }
+
+    function tierLabel(t) {
+      return t === 'MINT_PLUS' ? 'Mint+' : (t === 'MINT' ? 'Mint' : 'Near Mint');
+    }
+
+    function getSku() {
+      return SKUS.find(s => s.id === currentSkuId) || SKUS[0];
+    }
+
+    function navigate(view, skuId) {
+      currentView = view;
+      if (skuId) {
+        currentSkuId = skuId;
+        gradeFilter = 'ALL';
+        hoveredChartIdx = null;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function setFlavor(flavor) {
+      currentFlavor = flavor;
+      const shell = document.getElementById('app-shell');
+      shell.className = `flavor-${flavor} min-h-screen flex flex-col`;
+      render();
+    }
+
+    function toggleTax() {
+      includeTax = document.getElementById('tax-toggle').checked;
+      render();
+    }
+
+    function toggleSave(id, e) {
+      if (e) e.stopPropagation();
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast('Removed from Saved Watchlist');
+      } else {
+        savedIds.add(id);
+        showToast('Saved to Watchlist — Price drop alerts active');
+      }
+      render();
+    }
+
+    function setBrandFilter(brand) {
+      selectedBrand = brand;
+      render();
+    }
+
+    function onSearchInput(val) {
+      searchQuery = val.trim().toLowerCase();
+      if (currentView !== 'home') currentView = 'home';
+      render();
+    }
+
+    function setGradeFilter(g) {
+      gradeFilter = g;
+      render();
+    }
+
+    function setDetailTab(tab) {
+      detailTab = tab;
+      render();
+    }
+
+    function setIndexBrand(b) {
+      activeIndexBrand = b;
+      render();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    // =========================================================================
+    // INTERACTIVE CHRONO24-STYLE PRICE DEVELOPMENT CHART (SVG)
+    // =========================================================================
+    function buildDetailChart(sku) {
+      const W = 680, H = 225;
+      const padL = 16, padR = 64, padT = 18, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = [sku.msrp, sku.tradeInFloor, ...sku.history.map(d => d.mint), ...sku.history.map(d => d.nearMint)];
+      const yMin = Math.floor((Math.min(...vals) - 80) / 50) * 50;
+      const yMax = Math.ceil((Math.max(...vals) + 80) / 50) * 50;
+
+      const xAt = i => padL + (i / (sku.history.length - 1)) * plotW;
+      const yAt = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+      const primaryLine = currentFlavor === 'classic' ? '#141D2B' : '#0E7C53';
+      const areaFill = currentFlavor === 'classic' ? 'rgba(20, 29, 43, 0.06)' : 'rgba(14, 124, 83, 0.08)';
+      const nearLine = '#94A3B8';
+
+      let grid = '';
+      for (let t = 0; t <= 4; t++) {
+        const val = Math.round(yMin + (t / 4) * (yMax - yMin));
+        const y = yAt(val);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E3E6EC" stroke-dasharray="3 3" />`;
+        grid += `<text x="${W - padR + 8}" y="${y + 4}" fill="#5E6775" font-size="12" font-family="ui-monospace, monospace">${fmtRaw(val)}</text>`;
+      }
+
+      const mintPts = sku.history.map((d, i) => `${xAt(i)},${yAt(d.mint)}`).join(' ');
+      const nearPts = sku.history.map((d, i) => `${xAt(i)},${yAt(d.nearMint)}`).join(' ');
+      const areaPts = `${padL},${H - padB} ${mintPts} ${xAt(sku.history.length - 1)},${H - padB}`;
+
+      const yMsrp = yAt(sku.msrp);
+      const yFloor = yAt(sku.tradeInFloor);
+
+      const idx = hoveredChartIdx !== null ? hoveredChartIdx : sku.history.length - 1;
+      const pt = sku.history[idx];
+      const cx = xAt(idx);
+
+      const xLabels = sku.history.map((d, i) => {
+        if (i % 2 !== 0 && i !== sku.history.length - 1) return '';
+        const anchor = i === 0 ? 'start' : (i === sku.history.length - 1 ? 'end' : 'middle');
+        return `<text x="${xAt(i)}" y="${H - 6}" text-anchor="${anchor}" fill="#5E6775" font-size="12" font-family="ui-monospace, monospace">${d.date}</text>`;
+      }).join('');
+
+      const hitZones = sku.history.map((_, i) => {
+        const w = plotW / sku.history.length;
+        return `<rect x="${xAt(i) - w/2}" y="${padT}" width="${w}" height="${plotH}" fill="transparent" class="cursor-crosshair" onmouseenter="onDetailChartHover(${i})" ontouchstart="onDetailChartHover(${i})" />`;
+      }).join('');
+
+      return `
+        <div class="w-full overflow-x-auto no-scrollbar">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-xs">
+            <div class="flex items-center gap-4" style="color: var(--c-muted);">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block" style="background:${primaryLine}"></span>Mint Avg</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block bg-[#94A3B8]"></span>Near Mint Avg</span>
+            </div>
+            <div class="mono tabular text-xs font-medium" style="color: var(--c-navy);">
+              ${pt.date}: <strong>Mint ${fmtRaw(pt.mint)}</strong> <span class="ml-2 font-normal" style="color: var(--c-muted);">Near Mint ${fmtRaw(pt.nearMint)}</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[460px] select-none">
+            ${grid}
+            <line x1="${padL}" y1="${yMsrp}" x2="${W - padR}" y2="${yMsrp}" stroke="#B68A45" stroke-dasharray="5 4" stroke-width="1.2" />
+            <text x="${padL + 4}" y="${Math.max(padT + 12, yMsrp - 5)}" fill="#B68A45" font-size="12" font-family="ui-monospace, monospace">MSRP ${fmtRaw(sku.msrp)}</text>
+            <line x1="${padL}" y1="${yFloor}" x2="${W - padR}" y2="${yFloor}" stroke="#94A3B8" stroke-dasharray="3 3" stroke-width="1.2" />
+            <text x="${padL + 4}" y="${Math.min(H - padB - 4, yFloor - 5)}" fill="#5E6775" font-size="12" font-family="ui-monospace, monospace">Trade-In Floor ${fmtRaw(sku.tradeInFloor)}</text>
+            <polygon points="${areaPts}" fill="${areaFill}" />
+            <polyline fill="none" stroke="${nearLine}" stroke-width="1.6" points="${nearPts}" />
+            <polyline fill="none" stroke="${primaryLine}" stroke-width="2.4" points="${mintPts}" />
+            <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H - padB}" stroke="#94A3B8" stroke-dasharray="2 2" />
+            <circle cx="${cx}" cy="${yAt(pt.mint)}" r="4.5" fill="${primaryLine}" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="${cx}" cy="${yAt(pt.nearMint)}" r="3.5" fill="${nearLine}" />
+            ${xLabels}
+            ${hitZones}
+          </svg>
+        </div>
+      `;
+    }
+
+    function onDetailChartHover(i) {
+      if (hoveredChartIdx === i) return;
+      hoveredChartIdx = i;
+      const el = document.getElementById('detail-chart-mount');
+      if (el) el.innerHTML = buildDetailChart(getSku());
+    }
+
+    function buildPulseChart(brandObj) {
+      const W = 720, H = 220;
+      const padL = 16, padR = 56, padT = 20, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minV = Math.min(...brandObj.series, 920);
+      const maxV = Math.max(...brandObj.series, 1080);
+      const xAt = i => padL + (i / (brandObj.series.length - 1)) * plotW;
+      const yAt = v => padT + ((maxV - v) / (maxV - minV)) * plotH;
+      const stroke = brandObj.positive ? '#117A4B' : '#141D2B';
+      const fill = brandObj.positive ? 'rgba(17,122,75,0.08)' : 'rgba(20,29,43,0.06)';
+      const dates = ['Sep 15', 'Sep 29', 'Oct 13', 'Oct 27', 'Nov 10', 'Nov 24', 'Dec 11'];
+
+      const pts = brandObj.series.map((v, i) => `${xAt(i)},${yAt(v)}`).join(' ');
+      const area = `${padL},${H - padB} ${pts} ${xAt(brandObj.series.length - 1)},${H - padB}`;
+
+      let grid = '';
+      [920, 960, 1000, 1040, 1080].forEach(v => {
+        const y = yAt(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 1000 ? '#B68A45' : '#E3E6EC'}" stroke-dasharray="${v === 1000 ? '5 4' : '2 3'}" />`;
+        grid += `<text x="${W - padR + 8}" y="${y + 4}" fill="#5E6775" font-size="12" font-family="ui-monospace, monospace">${v}</text>`;
+      });
+
+      const xLabels = dates.map((d, i) => {
+        if (i % 2 !== 0 && i !== dates.length - 1) return '';
+        const anchor = i === 0 ? 'start' : (i === dates.length - 1 ? 'end' : 'middle');
+        return `<text x="${xAt(i)}" y="${H - 6}" text-anchor="${anchor}" fill="#5E6775" font-size="12" font-family="ui-monospace, monospace">${d}</text>`;
+      }).join('');
+
+      return `
+        <div class="w-full overflow-x-auto no-scrollbar">
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[460px]">
+            ${grid}
+            <polygon points="${area}" fill="${fill}" />
+            <polyline fill="none" stroke="${stroke}" stroke-width="2.5" points="${pts}" />
+            ${brandObj.series.map((v, i) => `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="3.5" fill="${stroke}" />`).join('')}
+            ${xLabels}
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 1: CHRONO24-STYLE MARKETPLACE HOME
+    // =========================================================================
+    function renderHome() {
+      const filteredSkus = SKUS.filter(s => {
+        const matchesBrand = selectedBrand === 'ALL' || s.brand === selectedBrand;
+        const matchesQuery = !searchQuery ||
+          s.name.toLowerCase().includes(searchQuery) ||
+          s.refCode.toLowerCase().includes(searchQuery) ||
+          s.brand.toLowerCase().includes(searchQuery);
+        return matchesBrand && matchesQuery;
+      });
+
+      return `
+        <!-- LUXURY HERO BANNER (Chrono24 Style) -->
+        <section class="relative overflow-hidden bg-[#10141B]">
+          <img src="bestmint_hero_banner_1797060611818.jpg" alt="Mint condition cameras" class="w-full h-[340px] sm:h-[400px] object-cover object-center opacity-90" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0E131C]/95 via-[#0E131C]/70 to-transparent"></div>
+          <div class="absolute inset-0 flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+              <div class="max-w-xl space-y-4">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded text-xs font-medium" style="background: rgba(182, 138, 69, 0.2); color: #E7C88F; border: 1px solid rgba(182, 138, 69, 0.35);">
+                  Verified North America Camera Index
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-[-0.025em] leading-[1.1]">
+                  Find your next Mint camera at the real market price.
+                </h1>
+                <p class="text-sm text-[#CBD5E1] leading-relaxed">
+                  Compare verified Mint &amp; Open-Box mirrorless bodies and lenses across MPB, KEH, B&amp;H, Adorama, and Best Buy — with standardized optics-first grading and 90-day price history.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <a href="#marketplace-grid" class="px-5 py-2.5 rounded font-medium text-xs text-white transition-colors" style="background: var(--c-gold);">
+                    Browse Verified Listings
+                  </a>
+                  <button onclick="navigate('index')" class="px-5 py-2.5 rounded font-medium text-xs text-white border border-white/30 hover:bg-white/10 transition-colors cursor-pointer">
+                    Explore MintPulse Index →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHRONOPULSE-STYLE LIVE BRAND INDEX TICKER -->
+        <section class="border-b" style="background: var(--c-surface); border-color: var(--c-border);">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 overflow-x-auto no-scrollbar">
+            <span class="text-xs font-semibold uppercase tracking-wider shrink-0" style="color: var(--c-muted);">MintPulse 90d:</span>
+            ${BRAND_INDEXES.map(b => `
+              <button onclick="activeIndexBrand='${b.id}'; navigate('index')" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border text-xs shrink-0 hover:border-[#141D2B] transition-colors cursor-pointer" style="border-color: var(--c-border);">
+                <span class="font-medium" style="color: var(--c-navy);">${b.name}</span>
+                <span class="mono font-semibold" style="color: ${b.positive ? 'var(--c-green)' : 'var(--c-amber)'};">${b.delta}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- POPULAR BRANDS STRIP (Chrono24 Iconic 5-Tile Row) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold tracking-tight" style="color: var(--c-navy);">Popular Brands</h2>
+            ${selectedBrand !== 'ALL' ? `<button onclick="setBrandFilter('ALL')" class="text-xs font-medium underline cursor-pointer" style="color: var(--c-gold);">Show all brands</button>` : ''}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            ${['ALL', 'Sony', 'Fujifilm', 'Canon', 'Leica'].map(b => {
+              const active = selectedBrand === b;
+              return `
+                <button onclick="setBrandFilter('${b}')" class="py-3.5 px-4 rounded-md border text-center text-sm font-semibold transition-all cursor-pointer ${active ? 'text-white' : 'bg-white hover:border-[#141D2B]'}"
+                  style="${active ? 'background: var(--c-navy); border-color: var(--c-navy);' : 'border-color: var(--c-border); color: var(--c-navy);'}">
+                  ${b === 'ALL' ? 'All Brands' : b}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- MARKETPLACE LISTING GRID (Chrono24 Clean Product Cards) -->
+        <section id="marketplace-grid" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight" style="color: var(--c-navy);">Verified Mint &amp; Open-Box Deals</h2>
+              <p class="text-xs mt-0.5" style="color: var(--c-muted);">Click any camera or lens to inspect its Chrono24-style Fair Market Price Gauge and compare all US dealers.</p>
+            </div>
+            <span class="text-xs mono" style="color: var(--c-muted);">${filteredSkus.length} models · ${includeTax ? 'Est. Tax Included' : 'Pre-Tax USD'}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${filteredSkus.map(s => {
+              const saved = savedIds.has(s.id);
+              const diffMsrp = s.msrp - s.bestMint;
+              return `
+                <article onclick="navigate('detail', '${s.id}')" class="group bg-white rounded-lg border overflow-hidden cursor-pointer transition-all hover:shadow-md flex flex-col justify-between" style="border-color: var(--c-border);">
+                  <div>
+                    <!-- Studio Photo Container -->
+                    <div class="relative bg-[#ECECE8] overflow-hidden">
+                      <img src="${s.image}" alt="${s.name}" class="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                      <!-- Condition Badge -->
+                      <span class="absolute top-3 left-3 px-2.5 py-1 rounded text-xs font-semibold" style="background: rgba(255,255,255,0.92); color: ${s.bestMintTier === 'MINT_PLUS' ? 'var(--c-green)' : 'var(--c-navy)'};">
+                        ${tierLabel(s.bestMintTier)} · ${s.bestMintRaw}
+                      </span>
+                      <!-- Heart Watchlist Button -->
+                      <button onclick="toggleSave('${s.id}', event)" aria-label="Save to watchlist" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-sm hover:bg-white cursor-pointer" style="color: ${saved ? '#DC2626' : '#64748B'};">
+                        ${saved ? '♥' : '♡'}
+                      </button>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-4 space-y-2">
+                      <div class="flex items-center justify-between text-xs" style="color: var(--c-muted);">
+                        <span>${s.brand} · ${s.refCode}</span>
+                        <span class="px-2 py-0.5 rounded font-medium" style="background: ${s.scarcityWarning ? 'var(--c-amber-bg)' : 'var(--c-green-bg)'}; color: ${s.scarcityWarning ? 'var(--c-amber)' : 'var(--c-green)'};">
+                          ${s.priceRating}
+                        </span>
+                      </div>
+                      <h3 class="text-base font-bold leading-snug group-hover:underline" style="color: var(--c-navy);">${s.name}</h3>
+                      <p class="text-xs line-clamp-1" style="color: var(--c-muted);">${s.subtitle}</p>
+
+                      <!-- Price Row -->
+                      <div class="pt-2 flex items-baseline justify-between gap-2">
+                        <div>
+                          <div class="mono text-xl font-bold tabular" style="color: var(--c-navy);">${fmt(s.bestMint)}</div>
+                          <div class="text-xs" style="color: var(--c-muted);">
+                            ${diffMsrp > 0 ? `Save ${fmtRaw(diffMsrp)} vs MSRP ${fmtRaw(s.msrp)}` : `+$${Math.abs(diffMsrp)} vs MSRP (Scarcity)`}
+                          </div>
+                        </div>
+                        <div class="text-right text-xs" style="color: var(--c-muted);">
+                          <div>90d FMV: <span class="mono font-medium" style="color: var(--c-navy);">${fmt(s.fmv90d)}</span></div>
+                          <div>${s.listings.filter(l => !l.soldOut).length} verified offers</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Dealer Trust Footer -->
+                  <div class="px-4 py-3 border-t flex items-center justify-between text-xs" style="background: var(--c-surface); border-color: var(--c-border);">
+                    <div class="flex items-center gap-1.5 font-medium" style="color: var(--c-navy);">
+                      <span>🇺🇸</span>
+                      <span>${s.bestMintDealer}</span>
+                      <span style="color: var(--c-gold);">★ ${s.bestMintRating}</span>
+                    </div>
+                    <span style="color: var(--c-muted);">${s.warranty}</span>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- CHRONO24-STYLE BUYER CONFIDENCE & 4-STEP TRUST BAR -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-14">
+          <div class="rounded-lg border p-6 sm:p-8" style="background: var(--c-surface); border-color: var(--c-border);">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+              <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--c-gold);">BestMint Buyer Confidence</div>
+              <h2 class="text-2xl font-bold mt-1 tracking-tight" style="color: var(--c-navy);">The Safest Way to Buy Pre-Owned Mirrorless Gear</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${[
+                ['01', 'Standardized Optics Grading', 'We translate MPB, KEH, B&H, Adorama, and Best Buy condition labels into 3 clean optics-first tiers.'],
+                ['02', 'Fair Market Price Gauge', 'Instantly see whether a listing is a Good Price, Fair Price, or above-MSRP scarcity before clicking.'],
+                ['03', 'Verified Dealer Warranties', 'Every indexed listing comes from an established US dealer with 90–365 day warranty & 14–30 day returns.'],
+                ['04', 'Instant Trade-In Floor', 'Know your exact downside liquidity against instant MPB/KEH buyback quotes before you buy.']
+              ].map(([num, title, desc]) => `
+                <div class="bg-white rounded-md border p-4 space-y-2" style="border-color: var(--c-border);">
+                  <div class="mono text-xs font-bold" style="color: var(--c-gold);">${num}</div>
+                  <div class="text-sm font-bold" style="color: var(--c-navy);">${title}</div>
+                  <p class="text-xs leading-relaxed" style="color: var(--c-muted);">${desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 2: CHRONO24-STYLE CAMERA DETAIL & PRICE GAUGE
+    // =========================================================================
+    function renderDetail() {
+      const sku = getSku();
+      const topOffer = sku.listings.find(l => !l.soldOut) || sku.listings[0];
+      const listings = gradeFilter === 'ALL' ? sku.listings : sku.listings.filter(l => l.tier === gradeFilter);
+      const saved = savedIds.has(sku.id);
+      const savings = sku.msrp - sku.bestMint;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-10 space-y-10">
+          <!-- Breadcrumbs & Quick SKU Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs" style="color: var(--c-muted);">
+            <div class="flex items-center gap-2">
+              <button onclick="navigate('home')" class="hover:underline cursor-pointer">Home</button>
+              <span>/</span>
+              <span>${sku.category === 'BODY' ? 'Cameras' : 'Lenses'}</span>
+              <span>/</span>
+              <span>${sku.brand}</span>
+              <span>/</span>
+              <span class="font-medium" style="color: var(--c-navy);">${sku.name}</span>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${SKUS.map(s => `
+                <button onclick="navigate('detail', '${s.id}')" class="px-2.5 py-1 rounded border text-xs whitespace-nowrap cursor-pointer ${s.id === sku.id ? 'text-white font-medium' : 'bg-white hover:border-[#141D2B]'}"
+                  style="${s.id === sku.id ? 'background: var(--c-navy); border-color: var(--c-navy);' : 'border-color: var(--c-border); color: var(--c-navy);'}">
+                  ${s.name}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- SPLIT 12-COLUMN CHRONO24 PRODUCT HERO -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left 7 Cols: Studio Gallery + Verified Optics Strip -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="rounded-lg border overflow-hidden bg-[#ECECE8]" style="border-color: var(--c-border);">
+                <img src="${sku.image}" alt="${sku.name}" class="w-full aspect-[4/3] object-cover block" />
+              </div>
+
+              <!-- Chrono24-Style Certified Trust Strip under Photo -->
+              <div class="rounded-lg border p-4 flex flex-wrap items-center justify-between gap-3" style="background: var(--c-surface); border-color: var(--c-border);">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm" style="background: var(--c-gold-bg); color: var(--c-gold); border: 1px solid var(--c-gold);">
+                    ✓
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold" style="color: var(--c-navy);">BestMint Optics-First Standardized</div>
+                    <div class="text-xs" style="color: var(--c-muted);">Fungus, haze, sensor scratches &amp; parts-only listings automatically rejected.</div>
+                  </div>
+                </div>
+                <button onclick="navigate('crosswalk')" class="text-xs font-semibold underline cursor-pointer" style="color: var(--c-navy);">Grade Crosswalk →</button>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Chrono24 Sticky Buy & Fair Market Price Box -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="rounded-lg border bg-white p-5 sm:p-6 space-y-5 shadow-sm" style="border-color: var(--c-border);">
+                <!-- Title -->
+                <div>
+                  <div class="flex items-center justify-between text-xs" style="color: var(--c-muted);">
+                    <span>${sku.brand} · Ref. <span class="mono">${sku.refCode}</span></span>
+                    <span class="font-semibold" style="color: ${sku.scarcityWarning ? 'var(--c-amber)' : 'var(--c-green)'};">${sku.priceRating}</span>
+                  </div>
+                  <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" style="color: var(--c-navy);">${sku.name}</h1>
+                  <p class="text-xs mt-1" style="color: var(--c-muted);">${sku.subtitle}</p>
+                </div>
+
+                <!-- Price Highlight -->
+                <div class="pt-1">
+                  <div class="flex items-baseline gap-2.5">
+                    <span class="mono text-3xl font-bold tabular" style="color: var(--c-navy);">${fmt(sku.bestMint)}</span>
+                    <span class="mono text-sm line-through" style="color: var(--c-muted);">${fmt(sku.msrp)}</span>
+                  </div>
+                  <div class="text-xs mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span class="font-semibold" style="color: ${sku.scarcityWarning ? 'var(--c-amber)' : 'var(--c-green)'};">
+                      ${savings > 0 ? `Save ${fmtRaw(savings)} (${((savings / sku.msrp) * 100).toFixed(1)}% off MSRP)` : `+$${Math.abs(savings)} above MSRP (High Demand)`}
+                    </span>
+                    <span style="color: var(--c-muted);">· Free insured US shipping</span>
+                  </div>
+                </div>
+
+                <!-- CHRONO24 ICONIC FAIR MARKET PRICE GAUGE -->
+                <div class="p-3.5 rounded-md border space-y-2" style="background: var(--c-surface); border-color: var(--c-border);">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold" style="color: var(--c-navy);">Fair Market Price Evaluation</span>
+                    <span class="mono text-xs" style="color: var(--c-muted);">90d FMV: ${fmt(sku.fmv90d)}</span>
+                  </div>
+                  <div class="relative pt-3 pb-1">
+                    <div class="h-2 rounded-full overflow-hidden flex">
+                      <div class="w-1/3 bg-[#16A34A]"></div>
+                      <div class="w-1/3 bg-[#CBD5E1]"></div>
+                      <div class="w-1/3 bg-[#D97706]"></div>
+                    </div>
+                    <div class="absolute top-0.5 -translate-x-1/2 flex flex-col items-center" style="left: ${sku.gaugePos}%;">
+                      <div class="w-3.5 h-3.5 rounded-full border-2 border-white shadow" style="background: var(--c-navy);"></div>
+                    </div>
+                  </div>
+                  <div class="flex justify-between text-xs" style="color: var(--c-muted);">
+                    <span>Good Price</span>
+                    <span>Fair Value</span>
+                    <span>High Demand</span>
+                  </div>
+                </div>
+
+                <!-- Primary CTAs -->
+                <div class="space-y-2.5">
+                  <button onclick="showToast('Opening verified offer at ${topOffer.dealer} (${fmt(topOffer.price)})...')" class="w-full py-3 px-4 rounded-md text-xs font-semibold text-white transition-colors cursor-pointer" style="background: var(--c-navy);">
+                    View Best Mint Deal at ${topOffer.dealer} — ${fmt(topOffer.price)} →
+                  </button>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="showToast('Price drop alert set: ${sku.name} <= ${fmtRaw(sku.bestMint - 50)}')" class="py-2.5 px-3 rounded-md border text-xs font-semibold hover:bg-[#F5F6F8] cursor-pointer" style="border-color: var(--c-navy); color: var(--c-navy);">
+                      Track Drop ≤ ${fmtRaw(sku.bestMint - 50)}
+                    </button>
+                    <button onclick="toggleSave('${sku.id}')" class="py-2.5 px-3 rounded-md border text-xs font-semibold hover:bg-[#F5F6F8] cursor-pointer" style="border-color: var(--c-border); color: var(--c-navy);">
+                      ${saved ? '♥ Saved' : '♡ Save Watchlist'}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dealer Protection Breakdown -->
+                <div class="border-t pt-4 space-y-2 text-xs" style="border-color: var(--c-border);">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold" style="color: var(--c-navy);">Top Verified Dealer: ${topOffer.dealer}</span>
+                    <span class="font-semibold" style="color: var(--c-gold);">★ ${topOffer.rating} (${topOffer.reviews})</span>
+                  </div>
+                  <ul class="space-y-1.5" style="color: var(--c-muted);">
+                    <li>✓ Condition: <strong style="color: var(--c-navy);">${tierLabel(topOffer.tier)}</strong> (Dealer label: ${topOffer.rawGrade})</li>
+                    <li>✓ Coverage: <strong style="color: var(--c-navy);">${topOffer.warranty} warranty</strong> · ${topOffer.returns} return window</li>
+                    <li>✓ Notes: ${topOffer.note}</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Editorial Buyer Verdict -->
+              <div class="rounded-lg border p-4 text-xs leading-relaxed ${sku.scarcityWarning ? '' : ''}" style="background: ${sku.scarcityWarning ? 'var(--c-amber-bg)' : 'var(--c-surface)'}; border-color: ${sku.scarcityWarning ? '#F59E0B' : 'var(--c-border)'}; color: var(--c-navy);">
+                <div class="font-bold mb-1">${sku.scarcityWarning ? 'Scarcity Market Advisory' : 'BestMint Analyst Verdict'}</div>
+                <p style="color: var(--c-muted);">${sku.verdict}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- COMPARE ALL VERIFIED US DEALERS -->
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold tracking-tight" style="color: var(--c-navy);">Compare Verified US Dealer Offers</h2>
+                <p class="text-xs mt-0.5" style="color: var(--c-muted);">Normalized to BestMint Grade so you can compare MPB, KEH, B&amp;H, Adorama, and Best Buy apples-to-apples.</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs">
+                ${['ALL', 'MINT_PLUS', 'MINT', 'NEAR_MINT'].map(t => `
+                  <button onclick="setGradeFilter('${t}')" class="px-3 py-1.5 rounded-full border cursor-pointer ${gradeFilter === t ? 'text-white font-medium' : 'bg-white hover:border-[#141D2B]'}"
+                    style="${gradeFilter === t ? 'background: var(--c-navy); border-color: var(--c-navy);' : 'border-color: var(--c-border); color: var(--c-navy);'}">
+                    ${t === 'ALL' ? 'All Tiers' : tierLabel(t)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-lg border overflow-hidden bg-white" style="border-color: var(--c-border);">
+              <div class="divide-y" style="border-color: var(--c-border);">
+                ${listings.map(l => `
+                  <div class="p-4 flex flex-wrap items-center justify-between gap-4 ${l.soldOut ? 'opacity-55 bg-[#F5F6F8]' : 'hover:bg-[#FAFBFD]'}">
+                    <div class="min-w-[220px] flex-1 space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sm ${l.soldOut ? 'line-through' : ''}" style="color: var(--c-navy);">${l.dealer}</span>
+                        <span class="text-xs font-medium" style="color: var(--c-gold);">★ ${l.rating}</span>
+                        <span class="px-2 py-0.5 rounded text-xs font-semibold" style="background: ${l.tier === 'MINT_PLUS' ? 'var(--c-green-bg)' : 'var(--c-surface)'}; color: ${l.tier === 'MINT_PLUS' ? 'var(--c-green)' : 'var(--c-navy)'};">
+                          ${tierLabel(l.tier)}
+                        </span>
+                        <span class="text-xs mono" style="color: var(--c-muted);">Dealer: ${l.rawGrade}</span>
+                      </div>
+                      <div class="text-xs" style="color: var(--c-muted);">${l.note} · ${l.warranty} warranty · ${l.returns} returns</div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                      <div class="text-right">
+                        <div class="mono text-lg font-bold tabular ${l.soldOut ? 'line-through' : ''}" style="color: var(--c-navy);">${fmt(l.price)}</div>
+                        <div class="text-xs" style="color: var(--c-muted);">Free US Shipping</div>
+                      </div>
+                      ${l.soldOut
+                        ? `<button onclick="showToast('Tracking restocks near ${fmtRaw(l.price)}')" class="px-3.5 py-2 rounded border text-xs font-medium cursor-pointer" style="border-color: var(--c-border); color: var(--c-muted);">Sold · Track</button>`
+                        : `<button onclick="showToast('Redirecting to ${l.dealer} (${fmt(l.price)})...')" class="px-4 py-2 rounded text-xs font-semibold text-white cursor-pointer" style="background: var(--c-navy);">Go to Dealer →</button>`
+                      }
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- MARKET PERFORMANCE & 90-DAY PRICE HISTORY -->
+          <section class="rounded-lg border bg-white p-5 sm:p-6 space-y-5" style="border-color: var(--c-border);">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold tracking-tight" style="color: var(--c-navy);">Market Performance &amp; Price History</h2>
+                <p class="text-xs mt-0.5" style="color: var(--c-muted);">90-day verified Mint vs. Near Mint dealer averages against Retail MSRP and Instant Trade-In Floor.</p>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div class="px-3 py-2 rounded border" style="background: var(--c-surface); border-color: var(--c-border);">
+                  <div style="color: var(--c-muted);">90d FMV</div>
+                  <div class="mono font-bold mt-0.5" style="color: var(--c-navy);">${fmt(sku.fmv90d)}</div>
+                </div>
+                <div class="px-3 py-2 rounded border" style="background: var(--c-surface); border-color: var(--c-border);">
+                  <div style="color: var(--c-muted);">Trade-In Floor</div>
+                  <div class="mono font-bold mt-0.5" style="color: var(--c-navy);">${fmtRaw(sku.tradeInFloor)}</div>
+                </div>
+                <div class="px-3 py-2 rounded border" style="background: var(--c-surface); border-color: var(--c-border);">
+                  <div style="color: var(--c-muted);">Retention</div>
+                  <div class="mono font-bold mt-0.5" style="color: var(--c-navy);">${sku.retentionPct}%</div>
+                </div>
+                <div class="px-3 py-2 rounded border" style="background: var(--c-surface); border-color: var(--c-border);">
+                  <div style="color: var(--c-muted);">Floor Spread</div>
+                  <div class="mono font-bold mt-0.5" style="color: var(--c-gold);">${fmtRaw(sku.bestMint - sku.tradeInFloor)}</div>
+                </div>
+              </div>
+            </div>
+            <div id="detail-chart-mount">
+              ${buildDetailChart(sku)}
+            </div>
+          </section>
+
+          <!-- TABBED SPECS / INSPECTION / CROSSWALK -->
+          <section class="rounded-lg border bg-white overflow-hidden" style="border-color: var(--c-border);">
+            <div class="flex border-b px-4 gap-6 text-xs font-semibold overflow-x-auto no-scrollbar" style="border-color: var(--c-border); background: var(--c-surface);">
+              ${[
+                ['specs', 'Technical Specifications'],
+                ['checklist', '5-Point Delivery Inspection'],
+                ['crosswalk', 'BestMint Grade Crosswalk']
+              ].map(([id, label]) => `
+                <button onclick="setDetailTab('${id}')" class="py-3.5 border-b-2 whitespace-nowrap cursor-pointer"
+                  style="${detailTab === id ? 'border-color: var(--c-navy); color: var(--c-navy);' : 'border-color: transparent; color: var(--c-muted);'}">
+                  ${label}
+                </button>
+              `).join('')}
+            </div>
+            <div class="p-5 sm:p-6">
+              ${detailTab === 'specs' ? `
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-xs">
+                  ${sku.specs.map(([k, v]) => `
+                    <div class="flex justify-between py-2 border-b" style="border-color: var(--c-border);">
+                      <dt style="color: var(--c-muted);">${k}</dt>
+                      <dd class="mono font-medium text-right" style="color: var(--c-navy);">${v}</dd>
+                    </div>
+                  `).join('')}
+                </dl>
+              ` : detailTab === 'checklist' ? `
+                <ol class="space-y-3 text-xs">
+                  ${sku.checklist.map((c, i) => `
+                    <li class="flex items-start gap-3">
+                      <span class="w-5 h-5 rounded-full flex items-center justify-center mono font-semibold shrink-0" style="background: var(--c-gold-bg); color: var(--c-gold);">${i + 1}</span>
+                      <span class="leading-relaxed" style="color: var(--c-navy);">${c}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+              ` : renderCrosswalkTable()}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 3: MINTPULSE MARKET INDEX (ChronoPulse-Inspired)
+    // =========================================================================
+    function renderIndex() {
+      const activeObj = BRAND_INDEXES.find(b => b.id === activeIndexBrand) || BRAND_INDEXES[0];
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+          <div class="max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--c-gold);">MintPulse Market Index</div>
+            <h1 class="text-3xl font-bold tracking-tight mt-1" style="color: var(--c-navy);">North America Mint Camera Price Index</h1>
+            <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--c-muted);">
+              Modeled on Chrono24 ChronoPulse: daily price performance of the most actively traded mirrorless camera bodies and lenses across 6 verified US dealers (Base = 1,000 pts).
+            </p>
+          </div>
+
+          <!-- Brand Index Selector Pills -->
+          <div class="flex flex-wrap gap-2">
+            ${BRAND_INDEXES.map(b => {
+              const active = b.id === activeObj.id;
+              return `
+                <button onclick="setIndexBrand('${b.id}')" class="px-4 py-2 rounded-full border text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors"
+                  style="${active ? 'background: var(--c-navy); border-color: var(--c-navy); color: #FFFFFF;' : 'background: #FFFFFF; border-color: var(--c-border); color: var(--c-navy);'}">
+                  <span>${b.name}</span>
+                  <span class="mono" style="color: ${active ? '#E7C88F' : (b.positive ? 'var(--c-green)' : 'var(--c-amber)')};">${b.delta}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Index Chart Card -->
+          <div class="rounded-lg border bg-white p-5 sm:p-6 space-y-4" style="border-color: var(--c-border);">
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <div class="text-xs" style="color: var(--c-muted);">Selected Index</div>
+                <div class="text-xl font-bold" style="color: var(--c-navy);">${activeObj.name} Index</div>
+              </div>
+              <div class="text-right">
+                <div class="mono text-2xl font-bold tabular" style="color: var(--c-navy);">${activeObj.pts} pts</div>
+                <div class="mono text-xs font-semibold" style="color: ${activeObj.positive ? 'var(--c-green)' : 'var(--c-amber)'};">${activeObj.delta} (90 Days)</div>
+              </div>
+            </div>
+            ${buildPulseChart(activeObj)}
+          </div>
+
+          <!-- SKU Value Retention & Spread Table -->
+          <div class="rounded-lg border bg-white overflow-hidden" style="border-color: var(--c-border);">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--c-border); background: var(--c-surface);">
+              <h2 class="text-sm font-bold" style="color: var(--c-navy);">Tracked Flagship Models — Retention &amp; Buyback Spread</h2>
+              <span class="text-xs" style="color: var(--c-muted);">Click any row for full dossier</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+                <thead>
+                  <tr class="border-b" style="border-color: var(--c-border); color: var(--c-muted);">
+                    <th class="p-3.5 font-medium">Model</th>
+                    <th class="p-3.5 font-medium text-right">MSRP</th>
+                    <th class="p-3.5 font-medium text-right">Best Mint</th>
+                    <th class="p-3.5 font-medium text-right">vs. MSRP</th>
+                    <th class="p-3.5 font-medium text-right">90d Retention</th>
+                    <th class="p-3.5 font-medium text-right">Trade-In Floor</th>
+                    <th class="p-3.5 font-medium text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color: var(--c-border);">
+                  ${SKUS.map(s => {
+                    const pct = (((s.bestMint - s.msrp) / s.msrp) * 100).toFixed(1);
+                    return `
+                      <tr onclick="navigate('detail', '${s.id}')" class="hover:bg-[#F5F6F8] cursor-pointer">
+                        <td class="p-3.5">
+                          <div class="flex items-center gap-3">
+                            <img src="${s.image}" alt="" class="w-11 h-8 object-cover rounded bg-[#ECECE8]" />
+                            <div>
+                              <div class="font-bold" style="color: var(--c-navy);">${s.name}</div>
+                              <div class="mono text-xs" style="color: var(--c-muted);">${s.refCode}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="p-3.5 mono text-right" style="color: var(--c-muted);">${fmt(s.msrp)}</td>
+                        <td class="p-3.5 mono text-right font-bold" style="color: var(--c-navy);">${fmt(s.bestMint)}</td>
+                        <td class="p-3.5 mono text-right font-semibold" style="color: ${s.scarcityWarning ? 'var(--c-amber)' : 'var(--c-green)'};">${pct > 0 ? '+' + pct : pct}%</td>
+                        <td class="p-3.5 mono text-right" style="color: var(--c-navy);">${s.retentionPct}%</td>
+                        <td class="p-3.5 mono text-right" style="color: var(--c-muted);">${fmtRaw(s.tradeInFloor)}</td>
+                        <td class="p-3.5 text-right">
+                          <span class="px-2 py-0.5 rounded font-semibold" style="background: ${s.scarcityWarning ? 'var(--c-amber-bg)' : 'var(--c-green-bg)'}; color: ${s.scarcityWarning ? 'var(--c-amber)' : 'var(--c-green)'};">
+                            ${s.priceRating}
+                          </span>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 4: CONDITION CROSSWALK
+    // =========================================================================
+    function renderCrosswalkTable() {
+      return `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[600px]">
+            <thead>
+              <tr class="border-b" style="border-color: var(--c-border); color: var(--c-muted);">
+                <th class="p-3 font-semibold">BestMint Tier</th>
+                <th class="p-3 font-semibold">MPB</th>
+                <th class="p-3 font-semibold">KEH</th>
+                <th class="p-3 font-semibold">B&amp;H Used</th>
+                <th class="p-3 font-semibold">Adorama</th>
+                <th class="p-3 font-semibold">Best Buy</th>
+                <th class="p-3 font-semibold">eBay Top Rated</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--c-border);">
+              ${CROSSWALK.map(c => `
+                <tr>
+                  <td class="p-3">
+                    <div class="font-bold" style="color: ${c.tier === 'MINT_PLUS' ? 'var(--c-green)' : 'var(--c-navy)'};">${c.label}</div>
+                    <div class="text-xs mt-0.5" style="color: var(--c-muted);">${c.desc}</div>
+                  </td>
+                  <td class="p-3 mono">${c.mpb}</td>
+                  <td class="p-3 mono">${c.keh}</td>
+                  <td class="p-3 mono">${c.bh}</td>
+                  <td class="p-3 mono">${c.adorama}</td>
+                  <td class="p-3 mono">${c.bestbuy}</td>
+                  <td class="p-3 mono">${c.ebay}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderCrosswalkPage() {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div class="max-w-2xl">
+            <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--c-gold);">Grading Transparency</div>
+            <h1 class="text-3xl font-bold tracking-tight mt-1" style="color: var(--c-navy);">BestMint Grade Crosswalk</h1>
+            <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--c-muted);">
+              Every US camera dealer uses a different condition scale. BestMint translates them into three optics-first tiers and rejects listings with fungus, haze, sensor scratches, or parts-only status before indexing.
+            </p>
+          </div>
+          <div class="rounded-lg border bg-white p-4 sm:p-6" style="border-color: var(--c-border);">
+            ${renderCrosswalkTable()}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN RENDER
+    // =========================================================================
+    function render() {
+      document.getElementById('saved-count').textContent = savedIds.size;
+
+      // Update flavor toggle pills
+      ['classic', 'minimal'].forEach(f => {
+        const el = document.getElementById('btn-flavor-' + f);
+        if (!el) return;
+        if (f === currentFlavor) {
+          el.style.background = 'var(--c-navy)';
+          el.style.color = '#FFFFFF';
+          el.classList.add('font-semibold');
+        } else {
+          el.style.background = 'transparent';
+          el.style.color = 'var(--c-muted)';
+          el.classList.remove('font-semibold');
+        }
+      });
+
+      // Update nav tabs
+      ['home', 'detail', 'index', 'crosswalk'].forEach(v => {
+        const el = document.getElementById('nav-' + v);
+        if (!el) return;
+        if (v === currentView) {
+          el.style.borderColor = 'var(--c-navy)';
+          el.style.color = 'var(--c-navy)';
+        } else {
+          el.style.borderColor = 'transparent';
+          el.style.color = 'var(--c-muted)';
+        }
+      });
+
+      const root = document.getElementById('page-root');
+      if (currentView === 'home') root.innerHTML = renderHome();
+      else if (currentView === 'detail') root.innerHTML = renderDetail();
+      else if (currentView === 'index') root.innerHTML = renderIndex();
+      else root.innerHTML = renderCrosswalkPage();
+    }
+
+    render();
+  </script>
+</body>
+</html>
