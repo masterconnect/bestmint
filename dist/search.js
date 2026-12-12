@@ -1,1 +1,242 @@
-document.getElementById("results").innerHTML="<article data-url=\"/treadmills/\" data-key=\"sole f80 horizon 7.0 at nordictrack commercial 1750 horizon t101 walkingpad r2 fitness treadmills for walking and running home running intervals guided workouts walking small spaces\"><a href=\"/treadmills/\"><div class=\"cover x0\"><img loading=\"lazy\" src=\"/g0.webp\" alt=\"\"></div><small>Fitness</small><strong class=\"result-title\">5 Best Treadmills for Walking and Running</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/headphones/\" data-key=\"sony wh-1000xm5 bose quietcomfort ultra headphones sennheiser momentum 4 wireless apple airpods max soundcore space one electronics noise-cancelling headphones for travel and work everyday listening travel battery life apple devices budget buyers\"><a href=\"/headphones/\"><div class=\"cover x1\"><img loading=\"lazy\" src=\"/g1.webp\" alt=\"\"></div><small>Electronics</small><strong class=\"result-title\">5 Best Noise-Cancelling Headphones for Work and Travel</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/espresso-machines/\" data-key=\"breville barista express breville bambino plus de\u2019longhi dedica ec685 gaggia classic pro de\u2019longhi magnifica evo lattecrema kitchen espresso machines for beginners at home hands-on brewing milk drinks narrow counters enthusiasts one-touch drinks\"><a href=\"/espresso-machines/\"><div class=\"cover x2\"><img loading=\"lazy\" src=\"/g2.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Espresso Machines for Beginners at Home</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/robot-vacuums/\" data-key=\"roborock qrevo pro eufy x10 pro omni dreame l40 ultra irobot roomba j7+ roborock q5 max+ home robot vacuums for pet hair and mixed floors mixed floors cluttered rooms edges vacuuming only pet hair\"><a href=\"/robot-vacuums/\"><div class=\"cover x3\"><img loading=\"lazy\" src=\"/g3.webp\" alt=\"\"></div><small>Home</small><strong class=\"result-title\">5 Best Robot Vacuums for Pet Hair and Mixed Floors</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/air-fryers/\" data-key=\"ninja foodi dz201 cosori turboblaze 6 qt instant vortex plus clearcook 6 qt ninja af101 breville smart oven air fryer pro kitchen air fryers for family meals and small kitchens family meals weeknight cooking checking browning small kitchens versatility\"><a href=\"/air-fryers/\"><div class=\"cover x4\"><img loading=\"lazy\" src=\"/c4.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Air Fryers for Family Meals and Small Kitchens</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/air-purifiers/\" data-key=\"coway airmega ap-1512hh levoit core 300s blueair blue pure 211i max winix 5500-2 levoit vital 200s-p home air purifiers for bedrooms and living rooms everyday use bedrooms large rooms odor control pet owners\"><a href=\"/air-purifiers/\"><div class=\"cover x5\"><img loading=\"lazy\" src=\"/c5.webp\" alt=\"\"></div><small>Home</small><strong class=\"result-title\">5 Best Air Purifiers for Bedrooms and Living Rooms</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/office-chairs/\" data-key=\"steelcase leap v2 herman miller aeron branch ergonomic chair steelcase gesture sihoo m18 office ergonomic office chairs for long workdays adjustability breathability home offices multiple devices value\"><a href=\"/office-chairs/\"><div class=\"cover x6\"><img loading=\"lazy\" src=\"/c6.webp\" alt=\"\"></div><small>Office</small><strong class=\"result-title\">5 Best Ergonomic Office Chairs for Long Workdays</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/power-stations/\" data-key=\"ecoflow delta 2 jackery explorer 1000 v2 anker solix c1000 bluetti ac180 ecoflow river 2 outdoors portable power stations for camping and laptops all-round use car camping quick recharging high output day trips\"><a href=\"/power-stations/\"><div class=\"cover x7\"><img loading=\"lazy\" src=\"/c7.webp\" alt=\"\"></div><small>Outdoors</small><strong class=\"result-title\">5 Best Portable Power Stations for Camping and Laptops</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/cordless-vacuums/\" data-key=\"dyson v15 detect shark stratos iz862h levoit lvac-200 tineco pure one s11 dyson v12 detect slim home cordless vacuums for pet hair and hardwood floors mixed floors under furniture small apartments variable debris stairs\"><a href=\"/cordless-vacuums/\"><div class=\"cover x8\"><img loading=\"lazy\" src=\"/products/dyson-v15-detect.webp\" alt=\"\"></div><small>Home</small><strong class=\"result-title\">5 Best Cordless Vacuums for Pet Hair and Hardwood</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/carpet-cleaners/\" data-key=\"bissell proheat 2x revolution pet pro hoover smartwash fh52000 bissell little green 1400b rug doctor mighty pro x3 hoover powerdash pet fh50700 home carpet cleaners for pet stains and area rugs whole rooms simple controls sofas and stairs large carpeted areas narrow hallways\"><a href=\"/carpet-cleaners/\"><div class=\"cover x9\"><img loading=\"lazy\" src=\"/products/bissell-proheat-2x-revolution-pet-pro.webp\" alt=\"\"></div><small>Home</small><strong class=\"result-title\">5 Best Carpet Cleaners for Pet Stains and Area Rugs</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/tower-fans/\" data-key=\"dreo nomad one dr-htf007 lasko wind curve t42951 honeywell quietset hyf290b dyson am07 vornado 184 home tower fans for bedrooms and small apartments bedside use tall furniture fine speed control easy exterior cleaning room circulation\"><a href=\"/tower-fans/\"><div class=\"cover x10\"><img loading=\"lazy\" src=\"/products/dreo-nomad-one-dr-htf007.webp\" alt=\"\"></div><small>Home</small><strong class=\"result-title\">5 Best Tower Fans for Bedrooms and Small Apartments</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/dehumidifiers/\" data-key=\"frigidaire ffad5034w1 midea cube mad50s1qwt ge aper50lz homelabs hme020031n frigidaire ffad2234w1 home dehumidifiers for basements with limited drain access floor drains fewer bucket trips elevated sinks utility rooms smaller rooms\"><a href=\"/dehumidifiers/\"><div class=\"cover x11\"><img loading=\"lazy\" src=\"/products/frigidaire-ffad5034w1.webp\" alt=\"\"></div><small>Home</small><strong class=\"result-title\">5 Best Basement Dehumidifiers for Limited Drain Access</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/blenders/\" data-key=\"vitamix 5200 ninja professional bl610 nutribullet pro 900 breville fresh and furious vitamix e310 kitchen blenders for frozen fruit smoothies at home thick blends family batches one serving preset routines lower cabinets\"><a href=\"/blenders/\"><div class=\"cover x12\"><img loading=\"lazy\" src=\"/products/vitamix-5200.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Blenders for Frozen Fruit Smoothies</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/stand-mixers/\" data-key=\"kitchenaid artisan ksm150ps kitchenaid classic k45ss cuisinart sm-50 ankarsrum original 6230 bosch universal plus kitchen stand mixers for bread dough and cookies everyday baking small batches frequent adjustments bread enthusiasts large batches\"><a href=\"/stand-mixers/\"><div class=\"cover x13\"><img loading=\"lazy\" src=\"/products/kitchenaid-artisan-ksm150ps.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Stand Mixers for Bread Dough and Cookies</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/rice-cookers/\" data-key=\"zojirushi ns-zcc10 aroma arc-914sbd tiger jbv-a10u cuckoo cr-0655f zojirushi nhs-06 kitchen rice cookers for small families and meal prep mixed rice varieties simple meal prep one-pot dinners flexible menus single servings\"><a href=\"/rice-cookers/\"><div class=\"cover x14\"><img loading=\"lazy\" src=\"/products/zojirushi-ns-zcc10.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Rice Cookers for Small Families and Meal Prep</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/coffee-grinders/\" data-key=\"baratza encore esp fellow ode gen 2 breville smart grinder pro oxo brew conical burr grinder 1zpresso j-ultra kitchen coffee grinders for espresso and pour over mixed brewing filter coffee timed dosing drip machines manual espresso\"><a href=\"/coffee-grinders/\"><div class=\"cover x15\"><img loading=\"lazy\" src=\"/products/baratza-encore-esp.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Coffee Grinders for Espresso and Pour Over</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/toaster-ovens/\" data-key=\"breville smart oven pro panasonic flashxpress nb-g110p cuisinart toa-70 ninja sp101 breville mini smart oven kitchen toaster ovens for small kitchens and quick meals everyday dinners quick toast crisp sides shared counters small portions\"><a href=\"/toaster-ovens/\"><div class=\"cover x16\"><img loading=\"lazy\" src=\"/products/breville-smart-oven-pro.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Toaster Ovens for Small Kitchens</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/ice-makers/\" data-key=\"ge profile opal 2.0 frigidaire efic108 igloo iceb26hnss euhomy im-06s newair ai-215ss kitchen countertop ice makers for iced coffee and parties iced coffee everyday drinks moving between rooms small gatherings higher demand\"><a href=\"/ice-makers/\"><div class=\"cover x17\"><img loading=\"lazy\" src=\"/products/ge-profile-opal-2-0.webp\" alt=\"\"></div><small>Kitchen</small><strong class=\"result-title\">5 Best Countertop Ice Makers for Coffee and Parties</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/soundbars/\" data-key=\"sonos beam gen 2 bose tv speaker samsung hw-q990d sonos arc ultra polk signa s2 electronics soundbars for clear dialogue in living rooms compact living rooms straightforward tv audio surround films wide tv stands included bass\"><a href=\"/soundbars/\"><div class=\"cover x18\"><img loading=\"lazy\" src=\"/products/sonos-beam-gen-2.webp\" alt=\"\"></div><small>Electronics</small><strong class=\"result-title\">5 Best Soundbars for Clear TV Dialogue</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/bluetooth-speakers/\" data-key=\"jbl flip 6 bose soundlink flex 2nd gen ultimate ears wonderboom 4 soundcore motion+ jbl charge 5 electronics portable bluetooth speakers for travel and outdoor music day trips variable placement group picnics wired playback long outings\"><a href=\"/bluetooth-speakers/\"><div class=\"cover x19\"><img loading=\"lazy\" src=\"/products/jbl-flip-6.webp\" alt=\"\"></div><small>Electronics</small><strong class=\"result-title\">5 Best Bluetooth Speakers for Travel and Picnics</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/wireless-earbuds/\" data-key=\"sony wf-1000xm5 apple airpods pro 2 bose quietcomfort ultra earbuds soundcore liberty 4 nc beats fit pro electronics wireless earbuds for commuting and office calls mixed devices apple users frequent flyers custom listening active commutes\"><a href=\"/wireless-earbuds/\"><div class=\"cover x20\"><img loading=\"lazy\" src=\"/products/sony-wf-1000xm5.webp\" alt=\"\"></div><small>Electronics</small><strong class=\"result-title\">5 Best Wireless Earbuds for Commuting and Calls</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/e-readers/\" data-key=\"kindle paperwhite 12th generation kobo clara colour kindle 2024 kobo libra colour kindle scribe 2024 electronics e-readers for travel and reading at night evening reading color on the go light packing physical controls pdf notes\"><a href=\"/e-readers/\"><div class=\"cover x21\"><img loading=\"lazy\" src=\"/products/kindle-paperwhite-12th-generation.webp\" alt=\"\"></div><small>Electronics</small><strong class=\"result-title\">5 Best E-Readers for Travel and Night Reading</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/action-cameras/\" data-key=\"gopro hero13 black dji osmo action 5 pro insta360 x4 insta360 go 3s dji osmo action 4 electronics action cameras for travel videos and cycling outdoor footage self-filming reframing later discreet mounting existing dji kit\"><a href=\"/action-cameras/\"><div class=\"cover x22\"><img loading=\"lazy\" src=\"/products/gopro-hero13-black.webp\" alt=\"\"></div><small>Electronics</small><strong class=\"result-title\">5 Best Action Cameras for Travel and Cycling</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/webcams/\" data-key=\"logitech brio 4k logitech c920s insta360 link 2 elgato facecam mk.2 anker powerconf c200 office webcams for home office video calls flexible framing everyday meetings standing presentations local recordings narrow desks\"><a href=\"/webcams/\"><div class=\"cover x23\"><img loading=\"lazy\" src=\"/products/logitech-brio-4k.webp\" alt=\"\"></div><small>Office</small><strong class=\"result-title\">5 Best Webcams for Home Office Video Calls</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/computer-monitors/\" data-key=\"dell u2723qe asus proart pa278qv lg 34wn80c-b benq pd2705u dell p2422h office computer monitors for working from home with a laptop laptop docking design work wide spreadsheets two computers small desks\"><a href=\"/computer-monitors/\"><div class=\"cover x24\"><img loading=\"lazy\" src=\"/products/dell-u2723qe.webp\" alt=\"\"></div><small>Office</small><strong class=\"result-title\">5 Best Monitors for Working from Home with a Laptop</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/standing-desks/\" data-key=\"flexispot e7 uplift v2 flexispot comhar eg8 vari electric standing desk 60x30 shw 48 inch electric standing desk office electric standing desks for dual monitors at home custom desktops cable accessories shared rooms deep work surface compact setups\"><a href=\"/standing-desks/\"><div class=\"cover x25\"><img loading=\"lazy\" src=\"/products/flexispot-e7.webp\" alt=\"\"></div><small>Office</small><strong class=\"result-title\">5 Best Standing Desks for Dual Monitors</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/rowing-machines/\" data-key=\"concept2 rowerg waterrower natural hydrow wave sunny health sf-rw5515 echelon row-s fitness rowing machines for small home gyms progress tracking living spaces guided sessions simple routines fold-away coaching\"><a href=\"/rowing-machines/\"><div class=\"cover x26\"><img loading=\"lazy\" src=\"/products/concept2-rowerg.webp\" alt=\"\"></div><small>Fitness</small><strong class=\"result-title\">5 Best Rowing Machines for Small Home Gyms</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/exercise-bikes/\" data-key=\"schwinn ic4 peloton bike yosuda yb001 concept2 bikeerg schwinn 290 recumbent bike fitness exercise bikes for indoor cycling and home workouts flexible training studio classes basic spin sessions measured intervals supported seating\"><a href=\"/exercise-bikes/\"><div class=\"cover x27\"><img loading=\"lazy\" src=\"/products/schwinn-ic4.webp\" alt=\"\"></div><small>Fitness</small><strong class=\"result-title\">5 Best Exercise Bikes for Home Cycling Workouts</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/treadmills/foldable/\" data-key=\"walkingpad r2 horizon t101 horizon 7.0 at sole f80 nordictrack commercial 1750 fitness foldable treadmills for small spaces small spaces walking intervals home running guided workouts\"><a href=\"/treadmills/foldable/\"><div class=\"cover x0\"><img loading=\"lazy\" src=\"/g0.webp\" alt=\"\"></div><small>Fitness</small><strong class=\"result-title\">5 Best Foldable Treadmills for Small Spaces</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article><article data-url=\"/treadmills/for-home/\" data-key=\"horizon 7.0 at sole f80 horizon t101 nordictrack commercial 1750 walkingpad r2 fitness treadmills for home use and shared workouts intervals home running walking guided workouts small spaces\"><a href=\"/treadmills/for-home/\"><div class=\"cover x0\"><img loading=\"lazy\" src=\"/g0.webp\" alt=\"\"></div><small>Fitness</small><strong class=\"result-title\">5 Best Treadmills for Home Use and Shared Workouts</strong></a><button class=\"save\" aria-label=\"Save guide\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z\"/></svg></button></article>";
+export default [
+  {
+    "url": "/treadmills/",
+    "title": "5 Best Treadmills for Walking and Running",
+    "dept": "Fitness",
+    "image": "/g0.webp",
+    "photo": true,
+    "terms": "Treadmills for Walking and Running Treadmills Sole F80 Home running Horizon 7.0 AT Intervals NordicTrack Commercial 1750 Guided workouts Horizon T101 Walking WalkingPad R2 Small spaces"
+  },
+  {
+    "url": "/headphones/",
+    "title": "5 Best Noise-Cancelling Headphones for Work and Travel",
+    "dept": "Electronics",
+    "image": "/g1.webp",
+    "photo": true,
+    "terms": "Noise-Cancelling Headphones for Travel and Work Headphones Sony WH-1000XM5 Everyday listening Bose QuietComfort Ultra Headphones Travel Sennheiser Momentum 4 Wireless Battery life Apple AirPods Max Apple devices Soundcore Space One Budget buyers"
+  },
+  {
+    "url": "/espresso-machines/",
+    "title": "5 Best Espresso Machines for Beginners at Home",
+    "dept": "Kitchen",
+    "image": "/g2.webp",
+    "photo": true,
+    "terms": "Espresso Machines for Beginners at Home Espresso Machines Breville Barista Express Hands-on brewing Breville Bambino Plus Milk drinks De’Longhi Dedica EC685 Narrow counters Gaggia Classic Pro Enthusiasts De’Longhi Magnifica Evo LatteCrema One-touch drinks"
+  },
+  {
+    "url": "/robot-vacuums/",
+    "title": "5 Best Robot Vacuums for Pet Hair and Mixed Floors",
+    "dept": "Home",
+    "image": "/g3.webp",
+    "photo": true,
+    "terms": "Robot Vacuums for Pet Hair and Mixed Floors Robot Vacuums Roborock Qrevo Pro Mixed floors Eufy X10 Pro Omni Cluttered rooms Dreame L40 Ultra Edges iRobot Roomba j7+ Vacuuming only Roborock Q5 Max+ Pet hair"
+  },
+  {
+    "url": "/air-fryers/",
+    "title": "5 Best Air Fryers for Family Meals and Small Kitchens",
+    "dept": "Kitchen",
+    "image": "/c4.webp",
+    "photo": false,
+    "terms": "Air Fryers for Family Meals and Small Kitchens Air Fryers Ninja Foodi DZ201 Family meals Cosori TurboBlaze 6 Qt Weeknight cooking Instant Vortex Plus ClearCook 6 Qt Checking browning Ninja AF101 Small kitchens Breville Smart Oven Air Fryer Pro Versatility"
+  },
+  {
+    "url": "/air-purifiers/",
+    "title": "5 Best Air Purifiers for Bedrooms and Living Rooms",
+    "dept": "Home",
+    "image": "/c5.webp",
+    "photo": false,
+    "terms": "Air Purifiers for Bedrooms and Living Rooms Air Purifiers Coway Airmega AP-1512HH Everyday use Levoit Core 300S Bedrooms Blueair Blue Pure 211i Max Large rooms Winix 5500-2 Odor control Levoit Vital 200S-P Pet owners"
+  },
+  {
+    "url": "/office-chairs/",
+    "title": "5 Best Ergonomic Office Chairs for Long Workdays",
+    "dept": "Office",
+    "image": "/c6.webp",
+    "photo": false,
+    "terms": "Ergonomic Office Chairs for Long Workdays Office Chairs Steelcase Leap V2 Adjustability Herman Miller Aeron Breathability Branch Ergonomic Chair Home offices Steelcase Gesture Multiple devices SIHOO M18 Value"
+  },
+  {
+    "url": "/power-stations/",
+    "title": "5 Best Portable Power Stations for Camping and Laptops",
+    "dept": "Outdoors",
+    "image": "/c7.webp",
+    "photo": false,
+    "terms": "Portable Power Stations for Camping and Laptops Power Stations EcoFlow DELTA 2 All-round use Jackery Explorer 1000 v2 Car camping Anker SOLIX C1000 Quick recharging BLUETTI AC180 High output EcoFlow RIVER 2 Day trips"
+  },
+  {
+    "url": "/cordless-vacuums/",
+    "title": "5 Best Cordless Vacuums for Pet Hair and Hardwood",
+    "dept": "Home",
+    "image": "/products/dyson-v15-detect.webp",
+    "photo": false,
+    "terms": "Cordless Vacuums for Pet Hair and Hardwood Floors Cordless Vacuums Dyson V15 Detect Mixed floors Shark Stratos IZ862H Under furniture Levoit LVAC-200 Small apartments Tineco Pure One S11 Variable debris Dyson V12 Detect Slim Stairs"
+  },
+  {
+    "url": "/carpet-cleaners/",
+    "title": "5 Best Carpet Cleaners for Pet Stains and Area Rugs",
+    "dept": "Home",
+    "image": "/products/bissell-proheat-2x-revolution-pet-pro.webp",
+    "photo": false,
+    "terms": "Carpet Cleaners for Pet Stains and Area Rugs Carpet Cleaners Bissell ProHeat 2X Revolution Pet Pro Whole rooms Hoover SmartWash FH52000 Simple controls Bissell Little Green 1400B Sofas and stairs Rug Doctor Mighty Pro X3 Large carpeted areas Hoover PowerDash Pet FH50700 Narrow hallways"
+  },
+  {
+    "url": "/tower-fans/",
+    "title": "5 Best Tower Fans for Bedrooms and Small Apartments",
+    "dept": "Home",
+    "image": "/products/dreo-nomad-one-dr-htf007.webp",
+    "photo": false,
+    "terms": "Tower Fans for Bedrooms and Small Apartments Tower Fans Dreo Nomad One DR-HTF007 Bedside use Lasko Wind Curve T42951 Tall furniture Honeywell QuietSet HYF290B Fine speed control Dyson AM07 Easy exterior cleaning Vornado 184 Room circulation"
+  },
+  {
+    "url": "/dehumidifiers/",
+    "title": "5 Best Basement Dehumidifiers for Limited Drain Access",
+    "dept": "Home",
+    "image": "/products/frigidaire-ffad5034w1.webp",
+    "photo": false,
+    "terms": "Dehumidifiers for Basements with Limited Drain Access Dehumidifiers Frigidaire FFAD5034W1 Floor drains Midea Cube MAD50S1QWT Fewer bucket trips GE APER50LZ Elevated sinks hOmeLabs HME020031N Utility rooms Frigidaire FFAD2234W1 Smaller rooms"
+  },
+  {
+    "url": "/blenders/",
+    "title": "5 Best Blenders for Frozen Fruit Smoothies",
+    "dept": "Kitchen",
+    "image": "/products/vitamix-5200.webp",
+    "photo": false,
+    "terms": "Blenders for Frozen Fruit Smoothies at Home Blenders Vitamix 5200 Thick blends Ninja Professional BL610 Family batches NutriBullet Pro 900 One serving Breville Fresh and Furious Preset routines Vitamix E310 Lower cabinets"
+  },
+  {
+    "url": "/stand-mixers/",
+    "title": "5 Best Stand Mixers for Bread Dough and Cookies",
+    "dept": "Kitchen",
+    "image": "/products/kitchenaid-artisan-ksm150ps.webp",
+    "photo": false,
+    "terms": "Stand Mixers for Bread Dough and Cookies Stand Mixers KitchenAid Artisan KSM150PS Everyday baking KitchenAid Classic K45SS Small batches Cuisinart SM-50 Frequent adjustments Ankarsrum Original 6230 Bread enthusiasts Bosch Universal Plus Large batches"
+  },
+  {
+    "url": "/rice-cookers/",
+    "title": "5 Best Rice Cookers for Small Families and Meal Prep",
+    "dept": "Kitchen",
+    "image": "/products/zojirushi-ns-zcc10.webp",
+    "photo": false,
+    "terms": "Rice Cookers for Small Families and Meal Prep Rice Cookers Zojirushi NS-ZCC10 Mixed rice varieties Aroma ARC-914SBD Simple meal prep Tiger JBV-A10U One-pot dinners Cuckoo CR-0655F Flexible menus Zojirushi NHS-06 Single servings"
+  },
+  {
+    "url": "/coffee-grinders/",
+    "title": "5 Best Coffee Grinders for Espresso and Pour Over",
+    "dept": "Kitchen",
+    "image": "/products/baratza-encore-esp.webp",
+    "photo": false,
+    "terms": "Coffee Grinders for Espresso and Pour Over Coffee Grinders Baratza Encore ESP Mixed brewing Fellow Ode Gen 2 Filter coffee Breville Smart Grinder Pro Timed dosing OXO Brew Conical Burr Grinder Drip machines 1Zpresso J-Ultra Manual espresso"
+  },
+  {
+    "url": "/toaster-ovens/",
+    "title": "5 Best Toaster Ovens for Small Kitchens",
+    "dept": "Kitchen",
+    "image": "/products/breville-smart-oven-pro.webp",
+    "photo": false,
+    "terms": "Toaster Ovens for Small Kitchens and Quick Meals Toaster Ovens Breville Smart Oven Pro Everyday dinners Panasonic FlashXpress NB-G110P Quick toast Cuisinart TOA-70 Crisp sides Ninja SP101 Shared counters Breville Mini Smart Oven Small portions"
+  },
+  {
+    "url": "/ice-makers/",
+    "title": "5 Best Countertop Ice Makers for Coffee and Parties",
+    "dept": "Kitchen",
+    "image": "/products/ge-profile-opal-2-0.webp",
+    "photo": false,
+    "terms": "Countertop Ice Makers for Iced Coffee and Parties Ice Makers GE Profile Opal 2.0 Iced coffee Frigidaire EFIC108 Everyday drinks Igloo ICEB26HNSS Moving between rooms Euhomy IM-06S Small gatherings Newair AI-215SS Higher demand"
+  },
+  {
+    "url": "/soundbars/",
+    "title": "5 Best Soundbars for Clear TV Dialogue",
+    "dept": "Electronics",
+    "image": "/products/sonos-beam-gen-2.webp",
+    "photo": false,
+    "terms": "Soundbars for Clear Dialogue in Living Rooms Soundbars Sonos Beam Gen 2 Compact living rooms Bose TV Speaker Straightforward TV audio Samsung HW-Q990D Surround films Sonos Arc Ultra Wide TV stands Polk Signa S2 Included bass"
+  },
+  {
+    "url": "/bluetooth-speakers/",
+    "title": "5 Best Bluetooth Speakers for Travel and Picnics",
+    "dept": "Electronics",
+    "image": "/products/jbl-flip-6.webp",
+    "photo": false,
+    "terms": "Portable Bluetooth Speakers for Travel and Outdoor Music Bluetooth Speakers JBL Flip 6 Day trips Bose SoundLink Flex 2nd Gen Variable placement Ultimate Ears WONDERBOOM 4 Group picnics Soundcore Motion+ Wired playback JBL Charge 5 Long outings"
+  },
+  {
+    "url": "/wireless-earbuds/",
+    "title": "5 Best Wireless Earbuds for Commuting and Calls",
+    "dept": "Electronics",
+    "image": "/products/sony-wf-1000xm5.webp",
+    "photo": false,
+    "terms": "Wireless Earbuds for Commuting and Office Calls Wireless Earbuds Sony WF-1000XM5 Mixed devices Apple AirPods Pro 2 Apple users Bose QuietComfort Ultra Earbuds Frequent flyers Soundcore Liberty 4 NC Custom listening Beats Fit Pro Active commutes"
+  },
+  {
+    "url": "/e-readers/",
+    "title": "5 Best E-Readers for Travel and Night Reading",
+    "dept": "Electronics",
+    "image": "/products/kindle-paperwhite-12th-generation.webp",
+    "photo": false,
+    "terms": "E-Readers for Travel and Reading at Night E-Readers Kindle Paperwhite 12th generation Evening reading Kobo Clara Colour Color on the go Kindle 2024 Light packing Kobo Libra Colour Physical controls Kindle Scribe 2024 PDF notes"
+  },
+  {
+    "url": "/action-cameras/",
+    "title": "5 Best Action Cameras for Travel and Cycling",
+    "dept": "Electronics",
+    "image": "/products/gopro-hero13-black.webp",
+    "photo": false,
+    "terms": "Action Cameras for Travel Videos and Cycling Action Cameras GoPro HERO13 Black Outdoor footage DJI Osmo Action 5 Pro Self-filming Insta360 X4 Reframing later Insta360 GO 3S Discreet mounting DJI Osmo Action 4 Existing DJI kit"
+  },
+  {
+    "url": "/webcams/",
+    "title": "5 Best Webcams for Home Office Video Calls",
+    "dept": "Office",
+    "image": "/products/logitech-brio-4k.webp",
+    "photo": false,
+    "terms": "Webcams for Home Office Video Calls Webcams Logitech Brio 4K Flexible framing Logitech C920s Everyday meetings Insta360 Link 2 Standing presentations Elgato Facecam MK.2 Local recordings Anker PowerConf C200 Narrow desks"
+  },
+  {
+    "url": "/computer-monitors/",
+    "title": "5 Best Monitors for Working from Home with a Laptop",
+    "dept": "Office",
+    "image": "/products/dell-u2723qe.webp",
+    "photo": false,
+    "terms": "Computer Monitors for Working from Home with a Laptop Computer Monitors Dell U2723QE Laptop docking ASUS ProArt PA278QV Design work LG 34WN80C-B Wide spreadsheets BenQ PD2705U Two computers Dell P2422H Small desks"
+  },
+  {
+    "url": "/standing-desks/",
+    "title": "5 Best Standing Desks for Dual Monitors",
+    "dept": "Office",
+    "image": "/products/flexispot-e7.webp",
+    "photo": false,
+    "terms": "Electric Standing Desks for Dual Monitors at Home Standing Desks FlexiSpot E7 Custom desktops Uplift V2 Cable accessories FlexiSpot Comhar EG8 Shared rooms Vari Electric Standing Desk 60x30 Deep work surface SHW 48 inch electric standing desk Compact setups"
+  },
+  {
+    "url": "/rowing-machines/",
+    "title": "5 Best Rowing Machines for Small Home Gyms",
+    "dept": "Fitness",
+    "image": "/products/concept2-rowerg.webp",
+    "photo": false,
+    "terms": "Rowing Machines for Small Home Gyms Rowing Machines Concept2 RowErg Progress tracking WaterRower Natural Living spaces Hydrow Wave Guided sessions Sunny Health SF-RW5515 Simple routines Echelon Row-S Fold-away coaching"
+  },
+  {
+    "url": "/exercise-bikes/",
+    "title": "5 Best Exercise Bikes for Home Cycling Workouts",
+    "dept": "Fitness",
+    "image": "/products/schwinn-ic4.webp",
+    "photo": false,
+    "terms": "Exercise Bikes for Indoor Cycling and Home Workouts Exercise Bikes Schwinn IC4 Flexible training Peloton Bike Studio classes Yosuda YB001 Basic spin sessions Concept2 BikeErg Measured intervals Schwinn 290 Recumbent Bike Supported seating"
+  },
+  {
+    "url": "/treadmills/foldable/",
+    "title": "5 Best Foldable Treadmills for Small Spaces",
+    "dept": "Fitness",
+    "image": "/g0.webp",
+    "photo": true,
+    "terms": "Foldable Treadmills for Small Spaces Treadmills WalkingPad R2 Small spaces Horizon T101 Walking Horizon 7.0 AT Intervals Sole F80 Home running NordicTrack Commercial 1750 Guided workouts"
+  },
+  {
+    "url": "/treadmills/for-home/",
+    "title": "5 Best Treadmills for Home Use and Shared Workouts",
+    "dept": "Fitness",
+    "image": "/g0.webp",
+    "photo": true,
+    "terms": "Treadmills for Home Use and Shared Workouts Treadmills Horizon 7.0 AT Intervals Sole F80 Home running Horizon T101 Walking NordicTrack Commercial 1750 Guided workouts WalkingPad R2 Small spaces"
+  }
+];

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mint" viewBox="0 0 38 36">
+    <path fill="#00ac78" d="M17 32C3 32 1 23 1 8q16 2 16 18Z"/>
+    <path fill="#006549" d="M19 32C16 12 21 5 37 1q2 30-18 31"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24">
+    <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  </symbol>
+  <symbol id="save" viewBox="0 0 24 24">
+    <path d="M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z"/>
+  </symbol>
+</svg>

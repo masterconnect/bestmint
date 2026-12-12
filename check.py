@@ -24,9 +24,12 @@ for path,s in docs.items():
  assert 'chatgpt.site' not in s and 'noindex' not in s.lower()
  assert one('<link rel="canonical" href="(.*?)"',s)==base+path==one('property="og:url" content="(.*?)"',s)
  assert (d/one('property="og:image" content="(.*?)"',s).removeprefix(base+'/')).is_file()
+ assert 'data-key=' not in s and 'src="/search.js"' not in s
+ assert 'href="/buying-guides/"' in s
+ assert not re.search(r'<(?:path|circle) ',s)
  title=one('<title>(.*?)</title>',s)
  description=one('name="description" content="(.*?)"',s)
- h1=' '.join(re.sub('<[^>]+>',' ',one('<h1>(.*?)</h1>',s)).split())
+ h1=one('<h1>(.*?)</h1>',s).strip()
  for val,seen in [(title,titles),(description,descs),(h1,heads)]:
   assert val not in seen,(path,val)
   seen.add(val)
@@ -50,10 +53,10 @@ for path,s in docs.items():
    assert a in docs,(path,a)
    if b:assert f'id="{b}"' in docs[a],(path,l)
   else:assert (d/a[1:]).is_file(),(path,l)
- links={l.split('#')[0] for l in re.findall('href="(/[^"]*)"',main)}-{path}
+ links={l.split('#')[0] for l in re.findall('<a [^>]*href="(/[^"]*)"',main)}-{path}
  inbound.update(links)
  all_links[path]=links
- focus={'/':'product reviews and buying guides','/categories/':'product reviews by category','/how-we-review/':'how BestMint reviews products'}.get(path,h1.removeprefix('5 ').lower())
+ focus={'/':'product reviews and buying guides','/buying-guides/':'buying guides by use case','/categories/':'product reviews by category','/how-we-review/':'how BestMint reviews products'}.get(path,h1.removeprefix('5 ').lower())
  if 'class="picks"' in s:
   entries=schema['ItemList']['itemListElement']
   names=[x['name'] for x in entries]
@@ -64,12 +67,19 @@ for path,s in docs.items():
   assert s.count('class="test"')==5 and s.count('Check Current Price')==10 and s.count('class="thumb"')==5
   assert len(re.findall('data-url="[^"]+"',main))==3
  rows.append([base+path,focus,title,description,h1,levels.count(2),levels.count(3),', '.join(sorted(links)),', '.join(schema)])
+index=json.loads((d/'search.js').read_text().removeprefix('export default ').strip().removesuffix(';'))
+reviews={key for key,s in docs.items() if 'class="picks"' in s}
+assert {r['url'] for r in index}==reviews and len(index)==len(reviews)
+assert all((d/r['image'][1:]).is_file() for r in index)
+assert reviews <= all_links['/buying-guides/']
+assert len(re.findall('<article ',docs['/']))<=12
+assert all(len(re.findall('<article ',docs[p]))==3 for p in reviews)
 assert set(inbound)==set(docs)
 reachable={'/'}
 for _ in range(2): reachable.update(set.union(*(all_links[p] for p in reachable)))
 assert reachable==set(docs)
 with open('SEO.csv','w',encoding='utf-8-sig',newline='') as f:
- w=csv.writer(f)
+ w=csv.writer(f,lineterminator='\n')
  w.writerow(['URL / canonical','Search intent','Title','Meta description','H1','H2 count','H3 count','Main content links','Schema types','Inbound pages (main content)'])
  for r in rows:w.writerow(r+[inbound[r[0][len(base):]]])
 print('Verified',len(docs),'pages,',len(models),'models,',sum(inbound.values()),'distinct page-to-page links in main content.')
