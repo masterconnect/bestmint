@@ -1,11 +1,29 @@
 {
-  "GoPro HERO13 Black": null,
-  "DJI Osmo Action 5 Pro": null,
+  "GoPro HERO13 Black": {
+    "asin": "B0DCM34GXX",
+    "source": "https://camelcamelcamel.com/product/B0DCM34GXX"
+  },
+  "DJI Osmo Action 5 Pro": {
+    "asin": "B0DBQTC2P7",
+    "source": "https://camelcamelcamel.com/product/B0DBQTC2P7"
+  },
   "Insta360 X4": null,
-  "Insta360 GO 3S": null,
-  "DJI Osmo Action 4": null,
-  "Ninja Foodi DZ201": null,
-  "Cosori TurboBlaze 6 Qt": null,
+  "Insta360 GO 3S": {
+    "asin": "B0D3WLV9Q1",
+    "source": "https://camelcamelcamel.com/product/B0D3WLV9Q1"
+  },
+  "DJI Osmo Action 4": {
+    "asin": "B0C783YNW7",
+    "source": "https://camelcamelcamel.com/product/B0C783YNW7"
+  },
+  "Ninja Foodi DZ201": {
+    "asin": "B089TQWJKK",
+    "source": "https://camelcamelcamel.com/product/B089TQWJKK"
+  },
+  "Cosori TurboBlaze 6 Qt": {
+    "asin": "B0C33CHG99",
+    "source": "https://camelcamelcamel.com/product/B0C33CHG99"
+  },
   "Instant Vortex Plus ClearCook 6 Qt": null,
   "Ninja AF101": {
     "asin": "B07FDJMC9Q",
@@ -19,9 +37,15 @@
     "asin": "B01728NLRG",
     "source": "https://camelcamelcamel.com/product/B01728NLRG"
   },
-  "Levoit Core 300S": null,
+  "Levoit Core 300S": {
+    "asin": "B08L73QL1V",
+    "source": "https://camelcamelcamel.com/product/B08L73QL1V"
+  },
   "Blueair Blue Pure 211i Max": null,
-  "Winix 5500-2": null,
+  "Winix 5500-2": {
+    "asin": "B01D8DAYII",
+    "source": "https://camelcamelcamel.com/product/B01D8DAYII"
+  },
   "Levoit Vital 200S-P": {
     "asin": "B0BGPF71Q6",
     "source": "https://camelcamelcamel.com/product/B0BGPF71Q6"
@@ -30,7 +54,10 @@
     "asin": "B008H4SLV6",
     "source": "https://camelcamelcamel.com/product/B008H4SLV6"
   },
-  "Ninja Professional BL610": null,
+  "Ninja Professional BL610": {
+    "asin": "B00NGV4506",
+    "source": "https://camelcamelcamel.com/product/B00NGV4506"
+  },
   "NutriBullet Pro 900": null,
   "Breville Fresh and Furious": null,
   "Vitamix E310": {
@@ -58,8 +85,14 @@
     "source": "https://camelcamelcamel.com/product/B08X4XBB26"
   },
   "Bissell ProHeat 2X Revolution Pet Pro": null,
-  "Hoover SmartWash FH52000": null,
-  "Bissell Little Green 1400B": null,
+  "Hoover SmartWash FH52000": {
+    "asin": "B07DTKXTXV",
+    "source": "https://camelcamelcamel.com/product/B07DTKXTXV"
+  },
+  "Bissell Little Green 1400B": {
+    "asin": "B0016HF5GK",
+    "source": "https://camelcamelcamel.com/product/B0016HF5GK"
+  },
   "Rug Doctor Mighty Pro X3": null,
   "Hoover PowerDash Pet FH50700": null,
   "Baratza Encore ESP": null,
@@ -81,29 +114,64 @@
     "asin": "B088BC5HMM",
     "source": "https://camelcamelcamel.com/product/B088BC5HMM"
   },
-  "LG 34WN80C-B": null,
+  "LG 34WN80C-B": {
+    "asin": "B07YGZ7C1K",
+    "source": "https://camelcamelcamel.com/product/B07YGZ7C1K"
+  },
   "BenQ PD2705U": null,
   "Dell P2422H": null,
-  "Dyson V15 Detect": null,
-  "Shark Stratos IZ862H": null,
-  "Levoit LVAC-200": null,
-  "Tineco Pure One S11": null,
-  "Dyson V12 Detect Slim": null,
+  "Dyson V15 Detect": {
+    "asin": "B0GXX8KQY7",
+    "source": "https://camelcamelcamel.com/product/B0GXX8KQY7"
+  },
+  "Shark Stratos IZ862H": {
+    "asin": "B0B5JMNGNQ",
+    "source": "https://camelcamelcamel.com/product/B0B5JMNGNQ"
+  },
+  "Levoit LVAC-200": {
+    "asin": "B0CB6B2JWG",
+    "source": "https://camelcamelcamel.com/product/B0CB6B2JWG",
+    "review": "https://vacuumwars.com/levoit-lvac-200-review/"
+  },
+  "Tineco Pure One S11": {
+    "asin": "B08CDQ52TB",
+    "source": "https://camelcamelcamel.com/product/B08CDQ52TB"
+  },
+  "Dyson V12 Detect Slim": {
+    "asin": "B0B4X3H4MZ",
+    "source": "https://camelcamelcamel.com/product/B0B4X3H4MZ",
+    "review": "https://vacuumwars.com/dyson-v12-detect-slim-review/"
+  },
   "Frigidaire FFAD5034W1": null,
   "Midea Cube MAD50S1QWT": null,
   "GE APER50LZ": null,
   "hOmeLabs HME020031N": null,
   "Frigidaire FFAD2234W1": null,
-  "Kindle Paperwhite 12th generation": null,
-  "Kobo Clara Colour": null,
-  "Kindle 2024": null,
-  "Kobo Libra Colour": null,
+  "Kindle Paperwhite 12th generation": {
+    "asin": "B0CFPJYX7P",
+    "source": "https://camelcamelcamel.com/product/B0CFPJYX7P"
+  },
+  "Kobo Clara Colour": {
+    "asin": "B0CZY1LRT4",
+    "source": "https://camelcamelcamel.com/product/B0CZY1LRT4"
+  },
+  "Kindle 2024": {
+    "asin": "B0CNV9F72P",
+    "source": "https://camelcamelcamel.com/product/B0CNV9F72P"
+  },
+  "Kobo Libra Colour": {
+    "asin": "B0D1KTKVY3",
+    "source": "https://camelcamelcamel.com/product/B0D1KTKVY3"
+  },
   "Kindle Scribe 2024": null,
   "Breville Barista Express": {
     "asin": "B00CH9QWOU",
     "source": "https://camelcamelcamel.com/product/B00CH9QWOU"
   },
-  "Breville Bambino Plus": null,
+  "Breville Bambino Plus": {
+    "asin": "B07JVD78TT",
+    "source": "https://camelcamelcamel.com/product/B07JVD78TT"
+  },
   "De’Longhi Dedica EC685": null,
   "Gaggia Classic Pro": null,
   "De’Longhi Magnifica Evo LatteCrema": null,
@@ -141,10 +209,16 @@
   "Euhomy IM-06S": null,
   "Newair AI-215SS": null,
   "Steelcase Leap V2": null,
-  "Herman Miller Aeron": null,
+  "Herman Miller Aeron": {
+    "asin": "B01N0ZUN15",
+    "source": "https://camelcamelcamel.com/product/B01N0ZUN15"
+  },
   "Branch Ergonomic Chair": null,
   "Steelcase Gesture": null,
-  "SIHOO M18": null,
+  "SIHOO M18": {
+    "asin": "B07GNDDNMW",
+    "source": "https://camelcamelcamel.com/product/B07GNDDNMW"
+  },
   "EcoFlow DELTA 2": {
     "asin": "B0B9XB57XM",
     "source": "https://camelcamelcamel.com/product/B0B9XB57XM"
@@ -154,9 +228,18 @@
     "asin": "B0C5C89QKZ",
     "source": "https://camelcamelcamel.com/product/B0C5C89QKZ"
   },
-  "BLUETTI AC180": null,
-  "EcoFlow RIVER 2": null,
-  "Zojirushi NS-ZCC10": null,
+  "BLUETTI AC180": {
+    "asin": "B0C1SMJTDT",
+    "source": "https://camelcamelcamel.com/product/B0C1SMJTDT"
+  },
+  "EcoFlow RIVER 2": {
+    "asin": "B0B8MXPRDB",
+    "source": "https://camelcamelcamel.com/product/B0B8MXPRDB"
+  },
+  "Zojirushi NS-ZCC10": {
+    "asin": "B00007J5U7",
+    "source": "https://camelcamelcamel.com/product/B00007J5U7"
+  },
   "Aroma ARC-914SBD": {
     "asin": "B007WQ9YNO",
     "source": "https://camelcamelcamel.com/product/B007WQ9YNO"
@@ -168,9 +251,18 @@
     "source": "https://camelcamelcamel.com/product/B00004S575"
   },
   "Roborock Qrevo Pro": null,
-  "Eufy X10 Pro Omni": null,
-  "Dreame L40 Ultra": null,
-  "iRobot Roomba j7+": null,
+  "Eufy X10 Pro Omni": {
+    "asin": "B0CPFBBHP4",
+    "source": "https://camelcamelcamel.com/product/B0CPFBBHP4"
+  },
+  "Dreame L40 Ultra": {
+    "asin": "B0D6VS4SLX",
+    "source": "https://camelcamelcamel.com/product/B0D6VS4SLX"
+  },
+  "iRobot Roomba j7+": {
+    "asin": "B094NYHTMF",
+    "source": "https://camelcamelcamel.com/product/B094NYHTMF"
+  },
   "Roborock Q5 Max+": null,
   "Concept2 RowErg": {
     "asin": "B00NH9WEUA",
@@ -178,26 +270,50 @@
   },
   "WaterRower Natural": null,
   "Hydrow Wave": null,
-  "Sunny Health SF-RW5515": null,
+  "Sunny Health SF-RW5515": {
+    "asin": "B017HSNIEW",
+    "source": "https://camelcamelcamel.com/product/B017HSNIEW"
+  },
   "Echelon Row-S": null,
-  "Sonos Beam Gen 2": null,
+  "Sonos Beam Gen 2": {
+    "asin": "B09GPYL7BJ",
+    "source": "https://camelcamelcamel.com/product/B09GPYL7BJ"
+  },
   "Bose TV Speaker": null,
-  "Samsung HW-Q990D": null,
-  "Sonos Arc Ultra": null,
-  "Polk Signa S2": null,
+  "Samsung HW-Q990D": {
+    "asin": "B0CTKV9DRP",
+    "source": "https://camelcamelcamel.com/product/B0CTKV9DRP"
+  },
+  "Sonos Arc Ultra": {
+    "asin": "B0DFK28LBB",
+    "source": "https://camelcamelcamel.com/product/B0DFK28LBB"
+  },
+  "Polk Signa S2": {
+    "asin": "B07H1B3PY9",
+    "source": "https://camelcamelcamel.com/product/B07H1B3PY9"
+  },
   "KitchenAid Artisan KSM150PS": {
     "asin": "B00005UP2P",
     "source": "https://camelcamelcamel.com/product/B00005UP2P"
   },
-  "KitchenAid Classic K45SS": null,
-  "Cuisinart SM-50": null,
+  "KitchenAid Classic K45SS": {
+    "asin": "B00004SGFW",
+    "source": "https://camelcamelcamel.com/product/B00004SGFW"
+  },
+  "Cuisinart SM-50": {
+    "asin": "B074MQBTFX",
+    "source": "https://camelcamelcamel.com/product/B074MQBTFX"
+  },
   "Ankarsrum Original 6230": null,
   "Bosch Universal Plus": null,
   "FlexiSpot E7": null,
   "Uplift V2": null,
   "FlexiSpot Comhar EG8": null,
   "Vari Electric Standing Desk 60x30": null,
-  "SHW 48 inch electric standing desk": null,
+  "SHW 48 inch electric standing desk": {
+    "asin": "B07MBR8N89",
+    "source": "https://camelcamelcamel.com/product/B07MBR8N89"
+  },
   "Breville Smart Oven Pro": {
     "asin": "B00XBOXVIA",
     "source": "https://camelcamelcamel.com/product/B00XBOXVIA"
@@ -220,14 +336,20 @@
     "source": "https://camelcamelcamel.com/product/B09MKPDJRT"
   },
   "Lasko Wind Curve T42951": null,
-  "Honeywell QuietSet HYF290B": null,
+  "Honeywell QuietSet HYF290B": {
+    "asin": "B01N0LQJN6",
+    "source": "https://camelcamelcamel.com/product/B01N0LQJN6"
+  },
   "Dyson AM07": null,
   "Vornado 184": null,
   "WalkingPad R2": null,
   "Horizon T101": null,
   "Horizon 7.0 AT": null,
   "Sole F80": null,
-  "NordicTrack Commercial 1750": null,
+  "NordicTrack Commercial 1750": {
+    "asin": "B0BS4D9G22",
+    "source": "https://camelcamelcamel.com/product/B0BS4D9G22"
+  },
   "Logitech Brio 4K": {
     "asin": "B01N5NYRES",
     "source": "https://camelcamelcamel.com/product/B01N5NYRES"
