@@ -7,6 +7,16 @@ from xml.etree import ElementTree
 from collections import Counter
 base='https://www.bestmint.com'
 d=Path('dist')
+assert tag=='bestmint-20'
+amazon=json.loads(Path('amazon.json').read_text())
+asins=set()
+for model,record in amazon.items():
+ if record is None:continue
+ asin=record['asin']
+ assert re.fullmatch('[A-Z0-9]{10}',asin) and asin not in asins,model
+ assert record['source'].startswith('https://') and url.urlparse(record['source']).hostname,model
+ asins.add(asin)
+
 docs={('/'+str(p.relative_to(d))).removesuffix('index.html'):p.read_text() for p in sorted(d.rglob('*.html'))}
 def one(regex,s):
  hits=re.findall(regex,s,re.S)
@@ -64,13 +74,16 @@ for path,s in docs.items():
   models.update(names)
   assert all(x['position']==j and x['url']==base+path+'#item'+str(j) for j,x in enumerate(entries,1))
   destinations = re.findall(r'href="(https://www\.amazon\.com/[^"]+)"',s)
-  params = [url.parse_qs(url.urlparse(unescape(link)).query,keep_blank_values=True) for link in destinations]
-  assert tag and all(q.get('tag') == [tag] for q in params), path
-  offers = [q['k'][0] for q in params]
-  assert len(set(names))==5 and offers==names*2 and s.count('rel="sponsored noopener"')==10
+  assert len(set(names))==5 and len(destinations)==10 and s.count('rel="sponsored noopener"')==10,path
+  for name,link in zip(names*2,destinations,strict=True):
+   record=amazon[name]
+   expected=('/dp/'+record['asin']+'?' if record is not None else '/s?k='+url.quote_plus(name)+'&')
+   assert unescape(link)=='https://www.amazon.com'+expected+'tag='+tag,(path,name,link)
   assert s.count('class="test"')==5 and s.count('Check Current Price')==10 and s.count('class="thumb"')==5
   assert len(re.findall('data-url="[^"]+"',main))==3
  rows.append([base+path,focus,title,description,h1,levels.count(2),levels.count(3),', '.join(sorted(links)),', '.join(schema)])
+assert set(amazon)==models,set(amazon)^models
+print(len(asins),'models with Amazon product links,',len(models)-len(asins),'pending (search links).')
 index=json.loads((d/'search.js').read_text().removeprefix('export default ').strip().removesuffix(';'))
 reviews={key for key,s in docs.items() if 'class="picks"' in s}
 assert {r['url'] for r in index}==reviews and len(index)==len(reviews)

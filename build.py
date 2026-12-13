@@ -3,6 +3,16 @@ from html import escape
 BASE="https://www.bestmint.com"
 import json,re,pathlib,urllib.parse
 D=pathlib.Path('dist')
+amazon=json.loads(pathlib.Path('amazon.json').read_text())
+
+def amazon_link(name):
+ record=amazon[name]
+ if record is None:
+  return 'https://www.amazon.com/s?k='+urllib.parse.quote_plus(name)+'&amp;tag='+tag
+ asin=record['asin']
+ assert re.fullmatch('[A-Z0-9]{10}',asin),name
+ return f'https://www.amazon.com/dp/{asin}?tag={tag}'
+
 slug=lambda s:re.sub('[^a-z0-9]+','-',s.lower())
 def icon(name,width=22,height=22):
  return f'<svg width="{width}" height="{height}" aria-hidden="true"><use href="/icons.svg#{name}"></use></svg>'
@@ -165,7 +175,7 @@ page('/','Best Product Reviews & Buying Guides',
 </section>
 <section class="questions"><h2>Frequently asked questions</h2>
 <details><summary>How do I decide between two picks?</summary><p>Start with the one constraint you cannot change. For example, measure the counter before choosing an <a href="/espresso-machines/">espresso machine</a>. If the machine needs a separate <a href="/coffee-grinders/">grinder</a>, include its width and cost in the comparison.</p></details>
-<details><summary>Where can I check the price of a specific model?</summary><p>Use Check Current Price to search Amazon for that model. Match the model number, generation and included accessories before comparing offers. We may earn a commission on qualifying purchases.</p></details>
+<details><summary>Where can I check the price of a specific model?</summary><p>Use Check Current Price to open the product page or, when a listing is unconfirmed, Amazon search results for that model. Match the model number, generation and included accessories before comparing offers. We may earn a commission on qualifying purchases.</p></details>
 <details><summary>Why can the same product appear in different guides?</summary><p>Each guide answers a different question. A runner looking for <a href="/treadmills/">interval controls</a> may choose a different model from a walker who needs compact storage. Browse <a href="/buying-guides/">all buying guides</a> to find the comparison closest to your needs.</p></details>
 </section></div>""")
 directory=''
@@ -191,7 +201,7 @@ for idx,(i,t,u,tip,items) in enumerate(guides):
   k=i*5+guides[i][4].index([name,use,pro,con])
   fact,analysis,alternative=insights[k] if idx<len(data) else special[5*(idx-len(data))+j-1]
   pic=f'/products/{slug(name)}.webp'
-  link='https://www.amazon.com/s?k='+urllib.parse.quote_plus(name)+('&amp;tag='+tag if tag else '')
+  link=amazon_link(name)
   cta=f'<a class="cta" target="_blank" rel="sponsored noopener" aria-label="Check current price for {name} on Amazon" href="{link}">Check Current Price</a>'
   rows+=f'<div class="pick"><b>{j}</b><a class="thumb" href="#item{j}" aria-label="Read {name} review"><img width="92" height="86" src="{pic}" alt=""></a><div><small>{use}</small><strong class="pickname"><a href="#item{j}">{name}</a></strong><a class="jump" aria-label="Read the {name} review" href="#item{j}">Read review</a></div><div class="pro">{pro}</div>{cta}</div>'
   detail+=f"""<section class="test" id="item{j}"><div class="visual"><img loading="lazy" width="200" height="181" src="{pic}" alt="{name} product illustration"><div><small>#{j} &nbsp; / &nbsp; {use}</small><h3>{name}</h3><div class="fact">{fact}</div></div></div><p>{analysis}</p><div class="pros"><div><strong>Why we picked it</strong>{pro}</div><div><strong>What to watch for</strong>{con}</div></div><p>{alternative}</p><div class="row"><a class="jump" href="#compare">Compare all five</a>{cta}</div></section>"""
