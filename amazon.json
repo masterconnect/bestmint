@@ -448,7 +448,11 @@
     "source": "https://camelcamelcamel.com/product/B01MU31LAW",
     "reference": "https://www.techradar.com/reviews/uplift-v2-standing-desk"
   },
-  "FlexiSpot Comhar EG8": null,
+  "FlexiSpot Comhar EG8": {
+    "asin": "B08S3TWCJ6",
+    "source": "https://camelcamelcamel.com/product/B08S3TWCJ6",
+    "reference": "https://www.barcodelookup.com/810054074168"
+  },
   "Vari Electric Standing Desk 60x30": {
     "asin": "B089CHQCTM",
     "source": "https://camelcamelcamel.com/product/B089CHQCTM",
@@ -495,13 +499,25 @@
     "asin": "B00I8R4VZC",
     "source": "https://camelcamelcamel.com/product/B00I8R4VZC"
   },
-  "Vornado 184": null,
-  "WalkingPad R2": null,
+  "Vornado 184": {
+    "asin": "B004HIAT2K",
+    "source": "https://camelcamelcamel.com/product/B004HIAT2K",
+    "reference": "https://vornado.com/products/184-41-tower-circulator"
+  },
+  "WalkingPad R2": {
+    "asin": "B097Y9LH1L",
+    "source": "https://camelcamelcamel.com/product/B097Y9LH1L",
+    "reference": "https://www.upcitemdb.com/query?s=WalkingPad%20R2&type=2"
+  },
   "Horizon T101": {
     "asin": "B07FPRYTSK",
     "source": "https://camelcamelcamel.com/product/B07FPRYTSK"
   },
-  "Horizon 7.0 AT": null,
+  "Horizon 7.0 AT": {
+    "asin": "B08JQPB3QT",
+    "source": "https://camelcamelcamel.com/product/B08JQPB3QT",
+    "reference": "https://www.upcitemdb.com/query?s=Horizon%207.0%20AT&type=2"
+  },
   "Sole F80": {
     "asin": "B0D6HNP297",
     "source": "https://camelcamelcamel.com/product/B0D6HNP297"
