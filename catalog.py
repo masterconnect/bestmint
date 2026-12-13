@@ -1,5 +1,5 @@
 # category, department, short name, selection advice, five name|use|benefit|tradeoff entries
-tag=''
+tag='bestmint-20'
 data=[
 ("Treadmills","Fitness","Treadmills","Measure the deck in use and the space it occupies between workouts. If two people share it, choose for the longer stride and faster pace. Check whether you can change speed without navigating a screen.",'''Sole F80|Home running|A roomy deck and sturdy frame suit regular runs at different paces.|Folding the deck still leaves a substantial frame in the room.
 Horizon 7.0 AT|Intervals|Quick adjustment dials make it easy to switch between a sprint and a recovery jog.|Bring your own tablet if you want a larger screen for classes.

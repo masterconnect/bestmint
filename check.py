@@ -1,6 +1,7 @@
 """Run after build.py. Export SEO.csv as a reviewable index of the public pages."""
 import csv,json,re,urllib.parse as url
 from html import unescape
+from catalog import tag
 from pathlib import Path
 from xml.etree import ElementTree
 from collections import Counter
@@ -62,7 +63,10 @@ for path,s in docs.items():
   names=[x['name'] for x in entries]
   models.update(names)
   assert all(x['position']==j and x['url']==base+path+'#item'+str(j) for j,x in enumerate(entries,1))
-  offers=[url.parse_qs(url.urlparse(x).query)['k'][0] for x in re.findall('href="(https://www.amazon.com/[^"]+)"',s)]
+  destinations = re.findall(r'href="(https://www\.amazon\.com/[^"]+)"',s)
+  params = [url.parse_qs(url.urlparse(unescape(link)).query,keep_blank_values=True) for link in destinations]
+  assert tag and all(q.get('tag') == [tag] for q in params), path
+  offers = [q['k'][0] for q in params]
   assert len(set(names))==5 and offers==names*2 and s.count('rel="sponsored noopener"')==10
   assert s.count('class="test"')==5 and s.count('Check Current Price')==10 and s.count('class="thumb"')==5
   assert len(re.findall('data-url="[^"]+"',main))==3
