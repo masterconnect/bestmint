@@ -7,7 +7,11 @@
     "asin": "B0DBQTC2P7",
     "source": "https://camelcamelcamel.com/product/B0DBQTC2P7"
   },
-  "Insta360 X4": null,
+  "Insta360 X4": {
+    "asin": "B0CXPWMZQS",
+    "source": "https://camelcamelcamel.com/product/B0CXPWMZQS",
+    "reference": "https://www.tomsguide.com/cameras-photography/gopro-action-cameras/insta360-x4-review-the-ultimate-360-camera"
+  },
   "Insta360 GO 3S": {
     "asin": "B0D3WLV9Q1",
     "source": "https://camelcamelcamel.com/product/B0D3WLV9Q1"
@@ -24,7 +28,11 @@
     "asin": "B0C33CHG99",
     "source": "https://camelcamelcamel.com/product/B0C33CHG99"
   },
-  "Instant Vortex Plus ClearCook 6 Qt": null,
+  "Instant Vortex Plus ClearCook 6 Qt": {
+    "asin": "B096N3FTZP",
+    "source": "https://camelcamelcamel.com/product/B096N3FTZP",
+    "reference": "https://instantpot.com/products/instant-pot-vortex-plus-6qt-clearcook-air-fryer"
+  },
   "Ninja AF101": {
     "asin": "B07FDJMC9Q",
     "source": "https://camelcamelcamel.com/product/B07FDJMC9Q"
@@ -41,7 +49,10 @@
     "asin": "B08L73QL1V",
     "source": "https://camelcamelcamel.com/product/B08L73QL1V"
   },
-  "Blueair Blue Pure 211i Max": null,
+  "Blueair Blue Pure 211i Max": {
+    "asin": "B0BN2MGV5H",
+    "source": "https://camelcamelcamel.com/product/B0BN2MGV5H"
+  },
   "Winix 5500-2": {
     "asin": "B01D8DAYII",
     "source": "https://camelcamelcamel.com/product/B01D8DAYII"
@@ -58,8 +69,14 @@
     "asin": "B00NGV4506",
     "source": "https://camelcamelcamel.com/product/B00NGV4506"
   },
-  "NutriBullet Pro 900": null,
-  "Breville Fresh and Furious": null,
+  "NutriBullet Pro 900": {
+    "asin": "B0163K1Z3G",
+    "source": "https://camelcamelcamel.com/product/B0163K1Z3G"
+  },
+  "Breville Fresh and Furious": {
+    "asin": "B07GJ24VXV",
+    "source": "https://camelcamelcamel.com/product/B07GJ24VXV"
+  },
   "Vitamix E310": {
     "asin": "B0758JHZM3",
     "source": "https://camelcamelcamel.com/product/B0758JHZM3"
@@ -93,10 +110,25 @@
     "asin": "B0016HF5GK",
     "source": "https://camelcamelcamel.com/product/B0016HF5GK"
   },
-  "Rug Doctor Mighty Pro X3": null,
-  "Hoover PowerDash Pet FH50700": null,
-  "Baratza Encore ESP": null,
-  "Fellow Ode Gen 2": null,
+  "Rug Doctor Mighty Pro X3": {
+    "asin": "B086TRNXGK",
+    "source": "https://camelcamelcamel.com/product/B086TRNXGK"
+  },
+  "Hoover PowerDash Pet FH50700": {
+    "asin": "B078YZ586K",
+    "source": "https://camelcamelcamel.com/product/B078YZ586K",
+    "reference": "https://www.carpetgurus.com/hoover-powerdash-pet/"
+  },
+  "Baratza Encore ESP": {
+    "asin": "B0BW272XCV",
+    "source": "https://camelcamelcamel.com/product/B0BW272XCV",
+    "reference": "https://www.wired.com/gallery/best-coffee-grinders/"
+  },
+  "Fellow Ode Gen 2": {
+    "asin": "B0BLRMCM9Y",
+    "source": "https://camelcamelcamel.com/product/B0BLRMCM9Y",
+    "reference": "https://www.wired.com/gallery/best-coffee-grinders/"
+  },
   "Breville Smart Grinder Pro": {
     "asin": "B00OXGXW8O",
     "source": "https://camelcamelcamel.com/product/B00OXGXW8O"
@@ -105,7 +137,11 @@
     "asin": "B07CSKGLMM",
     "source": "https://camelcamelcamel.com/product/B07CSKGLMM"
   },
-  "1Zpresso J-Ultra": null,
+  "1Zpresso J-Ultra": {
+    "asin": "B0CKYDV932",
+    "source": "https://camelcamelcamel.com/product/B0CKYDV932",
+    "reference": "https://www.tomsguide.com/home/1zpresso-j-ultra-coffee-grinder-review"
+  },
   "Dell U2723QE": {
     "asin": "B09TQZP9CL",
     "source": "https://camelcamelcamel.com/product/B09TQZP9CL"
@@ -118,8 +154,14 @@
     "asin": "B07YGZ7C1K",
     "source": "https://camelcamelcamel.com/product/B07YGZ7C1K"
   },
-  "BenQ PD2705U": null,
-  "Dell P2422H": null,
+  "BenQ PD2705U": {
+    "asin": "B09NF49CDZ",
+    "source": "https://camelcamelcamel.com/product/B09NF49CDZ"
+  },
+  "Dell P2422H": {
+    "asin": "B096JVGP6S",
+    "source": "https://camelcamelcamel.com/product/B096JVGP6S"
+  },
   "Dyson V15 Detect": {
     "asin": "B0GXX8KQY7",
     "source": "https://camelcamelcamel.com/product/B0GXX8KQY7"
@@ -143,8 +185,16 @@
     "review": "https://vacuumwars.com/dyson-v12-detect-slim-review/"
   },
   "Frigidaire FFAD5034W1": null,
-  "Midea Cube MAD50S1QWT": null,
-  "GE APER50LZ": null,
+  "Midea Cube MAD50S1QWT": {
+    "asin": "B0GL7B1FC8",
+    "source": "https://camelcamelcamel.com/product/B0GL7B1FC8",
+    "reference": "https://www.dehumidifierbuyersguide.com/midea-cube-review/"
+  },
+  "GE APER50LZ": {
+    "asin": "B083V8B92L",
+    "source": "https://camelcamelcamel.com/product/B083V8B92L",
+    "reference": "https://www.livescience.com/best-dehumidifiers"
+  },
   "hOmeLabs HME020031N": null,
   "Frigidaire FFAD2234W1": null,
   "Kindle Paperwhite 12th generation": {
@@ -163,7 +213,11 @@
     "asin": "B0D1KTKVY3",
     "source": "https://camelcamelcamel.com/product/B0D1KTKVY3"
   },
-  "Kindle Scribe 2024": null,
+  "Kindle Scribe 2024": {
+    "asin": "B0CZ9VFQ2P",
+    "source": "https://camelcamelcamel.com/product/B0CZ9VFQ2P",
+    "reference": "https://www.wired.com/gallery/best-kindle/"
+  },
   "Breville Barista Express": {
     "asin": "B00CH9QWOU",
     "source": "https://camelcamelcamel.com/product/B00CH9QWOU"
@@ -172,17 +226,39 @@
     "asin": "B07JVD78TT",
     "source": "https://camelcamelcamel.com/product/B07JVD78TT"
   },
-  "De’Longhi Dedica EC685": null,
-  "Gaggia Classic Pro": null,
-  "De’Longhi Magnifica Evo LatteCrema": null,
+  "De’Longhi Dedica EC685": {
+    "asin": "B072WZL4ZT",
+    "source": "https://camelcamelcamel.com/product/B072WZL4ZT"
+  },
+  "Gaggia Classic Pro": {
+    "asin": "B086H24F5F",
+    "source": "https://camelcamelcamel.com/product/B086H24F5F",
+    "reference": "https://www.techradar.com/home/coffee-machines/the-italian-made-gaggia-classic-espresso-machine-will-make-your-kitchen-at-least-50-percent-more-stylish-this-cyber-monday"
+  },
+  "De’Longhi Magnifica Evo LatteCrema": {
+    "asin": "B0B38KRTV6",
+    "source": "https://camelcamelcamel.com/product/B0B38KRTV6",
+    "reference": "https://www.delonghi.com/en-us/p/magnifica-evo-automatic-espresso-machine-ecam29084sb/ECAM29084SB.html"
+  },
   "Schwinn IC4": {
     "asin": "B07WZXSDKW",
     "source": "https://camelcamelcamel.com/product/B07WZXSDKW"
   },
-  "Peloton Bike": null,
+  "Peloton Bike": {
+    "asin": "B0C4ZB3WT5",
+    "source": "https://camelcamelcamel.com/product/B0C4ZB3WT5",
+    "reference": "https://www.techradar.com/reviews/peloton-bike-review"
+  },
   "Yosuda YB001": null,
-  "Concept2 BikeErg": null,
-  "Schwinn 290 Recumbent Bike": null,
+  "Concept2 BikeErg": {
+    "asin": "B07KXB25DB",
+    "source": "https://camelcamelcamel.com/product/B07KXB25DB"
+  },
+  "Schwinn 290 Recumbent Bike": {
+    "asin": "B0BHTR1FJ4",
+    "source": "https://camelcamelcamel.com/product/B0BHTR1FJ4",
+    "reference": "https://www.outdoorgearlab.com/reviews/fitness/exercise-bike/schwinn-290-recumbent-bike"
+  },
   "Sony WH-1000XM5": {
     "asin": "B09XS7JWHH",
     "source": "https://camelcamelcamel.com/product/B09XS7JWHH"
@@ -203,18 +279,40 @@
     "asin": "B0C6KJ3R71",
     "source": "https://www.soundguys.com/anker-soundcore-space-one-review-111648/"
   },
-  "GE Profile Opal 2.0": null,
-  "Frigidaire EFIC108": null,
-  "Igloo ICEB26HNSS": null,
+  "GE Profile Opal 2.0": {
+    "asin": "B0964BF4N7",
+    "source": "https://camelcamelcamel.com/product/B0964BF4N7"
+  },
+  "Frigidaire EFIC108": {
+    "asin": "B01DBFM3HI",
+    "source": "https://camelcamelcamel.com/product/B01DBFM3HI"
+  },
+  "Igloo ICEB26HNSS": {
+    "asin": "B07XS8DVPT",
+    "source": "https://camelcamelcamel.com/product/B07XS8DVPT",
+    "reference": "https://www.yourbestdigs.com/reviews/best-portable-ice-maker/"
+  },
   "Euhomy IM-06S": null,
-  "Newair AI-215SS": null,
-  "Steelcase Leap V2": null,
+  "Newair AI-215SS": {
+    "asin": "B0086I5YAE",
+    "source": "https://camelcamelcamel.com/product/B0086I5YAE"
+  },
+  "Steelcase Leap V2": {
+    "asin": "B073G1K465",
+    "source": "https://camelcamelcamel.com/product/B073G1K465"
+  },
   "Herman Miller Aeron": {
     "asin": "B01N0ZUN15",
     "source": "https://camelcamelcamel.com/product/B01N0ZUN15"
   },
-  "Branch Ergonomic Chair": null,
-  "Steelcase Gesture": null,
+  "Branch Ergonomic Chair": {
+    "asin": "B0C15C11D9",
+    "source": "https://camelcamelcamel.com/product/B0C15C11D9"
+  },
+  "Steelcase Gesture": {
+    "asin": "B016OIF2JU",
+    "source": "https://camelcamelcamel.com/product/B016OIF2JU"
+  },
   "SIHOO M18": {
     "asin": "B07GNDDNMW",
     "source": "https://camelcamelcamel.com/product/B07GNDDNMW"
@@ -223,7 +321,12 @@
     "asin": "B0B9XB57XM",
     "source": "https://camelcamelcamel.com/product/B0B9XB57XM"
   },
-  "Jackery Explorer 1000 v2": null,
+  "Jackery Explorer 1000 v2": {
+    "asin": "B0D7PPG25F",
+    "source": "https://camelcamelcamel.com/product/B0D7PPG25F",
+    "reference": "https://www.jackery.com/products/jackery-explorer-1000-v2",
+    "review": "https://www.outdoorgearlab.com/reviews/camping-and-hiking/power-station/jackery-explorer-1000-v2"
+  },
   "Anker SOLIX C1000": {
     "asin": "B0C5C89QKZ",
     "source": "https://camelcamelcamel.com/product/B0C5C89QKZ"
@@ -244,13 +347,22 @@
     "asin": "B007WQ9YNO",
     "source": "https://camelcamelcamel.com/product/B007WQ9YNO"
   },
-  "Tiger JBV-A10U": null,
-  "Cuckoo CR-0655F": null,
+  "Tiger JBV-A10U": {
+    "asin": "B00KDNKTJG",
+    "source": "https://camelcamelcamel.com/product/B00KDNKTJG"
+  },
+  "Cuckoo CR-0655F": {
+    "asin": "B01MQWFGKG",
+    "source": "https://camelcamelcamel.com/product/B01MQWFGKG"
+  },
   "Zojirushi NHS-06": {
     "asin": "B00004S575",
     "source": "https://camelcamelcamel.com/product/B00004S575"
   },
-  "Roborock Qrevo Pro": null,
+  "Roborock Qrevo Pro": {
+    "asin": "B0CQ23XQPM",
+    "source": "https://camelcamelcamel.com/product/B0CQ23XQPM"
+  },
   "Eufy X10 Pro Omni": {
     "asin": "B0CPFBBHP4",
     "source": "https://camelcamelcamel.com/product/B0CPFBBHP4"
@@ -263,23 +375,41 @@
     "asin": "B094NYHTMF",
     "source": "https://camelcamelcamel.com/product/B094NYHTMF"
   },
-  "Roborock Q5 Max+": null,
+  "Roborock Q5 Max+": {
+    "asin": "B0CWQP4Y4R",
+    "source": "https://camelcamelcamel.com/product/B0CWQP4Y4R"
+  },
   "Concept2 RowErg": {
     "asin": "B00NH9WEUA",
     "source": "https://camelcamelcamel.com/product/B00NH9WEUA"
   },
-  "WaterRower Natural": null,
-  "Hydrow Wave": null,
+  "WaterRower Natural": {
+    "asin": "B0053BMWWU",
+    "source": "https://camelcamelcamel.com/product/B0053BMWWU"
+  },
+  "Hydrow Wave": {
+    "asin": "B0BHLXDZ2N",
+    "source": "https://camelcamelcamel.com/product/B0BHLXDZ2N",
+    "reference": "https://www.t3.com/reviews/hydrow-wave-review"
+  },
   "Sunny Health SF-RW5515": {
     "asin": "B017HSNIEW",
     "source": "https://camelcamelcamel.com/product/B017HSNIEW"
   },
-  "Echelon Row-S": null,
+  "Echelon Row-S": {
+    "asin": "B08BQS7PKY",
+    "source": "https://camelcamelcamel.com/product/B08BQS7PKY",
+    "reference": "https://www.livescience.com/health/exercise/save-an-incredible-60-on-the-echelon-row-s-rowing-machine-right-now-at-amazon"
+  },
   "Sonos Beam Gen 2": {
     "asin": "B09GPYL7BJ",
     "source": "https://camelcamelcamel.com/product/B09GPYL7BJ"
   },
-  "Bose TV Speaker": null,
+  "Bose TV Speaker": {
+    "asin": "B088KRPCQJ",
+    "source": "https://camelcamelcamel.com/product/B088KRPCQJ",
+    "reference": "https://www.tomsguide.com/audio/soundbars/bose-tv-speaker-2nd-gen-review"
+  },
   "Samsung HW-Q990D": {
     "asin": "B0CTKV9DRP",
     "source": "https://camelcamelcamel.com/product/B0CTKV9DRP"
@@ -304,12 +434,26 @@
     "asin": "B074MQBTFX",
     "source": "https://camelcamelcamel.com/product/B074MQBTFX"
   },
-  "Ankarsrum Original 6230": null,
-  "Bosch Universal Plus": null,
+  "Ankarsrum Original 6230": {
+    "asin": "B076H8H2QX",
+    "source": "https://camelcamelcamel.com/product/B076H8H2QX"
+  },
+  "Bosch Universal Plus": {
+    "asin": "B0016KU16G",
+    "source": "https://camelcamelcamel.com/product/B0016KU16G"
+  },
   "FlexiSpot E7": null,
-  "Uplift V2": null,
+  "Uplift V2": {
+    "asin": "B01MU31LAW",
+    "source": "https://camelcamelcamel.com/product/B01MU31LAW",
+    "reference": "https://www.techradar.com/reviews/uplift-v2-standing-desk"
+  },
   "FlexiSpot Comhar EG8": null,
-  "Vari Electric Standing Desk 60x30": null,
+  "Vari Electric Standing Desk 60x30": {
+    "asin": "B089CHQCTM",
+    "source": "https://camelcamelcamel.com/product/B089CHQCTM",
+    "reference": "https://www.tomsguide.com/reviews/vari-electric-standing-desk"
+  },
   "SHW 48 inch electric standing desk": {
     "asin": "B07MBR8N89",
     "source": "https://camelcamelcamel.com/product/B07MBR8N89"
@@ -330,22 +474,38 @@
     "asin": "B07SCGY2H6",
     "source": "https://camelcamelcamel.com/product/B07SCGY2H6"
   },
-  "Breville Mini Smart Oven": null,
+  "Breville Mini Smart Oven": {
+    "asin": "B006CVVA7I",
+    "source": "https://camelcamelcamel.com/product/B006CVVA7I"
+  },
   "Dreo Nomad One DR-HTF007": {
     "asin": "B09MKPDJRT",
     "source": "https://camelcamelcamel.com/product/B09MKPDJRT"
   },
-  "Lasko Wind Curve T42951": null,
+  "Lasko Wind Curve T42951": {
+    "asin": "B000RL3UJA",
+    "source": "https://camelcamelcamel.com/product/B000RL3UJA",
+    "reference": "https://www.yourbestdigs.com/reviews/best-tower-fan/"
+  },
   "Honeywell QuietSet HYF290B": {
     "asin": "B01N0LQJN6",
     "source": "https://camelcamelcamel.com/product/B01N0LQJN6"
   },
-  "Dyson AM07": null,
+  "Dyson AM07": {
+    "asin": "B00I8R4VZC",
+    "source": "https://camelcamelcamel.com/product/B00I8R4VZC"
+  },
   "Vornado 184": null,
   "WalkingPad R2": null,
-  "Horizon T101": null,
+  "Horizon T101": {
+    "asin": "B07FPRYTSK",
+    "source": "https://camelcamelcamel.com/product/B07FPRYTSK"
+  },
   "Horizon 7.0 AT": null,
-  "Sole F80": null,
+  "Sole F80": {
+    "asin": "B0D6HNP297",
+    "source": "https://camelcamelcamel.com/product/B0D6HNP297"
+  },
   "NordicTrack Commercial 1750": {
     "asin": "B0BS4D9G22",
     "source": "https://camelcamelcamel.com/product/B0BS4D9G22"
@@ -358,8 +518,16 @@
     "asin": "B07K95WFWM",
     "source": "https://camelcamelcamel.com/product/B07K95WFWM"
   },
-  "Insta360 Link 2": null,
-  "Elgato Facecam MK.2": null,
+  "Insta360 Link 2": {
+    "asin": "B0DDTH3HX8",
+    "source": "https://camelcamelcamel.com/product/B0DDTH3HX8",
+    "reference": "https://www.wired.com/gallery/best-webcams/"
+  },
+  "Elgato Facecam MK.2": {
+    "asin": "B0CW1S7XP5",
+    "source": "https://camelcamelcamel.com/product/B0CW1S7XP5",
+    "reference": "https://www.tomsguide.com/computing/peripherals/elgato-facecam-mk2-review"
+  },
   "Anker PowerConf C200": {
     "asin": "B09MFMTMPD",
     "source": "https://camelcamelcamel.com/product/B09MFMTMPD"
