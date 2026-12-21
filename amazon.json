@@ -226,7 +226,7 @@
     "asin": "B07JVD78TT",
     "source": "https://camelcamelcamel.com/product/B07JVD78TT"
   },
-  "De’Longhi Dedica EC685": {
+  "De\u2019Longhi Dedica EC685": {
     "asin": "B072WZL4ZT",
     "source": "https://camelcamelcamel.com/product/B072WZL4ZT"
   },
@@ -235,7 +235,7 @@
     "source": "https://camelcamelcamel.com/product/B086H24F5F",
     "reference": "https://www.techradar.com/home/coffee-machines/the-italian-made-gaggia-classic-espresso-machine-will-make-your-kitchen-at-least-50-percent-more-stylish-this-cyber-monday"
   },
-  "De’Longhi Magnifica Evo LatteCrema": {
+  "De\u2019Longhi Magnifica Evo LatteCrema": {
     "asin": "B0B38KRTV6",
     "source": "https://camelcamelcamel.com/product/B0B38KRTV6",
     "reference": "https://www.delonghi.com/en-us/p/magnifica-evo-automatic-espresso-machine-ecam29084sb/ECAM29084SB.html"
@@ -567,5 +567,22 @@
   "Beats Fit Pro": {
     "asin": "B09JL5QGCZ",
     "source": "https://camelcamelcamel.com/product/B09JL5QGCZ"
-  }
+  },
+  "Jackery SolarSaga 100W": {
+    "asin": "B0D5CCY5Y2",
+    "source": "https://camelcamelcamel.com/product/B0D5CCY5Y2"
+  },
+  "EcoFlow 220W Bifacial": {
+    "asin": "B09TKM8PBQ",
+    "source": "https://camelcamelcamel.com/product/B09TKM8PBQ"
+  },
+  "BLUETTI PV200": {
+    "asin": "B0D2H6W795",
+    "source": "https://camelcamelcamel.com/product/B0D2H6W795"
+  },
+  "Renogy 200W Portable Solar Panel": {
+    "asin": "B0CNPHD4VY",
+    "source": "https://camelcamelcamel.com/product/B0CNPHD4VY"
+  },
+  "Anker 625 Solar Panel": null
 }

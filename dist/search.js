@@ -224,6 +224,14 @@ export default [
     "terms": "Exercise Bikes for Indoor Cycling and Home Workouts Exercise Bikes Schwinn IC4 Flexible training Peloton Bike Studio classes Yosuda YB001 Basic spin sessions Concept2 BikeErg Measured intervals Schwinn 290 Recumbent Bike Supported seating"
   },
   {
+    "url": "/portable-solar-panels/",
+    "title": "5 Best Portable Solar Panels for Camping and Solar Generators",
+    "dept": "Outdoors",
+    "image": "/products/jackery-solarsaga-100w.webp",
+    "photo": false,
+    "terms": "Portable Solar Panels for Camping and Power Stations Portable Solar Panels Jackery SolarSaga 100W Weekend camping EcoFlow 220W Bifacial Maximum daily yield BLUETTI PV200 Multi-station setups Renogy 200W Portable Solar Panel Off-grid and RV trips Anker 625 Solar Panel Direct sun alignment"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",

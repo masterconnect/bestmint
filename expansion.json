@@ -498,5 +498,30 @@
         "reference": "https://www.schwinnfitness.com/products/schwinn-290-recumbent-bike"
       }
     ]
+  },
+  {
+    "category": "Portable Solar Panels",
+    "products": [
+      {
+        "name": "Jackery SolarSaga 100W",
+        "reference": "https://www.jackery.com/products/solarsaga-100w-solar-panel"
+      },
+      {
+        "name": "EcoFlow 220W Bifacial",
+        "reference": "https://us.ecoflow.com/products/nextgen-220w-bifacial-portable-solar-panel"
+      },
+      {
+        "name": "BLUETTI PV200",
+        "reference": "https://www.bluettipower.com/products/bluetti-pv200-200w-solar-panel"
+      },
+      {
+        "name": "Renogy 200W Portable Solar Panel",
+        "reference": "https://www.renogy.com/products/renogy-200w-portable-solar-panel"
+      },
+      {
+        "name": "Anker 625 Solar Panel",
+        "reference": "https://support.ankersolix.com/s/article/Introduction-to-Anker-625-Solar-Panel-100W"
+      }
+    ]
   }
 ]
