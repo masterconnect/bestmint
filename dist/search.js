@@ -232,6 +232,14 @@ export default [
     "terms": "Portable Solar Panels for Camping and Power Stations Portable Solar Panels Jackery SolarSaga 100W Weekend camping EcoFlow 220W Bifacial Maximum daily yield BLUETTI PV200 Multi-station setups Renogy 200W Portable Solar Panel Off-grid and RV trips Anker 625 Solar Panel Direct sun alignment"
   },
   {
+    "url": "/electric-coolers/",
+    "title": "5 Best Electric Coolers for Camping and Road Trips",
+    "dept": "Outdoors",
+    "image": "/products/dometic-cfx3-45.webp",
+    "photo": false,
+    "terms": "Electric Coolers for Camping, Road Trips and Off-Grid Adventures Electric Coolers Dometic CFX3 45 Overland expeditions ICECO VL45 Heavy-duty durability Anker SOLIX EverFrost 40 Cordless mobility BougeRV CR45 Dual-zone budget value EcoFlow Glacier Classic 45L Extended off-grid camps"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
