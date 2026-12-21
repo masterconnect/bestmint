@@ -523,5 +523,30 @@
         "reference": "https://support.ankersolix.com/s/article/Introduction-to-Anker-625-Solar-Panel-100W"
       }
     ]
+  },
+  {
+    "category": "Electric Coolers",
+    "products": [
+      {
+        "name": "Dometic CFX3 45",
+        "reference": "https://www.dometic.com/en-us/outdoor/coolers/electric-coolers/dometic-cfx3-45"
+      },
+      {
+        "name": "ICECO VL45",
+        "reference": "https://icecofreezer.com/products/iceco-vl45-portable-refrigerator-freezer"
+      },
+      {
+        "name": "Anker SOLIX EverFrost 40",
+        "reference": "https://service.anker.com/article-description/Introduction-to-Anker-EverFrost-Powered-Cooler-30-40-50"
+      },
+      {
+        "name": "BougeRV CR45",
+        "reference": "https://www.bougerv.com/products/cr45-48-quart-dual-zone-portable-fridge-refurbished"
+      },
+      {
+        "name": "EcoFlow Glacier Classic 45L",
+        "reference": "https://us.ecoflow.com/products/ecoflow-glacier-classic-portable-fridge-freezer"
+      }
+    ]
   }
 ]
