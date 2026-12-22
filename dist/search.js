@@ -240,6 +240,14 @@ export default [
     "terms": "Electric Coolers for Camping, Road Trips and Off-Grid Adventures Electric Coolers Dometic CFX3 45 Overland expeditions ICECO VL45 Heavy-duty durability Anker SOLIX EverFrost 40 Cordless mobility BougeRV CR45 Dual-zone budget value EcoFlow Glacier Classic 45L Extended off-grid camps"
   },
   {
+    "url": "/pressure-washers/",
+    "title": "5 Best Pressure Washers for Patios and Car Detailing",
+    "dept": "Outdoors",
+    "image": "/products/sun-joe-spx3000.webp",
+    "photo": false,
+    "terms": "Pressure Washers for Patios, Vehicles and Home Siding Pressure Washers Sun Joe SPX3000 Multi-surface home cleaning Karcher K1700 Vehicle detailing and patios Westinghouse ePX3050 Lightweight anti-tipping mobility Greenworks GPW2000 Decks and residential driveways DEWALT DWPW2400 Heavy-duty jobsite and yard tasks"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
