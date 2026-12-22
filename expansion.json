@@ -548,5 +548,30 @@
         "reference": "https://us.ecoflow.com/products/ecoflow-glacier-classic-portable-fridge-freezer"
       }
     ]
+  },
+  {
+    "category": "Pressure Washers",
+    "products": [
+      {
+        "name": "Sun Joe SPX3000",
+        "reference": "https://shopjoe.com/products/sun-joe-spx3000-14-5-amp-electric-pressure-washer"
+      },
+      {
+        "name": "Karcher K1700",
+        "reference": "https://www.karcher.com/us/en/home-and-garden/k1700-resource-guide"
+      },
+      {
+        "name": "Westinghouse ePX3050",
+        "reference": "https://westinghouse.com/products/epx3050-electric-pressure-washer-1"
+      },
+      {
+        "name": "Greenworks GPW2000",
+        "reference": "https://device.report/manual/3040733"
+      },
+      {
+        "name": "DEWALT DWPW2400",
+        "reference": "https://www.dewalt.com/en-us/product/dwpw2400/2400-psi-11-gpm-electric-pressure-washer"
+      }
+    ]
   }
 ]
