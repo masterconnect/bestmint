@@ -573,5 +573,30 @@
         "reference": "https://www.dewalt.com/en-us/product/dwpw2400/2400-psi-11-gpm-electric-pressure-washer"
       }
     ]
+  },
+  {
+    "category": "Camping Tents",
+    "products": [
+      {
+        "name": "The North Face Wawona 6",
+        "reference": "https://www.thenorthface.com/en-us/c/bags-and-gear-211747"
+      },
+      {
+        "name": "CORE 6 Person Instant Cabin Tent",
+        "reference": "https://www.coreequipment.com/products/6-person-instant-cabin-tent"
+      },
+      {
+        "name": "Gazelle T4 Hub Tent",
+        "reference": "https://gazelletents.com/products/t4-hub-tent-gt400gr"
+      },
+      {
+        "name": "Coleman Sundome 4-Person",
+        "reference": "https://www.coleman.com/camp-sports/tents-by-size/sundome-4-person-camping-tent/SAP_2206869.html"
+      },
+      {
+        "name": "Marmot Tungsten 2-Person Tent",
+        "reference": "https://www.marmot.com/p/tungsten-2-person-tent/SP_1031582.html"
+      }
+    ]
   }
 ]

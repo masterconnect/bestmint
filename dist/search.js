@@ -248,6 +248,14 @@ export default [
     "terms": "Pressure Washers for Patios, Vehicles and Home Siding Pressure Washers Sun Joe SPX3000 Multi-surface home cleaning Karcher K1700 Vehicle detailing and patios Westinghouse ePX3050 Lightweight anti-tipping mobility Greenworks GPW2000 Decks and residential driveways DEWALT DWPW2400 Heavy-duty jobsite and yard tasks"
   },
   {
+    "url": "/camping-tents/",
+    "title": "5 Best Camping Tents for Family and Weekend Trips",
+    "dept": "Outdoors",
+    "image": "/products/the-north-face-wawona-6.webp",
+    "photo": false,
+    "terms": "Camping Tents for Family Base Camps, Weekend Trips and Backpacking Camping Tents The North Face Wawona 6 Family base camps and extended trips CORE 6 Person Instant Cabin Tent Fast family campground setup Gazelle T4 Hub Tent Overland expeditions and windy campsites Coleman Sundome 4-Person Budget car camping and weekend getaways Marmot Tungsten 2-Person Tent Trail backpacking and 3-season hiking"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
