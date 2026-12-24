@@ -256,6 +256,14 @@ export default [
     "terms": "Camping Tents for Family Base Camps, Weekend Trips and Backpacking Camping Tents The North Face Wawona 6 Family base camps and extended trips CORE 6 Person Instant Cabin Tent Fast family campground setup Gazelle T4 Hub Tent Overland expeditions and windy campsites Coleman Sundome 4-Person Budget car camping and weekend getaways Marmot Tungsten 2-Person Tent Trail backpacking and 3-season hiking"
   },
   {
+    "url": "/portable-grills/",
+    "title": "5 Best Portable Grills for Tailgating, Camping and Small Patios",
+    "dept": "Outdoors",
+    "image": "/products/weber-q-1200.webp",
+    "photo": false,
+    "terms": "Portable Grills for Camping, Tailgates and Balconies Portable Grills Weber Q 1200 Tabletop tailgating and apartment balconies Blackstone 22-Inch Tabletop Griddle Campsite breakfasts, smash burgers and fajitas Traeger Ranger Off-grid wood-fired smoking and low-and-slow barbecue Coleman RoadTrip 285 Freestanding campground cookouts and family tailgates Weber Go-Anywhere Charcoal Grill Traditional charcoal grilling and compact car camping"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
