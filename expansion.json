@@ -598,5 +598,30 @@
         "reference": "https://www.marmot.com/p/tungsten-2-person-tent/SP_1031582.html"
       }
     ]
+  },
+  {
+    "category": "Portable Grills",
+    "products": [
+      {
+        "name": "Weber Q 1200",
+        "reference": "https://amer.weber.com/en-us/gas/weber-q-series/weber-q-1200-gas-grill/51060001.html"
+      },
+      {
+        "name": "Blackstone 22-Inch Tabletop Griddle",
+        "reference": "https://blackstoneproducts.com/products/22-tabletop-griddle"
+      },
+      {
+        "name": "Traeger Ranger",
+        "reference": "https://www.traeger.com/pellet-grills/portable/ranger"
+      },
+      {
+        "name": "Coleman RoadTrip 285",
+        "reference": "https://www.coleman.com"
+      },
+      {
+        "name": "Weber Go-Anywhere Charcoal Grill",
+        "reference": "https://amer.weber.com"
+      }
+    ]
   }
 ]
