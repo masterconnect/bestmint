@@ -623,5 +623,30 @@
         "reference": "https://amer.weber.com"
       }
     ]
+  },
+  {
+    "category": "Cordless Leaf Blowers",
+    "products": [
+      {
+        "name": "EGO Power+ LB7654",
+        "reference": "https://egopowerplus.com/blower-765cfm-lb7650/"
+      },
+      {
+        "name": "Milwaukee M18 FUEL 2724-20",
+        "reference": "https://www.milwaukeetool.com/products/details/m18-fuel-blower/2724-20"
+      },
+      {
+        "name": "DEWALT 20V MAX XR DCBL722B",
+        "reference": "https://www.dewalt.com/en-us/product/dcbl722b/20v-max-xr-brushless-cordless-handheld-blower-tool-only"
+      },
+      {
+        "name": "Ryobi 40V Jet Fan Blower RY40408",
+        "reference": "https://www.ryobitools.com"
+      },
+      {
+        "name": "Makita 18V LXT Brushless Blower XBU03Z",
+        "reference": "https://makitatools.com/products/details/XBU03Z"
+      }
+    ]
   }
 ]
