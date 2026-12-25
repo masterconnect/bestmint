@@ -264,6 +264,14 @@ export default [
     "terms": "Portable Grills for Camping, Tailgates and Balconies Portable Grills Weber Q 1200 Tabletop tailgating and apartment balconies Blackstone 22-Inch Tabletop Griddle Campsite breakfasts, smash burgers and fajitas Traeger Ranger Off-grid wood-fired smoking and low-and-slow barbecue Coleman RoadTrip 285 Freestanding campground cookouts and family tailgates Weber Go-Anywhere Charcoal Grill Traditional charcoal grilling and compact car camping"
   },
   {
+    "url": "/cordless-leaf-blowers/",
+    "title": "5 Best Cordless Leaf Blowers for Yards and Driveways",
+    "dept": "Outdoors",
+    "image": "/products/ego-power-lb7654.webp",
+    "photo": false,
+    "terms": "Cordless Leaf Blowers for Yards, Driveways and Decks Cordless Leaf Blowers EGO Power+ LB7654 Heavy autumn leaf cleanups and wet debris clearing Milwaukee M18 FUEL 2724-20 Jobsite cleanup and contractor driveway sweeping DEWALT 20V MAX XR DCBL722B Suburban lawn care and noise-sensitive residential yards Ryobi 40V Jet Fan Blower RY40408 Everyday patio, walkway and lawn maintenance on a budget Makita 18V LXT Brushless Blower XBU03Z Balanced one-handed edging, garden bed clearing and garage detailing"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
