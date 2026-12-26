@@ -272,6 +272,14 @@ export default [
     "terms": "Cordless Leaf Blowers for Yards, Driveways and Decks Cordless Leaf Blowers EGO Power+ LB7654 Heavy autumn leaf cleanups and wet debris clearing Milwaukee M18 FUEL 2724-20 Jobsite cleanup and contractor driveway sweeping DEWALT 20V MAX XR DCBL722B Suburban lawn care and noise-sensitive residential yards Ryobi 40V Jet Fan Blower RY40408 Everyday patio, walkway and lawn maintenance on a budget Makita 18V LXT Brushless Blower XBU03Z Balanced one-handed edging, garden bed clearing and garage detailing"
   },
   {
+    "url": "/adjustable-dumbbells/",
+    "title": "5 Best Adjustable Dumbbells for Home Gyms and Strength Workouts",
+    "dept": "Fitness",
+    "image": "/products/bowflex-selecttech-552.webp",
+    "photo": false,
+    "terms": "Adjustable Dumbbells for Home Gyms and Strength Workouts Adjustable Dumbbells Bowflex SelectTech 552 Progressive home strength training and accessory arm isolation PowerBlock Elite EXP Heavy compound lifts and expandable progressive home strength SMRTFT Nuobell 80 Commercial gym feel with rapid superset transitions up to 80 lbs Core Home Fitness Adjustable Dumbbells Compact apartments and rapid circuit training on a moderate budget NordicTrack 55 lb Select-a-Weight Balanced upper-body pressing and flat-thigh support up to 55 lbs"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
