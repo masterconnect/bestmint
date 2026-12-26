@@ -648,5 +648,30 @@
         "reference": "https://makitatools.com/products/details/XBU03Z"
       }
     ]
+  },
+  {
+    "category": "Adjustable Dumbbells",
+    "products": [
+      {
+        "name": "Bowflex SelectTech 552",
+        "reference": "https://www.bowflex.com/products/bowflex-results-series-552-selecttech-dumbbells"
+      },
+      {
+        "name": "PowerBlock Elite EXP",
+        "reference": "https://powerblock.com/products/pro-50-adjustable-dumbbells"
+      },
+      {
+        "name": "SMRTFT Nuobell 80",
+        "reference": "https://smrtft.com/products/nuobell-80lb"
+      },
+      {
+        "name": "Core Home Fitness Adjustable Dumbbells",
+        "reference": "https://corehomefitness.com/products/adjustable-dumbbell-set"
+      },
+      {
+        "name": "NordicTrack 55 lb Select-a-Weight",
+        "reference": "https://www.nordictrack.com"
+      }
+    ]
   }
 ]
