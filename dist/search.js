@@ -280,6 +280,14 @@ export default [
     "terms": "Adjustable Dumbbells for Home Gyms and Strength Workouts Adjustable Dumbbells PowerBlock Elite EXP Heavy compound lifts and expandable progressive home strength SMRTFT Nuobell 80 Commercial gym feel with rapid superset transitions up to 80 lbs Core Home Fitness Adjustable Dumbbells Compact apartments and rapid circuit training on a moderate budget NordicTrack 55 lb Select-a-Weight Balanced upper-body pressing and flat-thigh support up to 55 lbs"
   },
   {
+    "url": "/walking-pads/",
+    "title": "5 Best Walking Pads for Standing Desks and Under-Desk Work",
+    "dept": "Fitness",
+    "image": "/products/walkingpad-c2.webp",
+    "photo": false,
+    "terms": "Walking Pads for Standing Desks and Home Offices Walking Pads WalkingPad C2 Compact apartments, under-bed storage and discreet daily walking UREVO SpaceWalk 3S Calorie burn acceleration and automated incline walking sessions LifeSpan TR1200-DT3 Heavy-duty all-day office walking and commercial-grade durability Egofit Walker Pro M1 Tight cubicles, micro home offices and low-desk clearance Goplus 2 in 1 Folding Treadmill Hybrid under-desk walking and brisk interval jogging with safety riser"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
