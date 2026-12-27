@@ -67,19 +67,27 @@ for path,s in docs.items():
  links={l.split('#')[0] for l in re.findall('<a [^>]*href="(/[^"]*)"',main)}-{path}
  inbound.update(links)
  all_links[path]=links
- focus={'/':'product reviews and buying guides','/buying-guides/':'buying guides by use case','/categories/':'product reviews by category','/how-we-review/':'how BestMint reviews products'}.get(path,h1.removeprefix('5 ').lower())
+ focus={'/':'product reviews and buying guides','/buying-guides/':'buying guides by use case','/categories/':'product reviews by category','/how-we-review/':'how BestMint reviews products'}.get(path,re.sub(r'^[45] ', '', h1).lower())
  if 'class="picks"' in s:
   entries=schema['ItemList']['itemListElement']
   names=[x['name'] for x in entries]
   models.update(names)
   assert all(x['position']==j and x['url']==base+path+'#item'+str(j) for j,x in enumerate(entries,1))
   destinations = re.findall(r'href="(https://www\.amazon\.com/[^"]+)"',s)
-  assert len(set(names))==5 and len(destinations)==10 and s.count('rel="sponsored noopener"')==10,path
+  count=4 if path=='/adjustable-dumbbells/' else 5
+  assert len(set(names))==len(names)==count and schema['ItemList']['numberOfItems']==count,path
+  assert len(destinations)==count*2 and s.count('rel="sponsored noopener"')==count*2,path
+  if path=='/adjustable-dumbbells/':
+   assert h1.startswith('4 Best ') and 'id="recall"' in main,path
+   assert 'B001ARYU58' not in s and 'Bowflex SelectTech 552' not in names,path
+   assert 'https://www.bowflex.com/pages/dumbbell-recalls' in main and 'https://www.cpsc.gov/Recalls/2025/Johnson-Health-Tech-Trading-Recalls-BowFlex-Adjustable-Dumbbells' in main,path
+   assert all('bowflex' not in name.lower() for name in names),path
+
   for name,link in zip(names*2,destinations,strict=True):
    record=amazon[name]
    expected=('/dp/'+record['asin']+'?' if record is not None else '/s?k='+url.quote_plus(name)+'&')
    assert unescape(link)=='https://www.amazon.com'+expected+'tag='+tag,(path,name,link)
-  assert s.count('class="test"')==5 and s.count('Check Current Price')==10 and s.count('class="thumb"')==5
+  assert s.count('class="test"')==count+(1 if path=='/adjustable-dumbbells/' else 0) and s.count('Check Current Price')==count*2 and s.count('class="thumb"')==count
   assert len(re.findall('data-url="[^"]+"',main))==3
  rows.append([base+path,focus,title,description,h1,levels.count(2),levels.count(3),', '.join(sorted(links)),', '.join(schema)])
 assert set(amazon)==models,set(amazon)^models

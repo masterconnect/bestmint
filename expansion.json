@@ -653,12 +653,8 @@
     "category": "Adjustable Dumbbells",
     "products": [
       {
-        "name": "Bowflex SelectTech 552",
-        "reference": "https://www.bowflex.com/products/bowflex-results-series-552-selecttech-dumbbells"
-      },
-      {
         "name": "PowerBlock Elite EXP",
-        "reference": "https://powerblock.com/products/pro-50-adjustable-dumbbells"
+        "reference": "https://powerblock.com/pages/elite-exp-weight-range-guide"
       },
       {
         "name": "SMRTFT Nuobell 80",
@@ -672,6 +668,12 @@
         "name": "NordicTrack 55 lb Select-a-Weight",
         "reference": "https://www.nordictrack.com"
       }
-    ]
+    ],
+    "recall_notice": {
+      "title": "Safety update: original BowFlex SelectTech 552 recall",
+      "text": "We removed the original BowFlex SelectTech 552 from our recommendations. The U.S. Consumer Product Safety Commission announced a recall on June 5, 2025 because weight plates can come loose during use and cause impact injuries. Do not buy or use an affected original 552 or 1090; existing owners should stop using it and follow the official recall process. BowFlex identifies the redesigned Results Series 552 as a separate replacement option. We have not verified a current Amazon U.S. offer for the redesigned model, so this guide temporarily compares four products.",
+      "cpsc": "https://www.cpsc.gov/Recalls/2025/Johnson-Health-Tech-Trading-Recalls-BowFlex-Adjustable-Dumbbells-Due-to-Impact-Hazard-Including-3-7-Million-Sold-by-Nautilus-Inc",
+      "manufacturer": "https://www.bowflex.com/pages/dumbbell-recalls"
+    }
   }
 ]
