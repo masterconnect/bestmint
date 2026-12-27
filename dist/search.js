@@ -273,11 +273,11 @@ export default [
   },
   {
     "url": "/adjustable-dumbbells/",
-    "title": "5 Best Adjustable Dumbbells for Home Gyms and Strength Workouts",
+    "title": "4 Best Adjustable Dumbbells for Home Gyms and Strength Workouts",
     "dept": "Fitness",
-    "image": "/products/bowflex-selecttech-552.webp",
+    "image": "/products/powerblock-elite-exp.webp",
     "photo": false,
-    "terms": "Adjustable Dumbbells for Home Gyms and Strength Workouts Adjustable Dumbbells Bowflex SelectTech 552 Progressive home strength training and accessory arm isolation PowerBlock Elite EXP Heavy compound lifts and expandable progressive home strength SMRTFT Nuobell 80 Commercial gym feel with rapid superset transitions up to 80 lbs Core Home Fitness Adjustable Dumbbells Compact apartments and rapid circuit training on a moderate budget NordicTrack 55 lb Select-a-Weight Balanced upper-body pressing and flat-thigh support up to 55 lbs"
+    "terms": "Adjustable Dumbbells for Home Gyms and Strength Workouts Adjustable Dumbbells PowerBlock Elite EXP Heavy compound lifts and expandable progressive home strength SMRTFT Nuobell 80 Commercial gym feel with rapid superset transitions up to 80 lbs Core Home Fitness Adjustable Dumbbells Compact apartments and rapid circuit training on a moderate budget NordicTrack 55 lb Select-a-Weight Balanced upper-body pressing and flat-thigh support up to 55 lbs"
   },
   {
     "url": "/treadmills/foldable/",

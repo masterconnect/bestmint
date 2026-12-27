@@ -25,6 +25,7 @@ topics,insights,special=map(lines,['topics','insights','special'])
 tails=topics[len(data):]
 topics=topics[:len(data)]
 additions=json.loads(pathlib.Path('expansion.json').read_text())
+recall_notices={}
 for group,block in zip(additions,pathlib.Path('reviews.txt').read_text().strip().split('\n\n'),strict=True):
  head,*reviews=[row.split('|') for row in block.splitlines()]
  dept,title,criteria,tip,q1,a1,q2,a2=head
@@ -35,6 +36,9 @@ for group,block in zip(additions,pathlib.Path('reviews.txt').read_text().strip()
   alt=int(alt)-1
   insights.append([fact,analysis,f'Compare with <a class="cross" href="#item{alt+1}">{names[alt]}</a>. {reviews[alt][2]}'])
  short=group['category']
+ if 'recall_notice' in group:
+  assert short=='Adjustable Dumbbells' and len(names)==4
+  recall_notices['/'+slug(short)+'/']=group['recall_notice']
  data.append((short,dept,short,tip,'\n'.join(entries)))
  lead=f"Our first pick is the {names[0]}. {reviews[0][2]} Another option is the {names[1]}. {reviews[1][2]}"
  topics.append([title,lead,criteria,q1,a1,q2,a2])
@@ -65,7 +69,7 @@ def grouped(full):
 nav=f'''<header><div class="wrap bar">{logo}<nav><button class="menu-toggle" aria-controls="menu" aria-expanded="false">Categories ⌄</button><a href="/buying-guides/">Buying Guides</a><a href="/how-we-review/">How We Review</a></nav><div class="tools"><button id="show-search" aria-label="Search">{search}</button><button aria-label="Saved guides" id="show-saved">{book}<span>Saved</span></button><button class="mobile menu-toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button></div></div><div id="menu" hidden><div class="wrap"><div class="departments">{grouped(False)}</div><a href="/categories/">All {len(data)} categories</a> · <a href="/buying-guides/">Buying Guides</a> · <a href="/how-we-review/">How We Review</a></div></div></header>'''
 def guide_record(g):
  i,t,url,_,items=g
- return dict(url=url,title='5 Best '+search_copy[url][0],dept=data[i][1],
+ return dict(url=url,title=f'{len(items)} Best '+search_copy[url][0],dept=data[i][1],
              image=f'/g{i}.webp' if i<4 else thumb(i),photo=i<4,
              terms=' '.join([topics[guides.index(g)][0],data[i][2]]+[a[0]+' '+a[1] for a in items]))
 records={g[2]:guide_record(g) for g in guides}
@@ -151,13 +155,13 @@ def page(url,title,desc,body,schema={}):
 featured=''.join(map(card,guides[:6]))
 latest=''.join(map(card,reversed(guides[len(data)-3:len(data)])))
 page('/','Best Product Reviews & Buying Guides',
- 'Compare five picks per guide for your home, kitchen, office and workouts. Explore product features, practical trade-offs and buying advice from BestMint.',f"""
+ 'Compare up to five picks per guide for your home, kitchen, office and workouts. Explore product features, practical trade-offs and buying advice from BestMint.',f"""
 <section class="hero"><div class="wrap">
 <div class="photo"></div>
 <div class="copy">
 <h1>Product Reviews &amp; Buying Guides</h1>
 <p class="tagline">Find the best.<br><em>Skip the rest.</em></p>
-<p>Compare five picks per guide for your home, kitchen, workspace and more. See what each does well and where it falls short.</p>
+<p>Compare up to five picks per guide for your home, kitchen, workspace and more. See what each does well and where it falls short.</p>
 <form action="/buying-guides/" role="search">{search}
 <input type="search" placeholder="What are you looking for?" aria-label="Search products"><button>Search</button>
 </form></div></div></section>
@@ -184,37 +188,43 @@ for dept in departments:
  directory+=f'<section id="{dept}"><h2>{dept}</h2><div class="grid">'+''.join(map(card,entries))+'</div></section>'
 filters=''.join(f'<a href="#{d}">{d}</a>' for d in departments)
 page('/buying-guides/','All Buying Guides and Top 5 Product Comparisons',
- 'Browse BestMint buying guides by use case, from treadmills for small apartments to monitors for a home office. Compare five options in every guide.',
+ 'Browse BestMint buying guides by use case, from treadmills for small apartments to monitors for a home office. Compare up to five options in each guide.',
  f"""<div class="wrap catalog"><a href="/">Home</a> / Buying guides
  <h1>All buying guides</h1>
  <p>Explore {len(guides)} comparisons by use case, or <a class="cross" href="/categories/">browse by product category</a>.</p>
  <div class="filters">{filters}</div>{directory}</div>""")
-page('/how-we-review/','How We Compare Products and Choose Our Top Five','See how BestMint weighs features and trade-offs, distinguishes research from hands-on tests and uses AI illustrations and Amazon affiliate links.','''<div class="wrap read"><h1>How we review products</h1><p>Explore our <a class="cross" href="/buying-guides/">buying guides</a> to see the criteria and alternatives for each shortlist.</p><h2>Five picks for a specific need</h2><p>Our shortlists are editorial recommendations based on product features and intended use. We prioritize fit for the guide, everyday convenience and practical trade-offs. The first pick is our starting point for that particular use case. The remaining picks offer different strengths.</p><h2>How a recommendation changes with the question</h2><p>For <a class="cross" href="/treadmills/">walking and running</a>, we look at belt length and control placement. For <a class="cross" href="/treadmills/foldable/">a treadmill in a small apartment</a>, we give more weight to the folded shape and the route to storage. That is why the same model can appear in different positions.</p><h2>What the rankings mean</h2><p>Ranks are editorial judgments, not lab scores, sales charts or Amazon customer ratings. These guides do not represent hands-on testing. Product illustrations are AI-generated and may differ from the actual model. Verify model variants, dimensions, prices and availability on Amazon.</p><h2>Affiliate disclosure</h2><p>As an Amazon Associate I earn from qualifying purchases. Some links may earn us a commission at no extra cost to you.</p></div>''')
+page('/how-we-review/','How We Compare Products and Choose Our Top Five','See how BestMint weighs features and trade-offs, distinguishes research from hands-on tests and uses AI illustrations and Amazon affiliate links.','''<div class="wrap read"><h1>How we review products</h1><p>Explore our <a class="cross" href="/buying-guides/">buying guides</a> to see the criteria and alternatives for each shortlist.</p><h2>Five picks for a specific need</h2><p>Our shortlists are editorial recommendations based on product features and intended use. We prioritize fit for the guide, everyday convenience and practical trade-offs. The first pick is our starting point for that particular use case. The remaining picks offer different strengths. We may temporarily feature fewer than five picks when a model is withdrawn for safety.</p><h2>How a recommendation changes with the question</h2><p>For <a class="cross" href="/treadmills/">walking and running</a>, we look at belt length and control placement. For <a class="cross" href="/treadmills/foldable/">a treadmill in a small apartment</a>, we give more weight to the folded shape and the route to storage. That is why the same model can appear in different positions.</p><h2>What the rankings mean</h2><p>Ranks are editorial judgments, not lab scores, sales charts or Amazon customer ratings. These guides do not represent hands-on testing. Product illustrations are AI-generated and may differ from the actual model. Verify model variants, dimensions, prices and availability on Amazon.</p><h2>Affiliate disclosure</h2><p>As an Amazon Associate I earn from qualifying purchases. Some links may earn us a commission at no extra cost to you.</p></div>''')
 links=''.join(f'<a href="#{d}">{d}</a>' for d in departments)
-page('/categories/','Product Reviews by Category and Buying Guides','Explore every BestMint category and compare five picks per guide for your home, desk, kitchen and more.',f'<div class="wrap catalog"><a href="/">Home</a> / Categories<h1>All {len(data)} product categories</h1><p>Choose a product to compare five picks, or find <a class="cross" href="/buying-guides/">buying guides by use case</a>.</p><div class="filters">{links}</div>{grouped(True)}<section><h2>More treadmill guides</h2><p><a class="cross" href="/treadmills/foldable/">Folding treadmills for small spaces</a> · <a class="cross" href="/treadmills/for-home/">Home treadmills for multiple users</a></p></section></div>')
+page('/categories/','Product Reviews by Category and Buying Guides','Explore every BestMint category and compare up to five picks per guide for your home, desk, kitchen and more.',f'<div class="wrap catalog"><a href="/">Home</a> / Categories<h1>All {len(data)} product categories</h1><p>Choose a product to compare up to five picks, or find <a class="cross" href="/buying-guides/">buying guides by use case</a>.</p><div class="filters">{links}</div>{grouped(True)}<section><h2>More treadmill guides</h2><p><a class="cross" href="/treadmills/foldable/">Folding treadmills for small spaces</a> · <a class="cross" href="/treadmills/for-home/">Home treadmills for multiple users</a></p></section></div>')
 assert len(topics)==len(guides)
 for idx,(i,t,u,tip,items) in enumerate(guides):
- assert len(items)==5
+ count=len(items)
+ assert count==(4 if u=='/adjustable-dumbbells/' and u in recall_notices else 5),u
+ count_word={4:'four',5:'five'}[count]
+ notice=recall_notices.get(u)
+ safety=''
+ if notice:
+  safety=f'<section id="recall" class="test"><h2>{escape(notice["title"])}</h2><p>{escape(notice["text"])}</p><p><a class="cross" href="{escape(notice["cpsc"],quote=True)}">CPSC recall notice</a> · <a class="cross" href="{escape(notice["manufacturer"],quote=True)}">BowFlex recall and remedy instructions</a></p></section>'
  title,lead,criteria,q1,a1,q2,a2=topics[idx]
  rows=detail=''
  for j,(name,use,pro,con) in enumerate(items,1):
-  k=i*5+guides[i][4].index([name,use,pro,con])
+  k=sum(len(g[4]) for g in guides[:i])+guides[i][4].index([name,use,pro,con])
   fact,analysis,alternative=insights[k] if idx<len(data) else special[5*(idx-len(data))+j-1]
   pic=f'/products/{slug(name)}.webp'
   link=amazon_link(name)
   cta=f'<a class="cta" target="_blank" rel="sponsored noopener" aria-label="Check current price for {name} on Amazon" href="{link}">Check Current Price</a>'
   rows+=f'<div class="pick"><b>{j}</b><a class="thumb" href="#item{j}" aria-label="Read {name} review"><img width="92" height="86" src="{pic}" alt=""></a><div><small>{use}</small><strong class="pickname"><a href="#item{j}">{name}</a></strong><a class="jump" aria-label="Read the {name} review" href="#item{j}">Read review</a></div><div class="pro">{pro}</div>{cta}</div>'
-  detail+=f"""<section class="test" id="item{j}"><div class="visual"><img loading="lazy" width="200" height="181" src="{pic}" alt="{name} product illustration"><div><small>#{j} &nbsp; / &nbsp; {use}</small><h3>{name}</h3><div class="fact">{fact}</div></div></div><p>{analysis}</p><div class="pros"><div><strong>Why we picked it</strong>{pro}</div><div><strong>What to watch for</strong>{con}</div></div><p>{alternative}</p><div class="row"><a class="jump" href="#compare">Compare all five</a>{cta}</div></section>"""
+  detail+=f"""<section class="test" id="item{j}"><div class="visual"><img loading="lazy" width="200" height="181" src="{pic}" alt="{name} product illustration"><div><small>#{j} &nbsp; / &nbsp; {use}</small><h3>{name}</h3><div class="fact">{fact}</div></div></div><p>{analysis}</p><div class="pros"><div><strong>Why we picked it</strong>{pro}</div><div><strong>What to watch for</strong>{con}</div></div><p>{alternative}</p><div class="row"><a class="jump" href="#compare">Compare all {count_word}</a>{cta}</div></section>"""
  short,summary,question,answer,links=search_copy[u]
  related=''.join(card(by_path['/'+key+'/']) for key in links.split(','))
  parent='<a href="/treadmills/">Treadmills</a> / ' if idx>=len(data) else ''
  jump=''.join(f'<a href="#item{j}">{j}. {x[0]}</a>' for j,x in enumerate(items,1))
- body=f"""<div class="wrap review"><a href="/">Home</a> / <a href="/categories/">All categories</a> / {parent}<span>{short}</span><h1>5 Best {title}</h1><p class="lead">{lead}</p><div class="meta" data-nosnippet>Research-based picks · AI product illustrations · <a href="/how-we-review/">How we review</a> · As an Amazon Associate I earn from qualifying purchases.</div>
- <h2 class="quick" id="compare">Quick comparison</h2><div class="picks">{rows}</div>
+ body=f"""<div class="wrap review"><a href="/">Home</a> / <a href="/categories/">All categories</a> / {parent}<span>{short}</span><h1>{count} Best {title}</h1><p class="lead">{lead}</p><div class="meta" data-nosnippet>Research-based picks · AI product illustrations · <a href="/how-we-review/">How we review</a> · As an Amazon Associate I earn from qualifying purchases.</div>
+ {safety}<h2 class="quick" id="compare">Quick comparison</h2><div class="picks">{rows}</div>
  <div class="layout"><aside><strong>In this guide</strong><a href="#compare">Quick comparison</a>{jump}<a href="#buy">Buying advice</a><a href="#faq">Common questions</a></aside>
  <div class="long"><h2>{title} compared</h2><p>We compared {criteria}. These rankings reflect our reading of published specifications and reference materials. We have not tested these models hands-on.</p>{detail}
  <section id="buy"><h2>{question}</h2><p>{answer}</p><h2>What to check before buying</h2><p>{tip}</p></section><section id="faq"><h2>Frequently asked questions</h2><h3>{q1}</h3><p>{a1}</p><h3>{q2}</h3><p>{a2}</p></section></div></div>
  <div class="row"><h2>More buying guides</h2><a class="directory" href="/buying-guides/#{data[i][1]}">All {data[i][1].lower()} guides</a></div><div class="grid">{related or ''.join(map(card,guides[:3]))}</div></div>"""
- page(u,'5 Best '+short,summary,body,{'@type':'ItemList','name':'5 Best '+title,'numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':j,'name':a[0],'url':BASE+u+'#item'+str(j)} for j,a in enumerate(items,1)]})
+ page(u,f'{count} Best '+short,summary,body,{'@type':'ItemList','name':f'{count} Best '+title,'numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':j,'name':a[0],'url':BASE+u+'#item'+str(j)} for j,a in enumerate(items,1)]})
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+u+'</loc></url>' for u in paths)+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
