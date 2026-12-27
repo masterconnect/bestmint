@@ -700,5 +700,25 @@
   "NordicTrack 55 lb Select-a-Weight": {
     "asin": "B08BDD6GPC",
     "source": "https://www.amazon.com/dp/B08BDD6GPC"
+  },
+  "WalkingPad C2": {
+    "asin": "B0983L5FRP",
+    "source": "https://www.amazon.com/dp/B0983L5FRP"
+  },
+  "UREVO SpaceWalk 3S": {
+    "asin": "B0CDGB44YQ",
+    "source": "https://www.amazon.com/dp/B0CDGB44YQ"
+  },
+  "LifeSpan TR1200-DT3": {
+    "asin": "B0BMM58PM1",
+    "source": "https://www.amazon.com/dp/B0BMM58PM1"
+  },
+  "Egofit Walker Pro M1": {
+    "asin": "B08R37V99Q",
+    "source": "https://www.amazon.com/dp/B08R37V99Q"
+  },
+  "Goplus 2 in 1 Folding Treadmill": {
+    "asin": "B0842L3WP3",
+    "source": "https://www.amazon.com/dp/B0842L3WP3"
   }
 }
