@@ -681,24 +681,29 @@
     "products": [
       {
         "name": "WalkingPad C2",
-        "reference": "https://www.walkingpad.com/products/walkingpad-c2-foldable-walking-machine"
+        "reference": "https://www.walkingpad.com/products/walkingpad-c2-foldable-walking-machine",
+        "storage_reference": "https://walkingpad.gorgias.help/en-US/can-i-store-the-c2-model-vertically-571693"
       },
       {
         "name": "UREVO SpaceWalk 3S",
-        "reference": "https://www.urevo.com/products/spacewalk-3s-treadmill"
-      },
-      {
-        "name": "LifeSpan TR1200-DT3",
-        "reference": "https://www.lifespanfitness.com"
+        "reference": "https://www.urevo.com/products/spacewalk-3s-treadmill",
+        "manual": "https://cdn.shopify.com/s/files/1/0787/2784/0028/files/Urevo_URTM024_spacewalk_3s____V5.0_20240911.pdf?v=1745564449#page=6"
       },
       {
         "name": "Egofit Walker Pro M1",
-        "reference": "https://egofitwalker.com"
+        "reference": "https://egofitwalker.com/products/m1-under-desk-treadmill"
       },
       {
         "name": "Goplus 2 in 1 Folding Treadmill",
         "reference": "https://www.goplusus.com/products/2-in-1-folding-treadmill-2-25hp-superfit-under-desk-electric-treadmill"
       }
-    ]
+    ],
+    "withdrawal_notice": {
+      "title": "Model verification update",
+      "text": "We have temporarily removed the LifeSpan TR1200-DT3 recommendation and purchase links because the current Amazon U.S. listing could not be verified against that exact model and its weight limit. Different TR1200 versions have different specifications. This guide compares four products until an exact replacement is verified. This is not a recall notice.",
+      "c2": "https://walkingpad.gorgias.help/en-US/can-i-store-the-c2-model-vertically-571693",
+      "urevo": "https://cdn.shopify.com/s/files/1/0787/2784/0028/files/Urevo_URTM024_spacewalk_3s____V5.0_20240911.pdf?v=1745564449#page=6",
+      "egofit": "https://egofitwalker.com/products/m1-under-desk-treadmill"
+    }
   }
 ]

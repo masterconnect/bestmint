@@ -26,6 +26,7 @@ tails=topics[len(data):]
 topics=topics[:len(data)]
 additions=json.loads(pathlib.Path('expansion.json').read_text())
 recall_notices={}
+withdrawal_notices={}
 for group,block in zip(additions,pathlib.Path('reviews.txt').read_text().strip().split('\n\n'),strict=True):
  head,*reviews=[row.split('|') for row in block.splitlines()]
  dept,title,criteria,tip,q1,a1,q2,a2=head
@@ -39,6 +40,9 @@ for group,block in zip(additions,pathlib.Path('reviews.txt').read_text().strip()
  if 'recall_notice' in group:
   assert short=='Adjustable Dumbbells' and len(names)==4
   recall_notices['/'+slug(short)+'/']=group['recall_notice']
+ if 'withdrawal_notice' in group:
+  assert short=='Walking Pads' and len(names)==4
+  withdrawal_notices['/'+slug(short)+'/']=group['withdrawal_notice']
  data.append((short,dept,short,tip,'\n'.join(entries)))
  lead=f"Our first pick is the {names[0]}. {reviews[0][2]} Another option is the {names[1]}. {reviews[1][2]}"
  topics.append([title,lead,criteria,q1,a1,q2,a2])
@@ -193,18 +197,21 @@ page('/buying-guides/','All Buying Guides and Top 5 Product Comparisons',
  <h1>All buying guides</h1>
  <p>Explore {len(guides)} comparisons by use case, or <a class="cross" href="/categories/">browse by product category</a>.</p>
  <div class="filters">{filters}</div>{directory}</div>""")
-page('/how-we-review/','How We Compare Products and Choose Our Top Five','See how BestMint weighs features and trade-offs, distinguishes research from hands-on tests and uses AI illustrations and Amazon affiliate links.','''<div class="wrap read"><h1>How we review products</h1><p>Explore our <a class="cross" href="/buying-guides/">buying guides</a> to see the criteria and alternatives for each shortlist.</p><h2>Five picks for a specific need</h2><p>Our shortlists are editorial recommendations based on product features and intended use. We prioritize fit for the guide, everyday convenience and practical trade-offs. The first pick is our starting point for that particular use case. The remaining picks offer different strengths. We may temporarily feature fewer than five picks when a model is withdrawn for safety.</p><h2>How a recommendation changes with the question</h2><p>For <a class="cross" href="/treadmills/">walking and running</a>, we look at belt length and control placement. For <a class="cross" href="/treadmills/foldable/">a treadmill in a small apartment</a>, we give more weight to the folded shape and the route to storage. That is why the same model can appear in different positions.</p><h2>What the rankings mean</h2><p>Ranks are editorial judgments, not lab scores, sales charts or Amazon customer ratings. These guides do not represent hands-on testing. Product illustrations are AI-generated and may differ from the actual model. Verify model variants, dimensions, prices and availability on Amazon.</p><h2>Affiliate disclosure</h2><p>As an Amazon Associate I earn from qualifying purchases. Some links may earn us a commission at no extra cost to you.</p></div>''')
+page('/how-we-review/','How We Compare Products and Choose Our Top Five','See how BestMint weighs features and trade-offs, distinguishes research from hands-on tests and uses AI illustrations and Amazon affiliate links.','''<div class="wrap read"><h1>How we review products</h1><p>Explore our <a class="cross" href="/buying-guides/">buying guides</a> to see the criteria and alternatives for each shortlist.</p><h2>Five picks for a specific need</h2><p>Our shortlists are editorial recommendations based on product features and intended use. We prioritize fit for the guide, everyday convenience and practical trade-offs. The first pick is our starting point for that particular use case. The remaining picks offer different strengths. We may temporarily feature fewer than five picks when a model is withdrawn for safety or exact-model verification.</p><h2>How a recommendation changes with the question</h2><p>For <a class="cross" href="/treadmills/">walking and running</a>, we look at belt length and control placement. For <a class="cross" href="/treadmills/foldable/">a treadmill in a small apartment</a>, we give more weight to the folded shape and the route to storage. That is why the same model can appear in different positions.</p><h2>What the rankings mean</h2><p>Ranks are editorial judgments, not lab scores, sales charts or Amazon customer ratings. These guides do not represent hands-on testing. Product illustrations are AI-generated and may differ from the actual model. Verify model variants, dimensions, prices and availability on Amazon.</p><h2>Affiliate disclosure</h2><p>As an Amazon Associate I earn from qualifying purchases. Some links may earn us a commission at no extra cost to you.</p></div>''')
 links=''.join(f'<a href="#{d}">{d}</a>' for d in departments)
 page('/categories/','Product Reviews by Category and Buying Guides','Explore every BestMint category and compare up to five picks per guide for your home, desk, kitchen and more.',f'<div class="wrap catalog"><a href="/">Home</a> / Categories<h1>All {len(data)} product categories</h1><p>Choose a product to compare up to five picks, or find <a class="cross" href="/buying-guides/">buying guides by use case</a>.</p><div class="filters">{links}</div>{grouped(True)}<section><h2>More treadmill guides</h2><p><a class="cross" href="/treadmills/foldable/">Folding treadmills for small spaces</a> · <a class="cross" href="/treadmills/for-home/">Home treadmills for multiple users</a></p></section></div>')
 assert len(topics)==len(guides)
 for idx,(i,t,u,tip,items) in enumerate(guides):
  count=len(items)
- assert count==(4 if u=='/adjustable-dumbbells/' and u in recall_notices else 5),u
+ assert count==(4 if u in recall_notices or u in withdrawal_notices else 5),u
  count_word={4:'four',5:'five'}[count]
  notice=recall_notices.get(u)
  safety=''
  if notice:
   safety=f'<section id="recall" class="test"><h2>{escape(notice["title"])}</h2><p>{escape(notice["text"])}</p><p><a class="cross" href="{escape(notice["cpsc"],quote=True)}">CPSC recall notice</a> · <a class="cross" href="{escape(notice["manufacturer"],quote=True)}">BowFlex recall and remedy instructions</a></p></section>'
+ withdrawal=withdrawal_notices.get(u)
+ if withdrawal:
+  safety=f'<section id="model-verification" class="test"><h2>{escape(withdrawal["title"])}</h2><p>{escape(withdrawal["text"])}</p><p>Model-specific manufacturer guidance: <a class="cross" href="{escape(withdrawal["c2"],quote=True)}">WalkingPad C2 storage</a> · <a class="cross" href="{escape(withdrawal["urevo"],quote=True)}">UREVO URTM024 manual</a> · <a class="cross" href="{escape(withdrawal["egofit"],quote=True)}">Egofit M1 specifications</a></p></section>'
  title,lead,criteria,q1,a1,q2,a2=topics[idx]
  rows=detail=''
  for j,(name,use,pro,con) in enumerate(items,1):

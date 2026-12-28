@@ -281,11 +281,11 @@ export default [
   },
   {
     "url": "/walking-pads/",
-    "title": "5 Best Walking Pads for Standing Desks and Under-Desk Work",
+    "title": "4 Best Walking Pads for Standing Desks and Under-Desk Work",
     "dept": "Fitness",
     "image": "/products/walkingpad-c2.webp",
     "photo": false,
-    "terms": "Walking Pads for Standing Desks and Home Offices Walking Pads WalkingPad C2 Compact apartments, under-bed storage and discreet daily walking UREVO SpaceWalk 3S Calorie burn acceleration and automated incline walking sessions LifeSpan TR1200-DT3 Heavy-duty all-day office walking and commercial-grade durability Egofit Walker Pro M1 Tight cubicles, micro home offices and low-desk clearance Goplus 2 in 1 Folding Treadmill Hybrid under-desk walking and brisk interval jogging with safety riser"
+    "terms": "Walking Pads for Standing Desks and Home Offices Walking Pads WalkingPad C2 Compact apartments, under-bed storage and discreet daily walking UREVO SpaceWalk 3S Adjustable incline walking sessions Egofit Walker Pro M1 Tight cubicles, micro home offices and low-desk clearance Goplus 2 in 1 Folding Treadmill Hybrid under-desk walking and jogging with a raised support bar"
   },
   {
     "url": "/treadmills/foldable/",

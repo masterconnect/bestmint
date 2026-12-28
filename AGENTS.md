@@ -4,7 +4,7 @@
 
 - Work from the current GitHub main branch. Preserve the BestMint design, brand, static Python architecture and lightweight HTML, CSS and JavaScript. Keep public copy in US English.
 - Change the source that owns a feature. Never patch generated HTML, search.js, sitemap.xml, robots.txt or SEO.csv by hand. Preserve the static assets under dist.
-- Keep exactly five distinct recommendations per guide, except the temporary four-pick adjustable-dumbbells safety withdrawal documented in expansion.json. Do not restore the fifth pick until an exact replacement is verified; do not make other exceptions. Lead with a concise recommendation, use cases, comparison, disclosure and clear price buttons. Follow with meaningful analysis, limitations, alternatives, buying advice and FAQs.
+- Keep exactly five distinct recommendations per guide, except the temporary four-pick adjustable-dumbbells safety withdrawal and walking-pads exact-model verification withdrawal documented in expansion.json. Do not restore either fifth pick until an exact replacement is verified; do not make other exceptions. Lead with a concise recommendation, use cases, comparison, disclosure and clear price buttons. Follow with meaningful analysis, limitations, alternatives, buying advice and FAQs.
 - Check published manufacturer specifications and trustworthy references for the exact US variant. Record evidence in sources.json or expansion.json. Never invent specifications, hands-on tests, ratings, prices or availability. Preserve the research, illustration and affiliate disclosures.
 
 ## Editing guides
