@@ -288,6 +288,14 @@ export default [
     "terms": "Walking Pads for Standing Desks and Home Offices Walking Pads WalkingPad C2 Compact apartments, under-bed storage and discreet daily walking UREVO SpaceWalk 3S Calorie burn acceleration and automated incline walking sessions LifeSpan TR1200-DT3 Heavy-duty all-day office walking and commercial-grade durability Egofit Walker Pro M1 Tight cubicles, micro home offices and low-desk clearance Goplus 2 in 1 Folding Treadmill Hybrid under-desk walking and brisk interval jogging with safety riser"
   },
   {
+    "url": "/ellipticals/",
+    "title": "5 Best Ellipticals for Low-Impact Cardio and Home Gyms",
+    "dept": "Fitness",
+    "image": "/products/sole-e25.webp",
+    "photo": false,
+    "terms": "Ellipticals for Home Gyms, Low-Impact Cardio and Joint Relief Ellipticals Sole E25 Heavy-duty daily home cardio, joint-friendly endurance and tall runners NordicTrack Commercial 14.9 Trainer-led interactive studio classes, scenic global routes and intensive cardiovascular cross-training Horizon EX-59 Smooth low-impact daily conditioning, beginner-to-intermediate home fitness and tight ceilings Schwinn 470 Multi-user households, goal-oriented interval tracking and targeted lower-body hill intervals Sunny Health & Fitness SF-E905 Small apartments, bedroom corners, budget-conscious fitness starters and gentle recovery exercise"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",

@@ -700,5 +700,30 @@
         "reference": "https://www.goplusus.com/products/2-in-1-folding-treadmill-2-25hp-superfit-under-desk-electric-treadmill"
       }
     ]
+  },
+  {
+    "category": "Ellipticals",
+    "products": [
+      {
+        "name": "Sole E25",
+        "reference": "https://www.soletreadmills.com/products/sole-e25-elliptical"
+      },
+      {
+        "name": "NordicTrack Commercial 14.9",
+        "reference": "https://www.nordictrack.com"
+      },
+      {
+        "name": "Horizon EX-59",
+        "reference": "https://www.horizonfitness.com/horizon-ex-59-elliptical"
+      },
+      {
+        "name": "Schwinn 470",
+        "reference": "https://www.schwinnfitness.com"
+      },
+      {
+        "name": "Sunny Health & Fitness SF-E905",
+        "reference": "https://sunnyhealthfitness.com/products/sunny-health-and-fitness-sf-e905-elliptical-machine-cross-trainer"
+      }
+    ]
   }
 ]
