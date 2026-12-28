@@ -74,7 +74,7 @@ for path,s in docs.items():
   models.update(names)
   assert all(x['position']==j and x['url']==base+path+'#item'+str(j) for j,x in enumerate(entries,1))
   destinations = re.findall(r'href="(https://www\.amazon\.com/[^"]+)"',s)
-  count=4 if path=='/adjustable-dumbbells/' else 5
+  count=4 if path in ('/adjustable-dumbbells/','/walking-pads/') else 5
   assert len(set(names))==len(names)==count and schema['ItemList']['numberOfItems']==count,path
   assert len(destinations)==count*2 and s.count('rel="sponsored noopener"')==count*2,path
   if path=='/adjustable-dumbbells/':
@@ -83,11 +83,20 @@ for path,s in docs.items():
    assert 'https://www.bowflex.com/pages/dumbbell-recalls' in main and 'https://www.cpsc.gov/Recalls/2025/Johnson-Health-Tech-Trading-Recalls-BowFlex-Adjustable-Dumbbells' in main,path
    assert all('bowflex' not in name.lower() for name in names),path
 
+  if path=='/walking-pads/':
+   assert h1.startswith('4 Best ') and 'id="model-verification"' in main,path
+   assert 'B0BMM58PM1' not in s and 'LifeSpan TR1200-DT3' not in names,path
+   assert all('lifespan' not in n.lower() for n in names),path
+   assert '242 lb' not in main and '242 pounds' not in main and '5-degree' not in main,path
+   assert 'roll it upright' not in main and 'upright storage against an office wall' not in main,path
+   for evidence in ('walkingpad.gorgias.help/en-US/can-i-store-the-c2-model-vertically-571693','Urevo_URTM024_spacewalk_3s','egofitwalker.com/products/m1-under-desk-treadmill'):
+    assert evidence in main,(path,evidence)
+   assert '220 lb maximum user weight' in main and 'prohibits standing the treadmill on its end or side' in main,path
   for name,link in zip(names*2,destinations,strict=True):
    record=amazon[name]
    expected=('/dp/'+record['asin']+'?' if record is not None else '/s?k='+url.quote_plus(name)+'&')
    assert unescape(link)=='https://www.amazon.com'+expected+'tag='+tag,(path,name,link)
-  assert s.count('class="test"')==count+(1 if path=='/adjustable-dumbbells/' else 0) and s.count('Check Current Price')==count*2 and s.count('class="thumb"')==count
+  assert s.count('class="test"')==count+(1 if path in ('/adjustable-dumbbells/','/walking-pads/') else 0) and s.count('Check Current Price')==count*2 and s.count('class="thumb"')==count
   assert len(re.findall('data-url="[^"]+"',main))==3
  rows.append([base+path,focus,title,description,h1,levels.count(2),levels.count(3),', '.join(sorted(links)),', '.join(schema)])
 assert set(amazon)==models,set(amazon)^models
