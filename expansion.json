@@ -725,5 +725,30 @@
         "reference": "https://sunnyhealthfitness.com/products/sunny-health-and-fitness-sf-e905-elliptical-machine-cross-trainer"
       }
     ]
+  },
+  {
+    "category": "Massage Guns",
+    "products": [
+      {
+        "name": "Therabody Theragun Prime 5th Gen",
+        "reference": "https://www.therabody.com/us/en-us/theragun-prime.html"
+      },
+      {
+        "name": "Hyperice Hypervolt 2 Pro",
+        "reference": "https://hyperice.com/products/hypervolt-2-pro"
+      },
+      {
+        "name": "Ekrin Athletics B37",
+        "reference": "https://ekrinathletics.com/products/b37-massage-gun"
+      },
+      {
+        "name": "BOB AND BRAD D6 Pro",
+        "reference": "https://www.bobandbrad.com/products/d6-pro-massage-gun"
+      },
+      {
+        "name": "Opove Apex",
+        "reference": "https://www.opove.com/products/opove-apex-massage-gun"
+      }
+    ]
   }
 ]

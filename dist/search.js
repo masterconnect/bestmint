@@ -296,6 +296,14 @@ export default [
     "terms": "Ellipticals for Home Gyms, Low-Impact Cardio and Joint Relief Ellipticals Sole E25 Heavy-duty daily home cardio, joint-friendly endurance and tall runners NordicTrack Commercial 14.9 Trainer-led interactive studio classes, scenic global routes and intensive cardiovascular cross-training Horizon EX-59 Smooth low-impact daily conditioning, beginner-to-intermediate home fitness and tight ceilings Schwinn 470 Multi-user households, goal-oriented interval tracking and targeted lower-body hill intervals Sunny Health & Fitness SF-E905 Small apartments, bedroom corners, budget-conscious fitness starters and gentle recovery exercise"
   },
   {
+    "url": "/massage-guns/",
+    "title": "5 Best Massage Guns for Percussive Therapy and Muscle Recovery",
+    "dept": "Fitness",
+    "image": "/products/therabody-theragun-prime-5th-gen.webp",
+    "photo": false,
+    "terms": "Massage Guns for Muscle Recovery, Deep-Tissue Relief and Athletic Warm-Ups Massage Guns Therabody Theragun Prime 5th Gen Everyday athletic recovery, deep myofascial release and guided app-driven therapy Hyperice Hypervolt 2 Pro Competitive athletic training, high-intensity workouts and pro-level warmups Ekrin Athletics B37 All-around value, quiet home recovery and extended battery endurance BOB AND BRAD D6 Pro Heavyweight deep tissue, dense muscularity and adjustable hard-to-reach angles Opove Apex Mid-range daily relief, quiet operation and comfortable angled grip"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
