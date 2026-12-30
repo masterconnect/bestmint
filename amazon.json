@@ -760,5 +760,25 @@
   "Opove Apex": {
     "asin": "B09HGBK2QZ",
     "source": "https://www.amazon.com/dp/B09HGBK2QZ"
+  },
+  "Withings Body Smart": {
+    "asin": "B0C3JNJPZ7",
+    "source": "https://www.amazon.com/dp/B0C3JNJPZ7"
+  },
+  "Garmin Index S2": {
+    "asin": "B08JQPRNVX",
+    "source": "https://www.amazon.com/dp/B08JQPRNVX"
+  },
+  "Eufy Smart Scale P2 Pro": {
+    "asin": "B09NHR4NX7",
+    "source": "https://www.amazon.com/dp/B09NHR4NX7"
+  },
+  "Wyze Scale X": {
+    "asin": "B09XMXMGMK",
+    "source": "https://www.amazon.com/dp/B09XMXMGMK"
+  },
+  "RENPHO Elis 1": {
+    "asin": "B01N1UX8RW",
+    "source": "https://www.amazon.com/dp/B01N1UX8RW"
   }
 }

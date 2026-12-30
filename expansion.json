@@ -750,5 +750,30 @@
         "reference": "https://www.opove.com/products/opove-apex-massage-gun"
       }
     ]
+  },
+  {
+    "category": "Smart Scales",
+    "products": [
+      {
+        "name": "Withings Body Smart",
+        "reference": "https://www.withings.com/en-us/products/body-smart-black"
+      },
+      {
+        "name": "Garmin Index S2",
+        "reference": "https://www.garmin.com/en-US/p/679362/"
+      },
+      {
+        "name": "Eufy Smart Scale P2 Pro",
+        "reference": "https://www.eufy.com/blogs/robovac/best-smart-scale"
+      },
+      {
+        "name": "Wyze Scale X",
+        "reference": "https://www.wyze.com/products/wyze-scale-x"
+      },
+      {
+        "name": "RENPHO Elis 1",
+        "reference": "https://renpho.com/products/elis-1-smart-body-scale"
+      }
+    ]
   }
 ]
