@@ -304,6 +304,14 @@ export default [
     "terms": "Massage Guns for Muscle Recovery, Deep-Tissue Relief and Athletic Warm-Ups Massage Guns Therabody Theragun Prime 5th Gen Everyday athletic recovery, deep myofascial release and guided app-driven therapy Hyperice Hypervolt 2 Pro Competitive athletic training, high-intensity workouts and pro-level warmups Ekrin Athletics B37 All-around value, quiet home recovery and extended battery endurance BOB AND BRAD D6 Pro Heavyweight deep tissue, dense muscularity and adjustable hard-to-reach angles Opove Apex Mid-range daily relief, quiet operation and comfortable angled grip"
   },
   {
+    "url": "/smart-scales/",
+    "title": "5 Best Smart Scales for Body Composition and Health Tracking",
+    "dept": "Fitness",
+    "image": "/products/withings-body-smart.webp",
+    "photo": false,
+    "terms": "Smart Scales for Body Composition, Weight Tracking and Health Metrics Smart Scales Withings Body Smart Comprehensive cardiovascular health, body composition tracking and hands-free Wi-Fi syncing Garmin Index S2 Athletes, runners and fitness enthusiasts immersed in the Garmin Connect training ecosystem Eufy Smart Scale P2 Pro Detailed 16-metric full-body analysis, 3D avatar visualization and humid bathroom durability Wyze Scale X Versatile household tracking, luggage and parcel weighing, and extended battery endurance RENPHO Elis 1 Budget-friendly daily fitness tracking, large family sharing and high weight capacity"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
