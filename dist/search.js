@@ -297,11 +297,11 @@ export default [
   },
   {
     "url": "/massage-guns/",
-    "title": "5 Best Massage Guns for Percussive Therapy and Muscle Recovery",
+    "title": "5 Best Massage Guns for Workout Recovery and Muscle Massage",
     "dept": "Fitness",
     "image": "/products/therabody-theragun-prime-5th-gen.webp",
     "photo": false,
-    "terms": "Massage Guns for Muscle Recovery, Deep-Tissue Relief and Athletic Warm-Ups Massage Guns Therabody Theragun Prime 5th Gen Everyday athletic recovery, deep myofascial release and guided app-driven therapy Hyperice Hypervolt 2 Pro Competitive athletic training, high-intensity workouts and pro-level warmups Ekrin Athletics B37 All-around value, quiet home recovery and extended battery endurance BOB AND BRAD D6 Pro Heavyweight deep tissue, dense muscularity and adjustable hard-to-reach angles Opove Apex Mid-range daily relief, quiet operation and comfortable angled grip"
+    "terms": "Massage Guns for Warm-Ups and Post-Workout Muscle Massage Massage Guns Therabody Theragun Prime 5th Gen Everyday muscle massage and guided app routines Hyperice Hypervolt 2 Pro Workout routines, tactile speed control and high-torque motor Ekrin Athletics B37 All-around value, quiet operation and extended battery runtime BOB AND BRAD D6 Pro Adjustable reach, multiple grip positions and longer stroke Opove Apex Daily muscle massage, quiet operation and angled grip"
   },
   {
     "url": "/smart-scales/",
