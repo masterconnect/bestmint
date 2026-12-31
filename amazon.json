@@ -780,5 +780,25 @@
   "RENPHO Elis 1": {
     "asin": "B01N1UX8RW",
     "source": "https://www.amazon.com/dp/B01N1UX8RW"
+  },
+  "CalDigit TS4": {
+    "asin": "B09GK8LBWS",
+    "source": "https://camelcamelcamel.com/product/B09GK8LBWS"
+  },
+  "Plugable UD-ULTC4K": {
+    "asin": "B0779K9DG2",
+    "source": "https://camelcamelcamel.com/product/B0779K9DG2"
+  },
+  "Anker 575 USB-C Docking Station": {
+    "asin": "B088F7SY6S",
+    "source": "https://camelcamelcamel.com/product/B088F7SY6S"
+  },
+  "Dell WD19S 130W": {
+    "asin": "B08XNH3BR6",
+    "source": "https://camelcamelcamel.com/product/B08XNH3BR6"
+  },
+  "Kensington SD5700T": {
+    "asin": "B08KRTKX9V",
+    "source": "https://camelcamelcamel.com/product/B08KRTKX9V"
   }
 }
