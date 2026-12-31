@@ -312,6 +312,14 @@ export default [
     "terms": "Smart Scales for Body Composition, Weight Tracking and Health Metrics Smart Scales Withings Body Smart Comprehensive cardiovascular health, body composition tracking and hands-free Wi-Fi syncing Garmin Index S2 Athletes, runners and fitness enthusiasts immersed in the Garmin Connect training ecosystem Eufy Smart Scale P2 Pro Detailed 16-metric full-body analysis, 3D avatar visualization and humid bathroom durability Wyze Scale X Versatile household tracking, luggage and parcel weighing, and extended battery endurance RENPHO Elis 1 Budget-friendly daily fitness tracking, large family sharing and high weight capacity"
   },
   {
+    "url": "/usb-c-docking-stations/",
+    "title": "5 Best USB-C Docking Stations for Laptops and Multi-Monitor Desks",
+    "dept": "Office",
+    "image": "/products/caldigit-ts4.webp",
+    "photo": false,
+    "terms": "USB-C Docking Stations for Multi-Monitor Desks and Laptop Connectivity USB-C Docking Stations CalDigit TS4 High-bandwidth creative studios, dual 6K displays and maximum peripheral connectivity Plugable UD-ULTC4K Triple 4K 60Hz monitor productivity desks and multi-screen Apple Silicon MacBooks Anker 575 USB-C Docking Station Everyday multi-monitor home offices, balanced port selection and dual HDMI screens Dell WD19S 130W Enterprise IT deployments, Dell Latitude and XPS laptops and fast ExpressCharge boost Kensington SD5700T Dual 4K workstations, daisy-chaining Thunderbolt peripherals and secure office desks"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
