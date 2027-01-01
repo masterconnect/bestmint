@@ -320,6 +320,14 @@ export default [
     "terms": "USB-C Docking Stations for Multi-Monitor Desks and Laptop Connectivity USB-C Docking Stations CalDigit TS4 High-bandwidth creative studios, dual 6K displays and maximum peripheral connectivity Plugable UD-ULTC4K Triple 4K 60Hz monitor productivity desks and multi-screen Apple Silicon MacBooks Anker 575 USB-C Docking Station Everyday multi-monitor home offices, balanced port selection and dual HDMI screens Dell WD19S 130W Enterprise IT deployments, Dell Latitude and XPS laptops and fast ExpressCharge boost Kensington SD5700T Dual 4K workstations, daisy-chaining Thunderbolt peripherals and secure office desks"
   },
   {
+    "url": "/ergonomic-keyboards/",
+    "title": "5 Best Ergonomic Keyboards for Typing Comfort and Wrist Support",
+    "dept": "Office",
+    "image": "/products/logitech-ergo-k860.webp",
+    "photo": false,
+    "terms": "Ergonomic Keyboards for Typing Comfort, Posture and Wrist Support Ergonomic Keyboards Logitech Ergo K860 All-day office typing, wireless multi-device desks and mixed Mac and Windows setups Kinesis Freestyle2 Custom shoulder-width spacing, wide chest posture and fully customizable split positioning Microsoft Ergonomic Keyboard Dedicated Windows workstations, intensive spreadsheet entry and reliable wired USB productivity Kensington Pro Fit Ergo Wireless Keyboard Open-plan corporate offices, spill-prone desks and budget-conscious ergonomic upgrades Perixx PERIBOARD-512 Budget-friendly ergonomic typing, heavy document processing and long-distance tactile feedback"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",

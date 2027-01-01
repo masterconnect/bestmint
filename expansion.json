@@ -800,5 +800,30 @@
         "reference": "https://www.kensington.com/p/products/connectivity/laptop-docks-usb-accessories/sd5700t-thunderbolt-4-dual-4k-docking-station-with-90w-pd-winmac/"
       }
     ]
+  },
+  {
+    "category": "Ergonomic Keyboards",
+    "products": [
+      {
+        "name": "Logitech Ergo K860",
+        "reference": "https://www.logitech.com/en-us/shop/p/k860-split-ergonomic"
+      },
+      {
+        "name": "Kinesis Freestyle2",
+        "reference": "https://kinesis-ergo.com/shop/freestyle2-for-pc-us/"
+      },
+      {
+        "name": "Microsoft Ergonomic Keyboard",
+        "reference": "https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/use-microsoft-ergonomic-keyboard"
+      },
+      {
+        "name": "Kensington Pro Fit Ergo Wireless Keyboard",
+        "reference": "https://www.kensington.com/p/products/electronic-control-solutions/wireless-ergonomic-keyboards/pro-fit-ergo-wireless-keyboard-K75401US-SP/"
+      },
+      {
+        "name": "Perixx PERIBOARD-512",
+        "reference": "https://perixx.com/products/periboard-512"
+      }
+    ]
   }
 ]
