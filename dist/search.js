@@ -317,7 +317,7 @@ export default [
     "dept": "Office",
     "image": "/products/caldigit-ts4.webp",
     "photo": false,
-    "terms": "USB-C Docking Stations for Multi-Monitor Desks and Laptop Connectivity USB-C Docking Stations CalDigit TS4 High-bandwidth creative studios, dual 6K displays and maximum peripheral connectivity Plugable UD-ULTC4K Triple 4K 60Hz monitor productivity desks and multi-screen Apple Silicon MacBooks Anker 575 USB-C Docking Station Everyday multi-monitor home offices, balanced port selection and dual HDMI screens Dell WD19S 130W Enterprise IT deployments, Dell Latitude and XPS laptops and fast ExpressCharge boost Kensington SD5700T Dual 4K workstations, daisy-chaining Thunderbolt peripherals and secure office desks"
+    "terms": "USB-C Docking Stations for Multi-Monitor Desks and Laptop Connectivity USB-C Docking Stations CalDigit TS4 Creative desks, high-bandwidth storage and compatible high-resolution displays Plugable UD-ULTC4K Three-screen office setups that need DisplayLink on compatible computers Anker 575 USB-C Docking Station Everyday Windows productivity desks and single extended Mac displays Dell WD19S 130W Dell business laptops and enterprise fleets with compatible USB-C ports Kensington SD5700T Dual 4K workstations with downstream Thunderbolt peripherals"
   },
   {
     "url": "/treadmills/foldable/",
