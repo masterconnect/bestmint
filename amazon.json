@@ -800,5 +800,25 @@
   "Kensington SD5700T": {
     "asin": "B08KRTKX9V",
     "source": "https://camelcamelcamel.com/product/B08KRTKX9V"
+  },
+  "Logitech Ergo K860": {
+    "asin": "B07ZWK2TQT",
+    "source": "https://www.amazon.com/dp/B07ZWK2TQT"
+  },
+  "Kinesis Freestyle2": {
+    "asin": "B008BVNY9Y",
+    "source": "https://www.amazon.com/dp/B008BVNY9Y"
+  },
+  "Microsoft Ergonomic Keyboard": {
+    "asin": "B07Y414QXJ",
+    "source": "https://www.amazon.com/dp/B07Y414QXJ"
+  },
+  "Kensington Pro Fit Ergo Wireless Keyboard": {
+    "asin": "B07X7GL76R",
+    "source": "https://www.amazon.com/dp/B07X7GL76R"
+  },
+  "Perixx PERIBOARD-512": {
+    "asin": "B075GZVD4T",
+    "source": "https://www.amazon.com/dp/B075GZVD4T"
   }
 }
