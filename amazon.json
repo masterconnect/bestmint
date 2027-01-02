@@ -820,5 +820,25 @@
   "Perixx PERIBOARD-512": {
     "asin": "B075GZVD4T",
     "source": "https://www.amazon.com/dp/B075GZVD4T"
+  },
+  "Logitech MX Master 3S": {
+    "asin": "B09HM94VDS",
+    "source": "https://www.amazon.com/dp/B09HM94VDS"
+  },
+  "Logitech Lift Vertical Ergonomic Mouse": {
+    "asin": "B09YC254YX",
+    "source": "https://www.amazon.com/dp/B09YC254YX"
+  },
+  "Anker 2.4G Wireless Vertical Ergonomic Optical Mouse": {
+    "asin": "B00BIFNTMC",
+    "source": "https://www.amazon.com/dp/B00BIFNTMC"
+  },
+  "Kensington Pro Fit Ergo Vertical Wireless Mouse": {
+    "asin": "B07XC8QS5R",
+    "source": "https://www.amazon.com/dp/B07XC8QS5R"
+  },
+  "Microsoft Bluetooth Ergonomic Mouse": {
+    "asin": "B08J89VVSR",
+    "source": "https://www.amazon.com/dp/B08J89VVSR"
   }
 }

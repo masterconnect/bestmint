@@ -825,5 +825,30 @@
         "reference": "https://perixx.com/products/periboard-512"
       }
     ]
+  },
+  {
+    "category": "Ergonomic Mice",
+    "products": [
+      {
+        "name": "Logitech MX Master 3S",
+        "reference": "https://www.logitech.com/en-us/products/mice/mx-master-3s.html"
+      },
+      {
+        "name": "Logitech Lift Vertical Ergonomic Mouse",
+        "reference": "https://www.logitech.com/en-us/products/mice/lift-vertical-ergonomic-mouse.html"
+      },
+      {
+        "name": "Anker 2.4G Wireless Vertical Ergonomic Optical Mouse",
+        "reference": "https://support.anker.com/s/article/A7852-Anker-Wireless-Vertical-Ergonomic-Mouse-User-Manual"
+      },
+      {
+        "name": "Kensington Pro Fit Ergo Vertical Wireless Mouse",
+        "reference": "https://www.kensington.com/p/products/electronic-control-solutions/wireless-ergonomic-mice/pro-fit-ergo-vertical-wireless-mouse/"
+      },
+      {
+        "name": "Microsoft Bluetooth Ergonomic Mouse",
+        "reference": "https://support.microsoft.com/en-us/surface/use-microsoft-bluetooth-ergonomic-mouse-d36c2e2f-5eb6-4c4f-95ec-3c0fce1fb3ff"
+      }
+    ]
   }
 ]
