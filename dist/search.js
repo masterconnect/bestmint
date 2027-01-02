@@ -328,6 +328,14 @@ export default [
     "terms": "Ergonomic Keyboards for Typing Comfort, Posture and Wrist Support Ergonomic Keyboards Logitech Ergo K860 All-day office typing, wireless multi-device desks and mixed Mac and Windows setups Kinesis Freestyle2 Custom shoulder-width spacing, wide chest posture and fully customizable split positioning Microsoft Ergonomic Keyboard Dedicated Windows workstations, intensive spreadsheet entry and reliable wired USB productivity Kensington Pro Fit Ergo Wireless Keyboard Open-plan corporate offices, spill-prone desks and budget-conscious ergonomic upgrades Perixx PERIBOARD-512 Budget-friendly ergonomic typing, heavy document processing and long-distance tactile feedback"
   },
   {
+    "url": "/ergonomic-mice/",
+    "title": "5 Best Ergonomic Mice for Wrist Comfort and Posture",
+    "dept": "Office",
+    "image": "/products/logitech-mx-master-3s.webp",
+    "photo": false,
+    "terms": "Ergonomic Mice for Wrist Comfort, Handshake Posture and Daily Productivity Ergonomic Mice Logitech MX Master 3S Creative professionals, multi-monitor spreadsheets and intensive cross-computer workflows Logitech Lift Vertical Ergonomic Mouse Repetitive strain relief, small to medium hands and quiet shared office desks Anker 2.4G Wireless Vertical Ergonomic Optical Mouse Budget-friendly wrist strain relief, everyday web browsing and value-focused home offices Kensington Pro Fit Ergo Vertical Wireless Mouse Corporate desktop setups, all-day wrist support and medium to large hands Microsoft Bluetooth Ergonomic Mouse Low-profile ergonomic comfort, native Windows integration and clean travel-ready desks"
+  },
+  {
     "url": "/treadmills/foldable/",
     "title": "5 Best Foldable Treadmills for Small Spaces",
     "dept": "Fitness",
